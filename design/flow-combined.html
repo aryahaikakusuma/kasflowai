@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071511">
+  <title>KasFlowAI — Alur kerja dalam satu bagian</title>
+  <link rel="stylesheet" href="./fonts/schibsted-grotesk.css">
+  <link rel="stylesheet" href="./fonts/public-sans.css">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./components.css">
+  <style>
+    html { scroll-behavior: auto; }
+    .flow-preview { max-width: 1180px; margin: 0 auto; padding: 56px 24px; }
+    .combined-flow { color: var(--kf-text); }
+    .flow-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 48px; margin-bottom: 28px; }
+    .flow-intro h1 { max-width: 570px; font-size: clamp(26px, 3.5vw, 40px); font-weight: 500; line-height: 1.15; letter-spacing: -.035em; }
+    .flow-intro h1 span { color: var(--kf-text-muted); }
+    .flow-intro p { max-width: 460px; color: var(--kf-text-muted); font-size: 15px; line-height: 1.65; }
+    .flow-board { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); border: 1px solid var(--kf-border-subtle); border-radius: var(--kf-radius-lg); overflow: clip; }
+    .flow-matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flow-cell { min-width: 0; padding: 28px; }
+    .flow-cell:nth-child(odd) { border-right: 1px solid var(--kf-border-subtle); }
+    .flow-cell:nth-child(-n+2) { border-bottom: 1px solid var(--kf-border-subtle); }
+    .flow-cell h2 { font-size: 19px; line-height: 1.35; font-weight: 500; letter-spacing: -.02em; margin-bottom: 10px; text-wrap: pretty; }
+    .flow-cell p { font-size: 14px; color: var(--kf-text-muted); line-height: 1.7; }
+    .flow-control { min-width: 0; display: flex; flex-direction: column; align-items: start; padding: 28px; background: radial-gradient(ellipse at bottom right, #104733 0%, transparent 60%), var(--kf-dark-base); color: var(--kf-on-dark); }
+    .flow-control h2 { font-size: 23px; line-height: 1.35; font-weight: 500; letter-spacing: -.025em; text-wrap: pretty; }
+    .control-list { width: 100%; margin: 26px 0 16px; }
+    .control-list div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 10px 0; border-top: 1px solid var(--kf-dark-border); font-size: 12px; }
+    .control-list div:last-child { border-bottom: 1px solid var(--kf-dark-border); }
+    .control-list dd { margin: 0; color: var(--kf-dark-emerald); }
+    .control-list div:last-child dd { color: var(--kf-dark-amber); }
+    .control-rules { width: 100%; margin: 0 0 24px; color: var(--kf-on-dark-muted); font-size: 12px; }
+    .control-rules summary { min-height: 36px; padding: 8px 0; text-underline-offset: 4px; }
+    .control-rules ul { padding: 8px 0 0 18px; }
+    .control-rules li { margin-bottom: 8px; line-height: 1.6; }
+    .flow-control .ui-btn { margin-top: auto; white-space: normal; text-align: center; padding: 12px 16px; }
+    /* This section is read, not played: no entrances, tabs, counters or hover movement. */
+    .combined-flow .ui-btn { transition: none; }
+    .combined-flow .ui-btn:hover, .combined-flow .ui-btn:active { transform: none; box-shadow: none; }
+    .flow-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--kf-ground); border: 1px solid var(--kf-border-subtle); border-radius: var(--kf-radius-lg); margin-top: 20px; overflow: clip; }
+    .flow-role { min-width: 0; padding: 24px; }
+    .flow-role + .flow-role { border-left: 1px solid var(--kf-border-subtle); }
+    .flow-role h2 { font: 600 12px/1.5 var(--kf-font-sans); color: var(--kf-brand); margin-bottom: 10px; }
+    .flow-role strong { display: block; font-size: 15px; line-height: 1.4; font-weight: 500; margin-bottom: 8px; }
+    .flow-role p { font-size: 13px; color: var(--kf-text-muted); line-height: 1.65; }
+    .pilot-targets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 20px; border: 1px solid var(--kf-border-subtle); border-radius: var(--kf-radius-lg); overflow: clip; }
+    .pilot-targets div { min-width: 0; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; }
+    .pilot-targets div + div { border-left: 1px solid var(--kf-border-subtle); }
+    .pilot-targets dt { order: 1; color: var(--kf-text-muted); font-size: 12px; line-height: 1.6; }
+    .pilot-targets dd { margin: 0; font: 600 27px/1.1 var(--kf-font-display); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+    .pilot-note { margin-top: 12px; color: var(--kf-text-muted); font-size: 12px; line-height: 1.6; }
+    .pilot-note strong { font-weight: 600; color: var(--kf-text); }
+    @media (max-width: 900px) {
+      .flow-intro { gap: 28px; }
+      .flow-cell, .flow-control { padding: 22px; }
+      .flow-control h2 { font-size: 20px; }
+      .flow-role { padding: 18px; }
+      .pilot-targets div { padding: 20px 18px; }
+    }
+    @media (max-width: 680px) {
+      .flow-preview { padding: 32px 16px; }
+      .flow-intro { grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
+      .flow-board { grid-template-columns: 1fr; }
+      .flow-control { border-top: 1px solid var(--kf-border-subtle); padding: 24px; }
+      .flow-control h2 { max-width: 430px; font-size: 24px; }
+      .flow-roles, .pilot-targets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-role:nth-child(3), .pilot-targets div:nth-child(3) { border-left: 0; }
+      .flow-role:nth-child(n+3), .pilot-targets div:nth-child(n+3) { border-top: 1px solid var(--kf-border-subtle); }
+    }
+    @media (max-width: 420px) {
+      .flow-matrix { grid-template-columns: 1fr; }
+      .flow-cell:nth-child(odd) { border-right: 0; }
+      .flow-cell:not(:last-child) { border-bottom: 1px solid var(--kf-border-subtle); }
+      .flow-roles { grid-template-columns: 1fr; }
+      .flow-role + .flow-role { border-left: 0; border-top: 1px solid var(--kf-border-subtle); }
+      .pilot-targets dd { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+<main class="flow-preview">
+  <section class="combined-flow" aria-labelledby="flow-title">
+    <header class="flow-intro">
+      <h1 id="flow-title">Kendali penuh lintas ERP <span>untuk setiap peran tim keuangan.</span></h1>
+      <p>Dari pemeriksaan pajak hingga pelunasan, satu alur kerja dengan bukti yang jelas dan keputusan akhir di tangan tim Anda.</p>
+    </header>
+
+    <div class="flow-board">
+      <div class="flow-matrix">
+        <article class="flow-cell">
+          <h2>Tahap 1: Pajak siap saat barang diterima.</h2>
+          <p>Cocokkan surat jalan dan faktur pada H-0. Siapkan XML Coretax untuk ditinjau, tanpa menunggu pelunasan kas.</p>
+        </article>
+        <article class="flow-cell">
+          <h2>Tahap 2: Tagih, cocokkan, lunasi.</h2>
+          <p>Selama TOP 14–60 hari, bantu penagihan WhatsApp. Saat pembayaran masuk, cocokkan mutasi bank hingga selisih Rp0.</p>
+        </article>
+        <article class="flow-cell">
+          <h2>Kurangi pencocokan manual.</h2>
+          <p>Dokumen dari WhatsApp dibaca dan dicocokkan dengan ERP. Tim fokus pada pengecualian yang perlu diperiksa.</p>
+        </article>
+        <article class="flow-cell">
+          <h2>ERP Anda tetap jadi pusatnya.</h2>
+          <p>Dirancang di atas Accurate Online dan Mekari Jurnal. Buku besar tetap di sistem yang sudah Anda gunakan, tanpa migrasi.</p>
+        </article>
+      </div>
+
+      <aside class="flow-control kf-dark-scope" aria-labelledby="control-title">
+        <h2 id="control-title">Bukan mengganti manusia. Memberi bukti jelas sebelum keputusan dibuat.</h2>
+        <dl class="control-list">
+          <div><dt>Perlindungan identitas</dt><dd>Tokenisasi lokal</dd></div>
+          <div><dt>Jejak audit</dt><dd>SHA-256</dd></div>
+          <div><dt>Persetujuan wajib</dt><dd>Tidak dapat dilewati</dd></div>
+        </dl>
+        <details class="control-rules">
+          <summary>Lihat 5 aturan kendali manusia</summary>
+          <ul>
+            <li>Transaksi &gt; Rp25 juta wajib ditinjau.</li>
+            <li>Selisih PPN &gt; Rp500 wajib ditinjau.</li>
+            <li>Confidence ekstraksi &lt; 95% wajib ditinjau.</li>
+            <li>Penagihan klien VIP ditahan sebagai draf.</li>
+            <li>XML Coretax memerlukan sign-off Wajib Pajak.</li>
+          </ul>
+        </details>
+        <a class="ui-btn ui-btn--inverted" href="./dashboard.html">Buka Demo Dashboard</a>
+      </aside>
+    </div>
+
+    <div class="flow-roles" role="group" aria-label="Manfaat untuk setiap peran">
+      <article class="flow-role"><h2>Owner &amp; CFO</h2><strong>Likuiditas lebih terbaca.</strong><p>Pantau piutang tertahan dan keputusan bernilai besar dalam satu ringkasan.</p></article>
+      <article class="flow-role"><h2>Staf Finance &amp; AR</h2><strong>Fokus pada pengecualian.</strong><p>Tinjau selisih dan draf penagihan, bukan mengulang entri dokumen.</p></article>
+      <article class="flow-role"><h2>Staf Pajak &amp; Coretax</h2><strong>Periksa sebelum impor.</strong><p>Tinjau temuan pajak dan bukti sumber sebelum memberi persetujuan XML.</p></article>
+      <article class="flow-role"><h2>Konsultan Pajak KJA</h2><strong>Telusuri setiap keputusan.</strong><p>Ikuti bukti visual dan jejak audit SHA-256 saat melakukan pemeriksaan.</p></article>
+    </div>
+
+    <dl class="pilot-targets" aria-label="Target Pilot Y0, bukan hasil historis" aria-describedby="pilot-note">
+      <div><dt>Target pengurangan waktu klerikal</dt><dd>≥70%</dd></div>
+      <div><dt>Target ekstraksi per faktur</dt><dd>&lt;45 dtk</dd></div>
+      <div><dt>Target akurasi rekonsiliasi</dt><dd>≥99,2%</dd></div>
+      <div><dt>Target percepatan DSO</dt><dd>≥20%</dd></div>
+    </dl>
+    <p class="pilot-note" id="pilot-note"><strong>Target Pilot Y0.</strong> Hipotesis untuk diuji, bukan hasil historis klien. Demo menggunakan Data Simulasi Ilustratif, tanpa koneksi ERP atau pengiriman WhatsApp nyata.</p>
+  </section>
+</main>
+</body>
+</html>

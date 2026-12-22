@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071511">
+  <meta name="description" content="Orkestrasi Invoice-to-Cash dan kepatuhan Coretax DJP di atas Accurate Online dan Mekari Jurnal, tanpa migrasi ERP.">
+  <title>KasFlowAI | Faktur lebih rapi. Keputusan tetap di Anda.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath fill='%23175E34' d='M9.5 2H24.2V9.8C24.2 11.9 25.9 13.6 28 13.6H35V33.5C35 36 33 38 30.5 38H9.5C7 38 5 36 5 33.5V6.5C5 4 7 2 9.5 2Z'/%3E%3Cpath fill='%23175E34' d='M27.4 2.4L34.6 9.6C35 10 34.7 10.6 34.1 10.6H28.4C27.5 10.6 26.8 9.9 26.8 9V3.1C26.8 2.5 27 2 27.4 2.4Z'/%3E%3Cpath fill='%23FFFFFF' d='M20.2 11.4C20.6 15.8 22.8 18 27.2 18.4C22.8 18.8 20.6 21 20.2 25.4C19.8 21 17.6 18.8 13.2 18.4C17.6 18 19.8 15.8 20.2 11.4Z'/%3E%3Cpath fill='%23FFFFFF' d='M13.4 24.6C13.7 27.1 14.9 28.3 17.4 28.6C14.9 28.9 13.7 30.1 13.4 32.6C13.1 30.1 11.9 28.9 9.4 28.6C11.9 28.3 13.1 27.1 13.4 24.6Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./fonts/schibsted-grotesk.css">
+  <link rel="stylesheet" href="./fonts/public-sans.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./landing.css">
+</head>
+<body>
+  <a class="ui-skip ui-btn ui-btn--primary" href="#main">Lewati navigasi</a>
+
+  <svg width="0" height="0" aria-hidden="true" class="kf-sr-only">
+    <defs>
+      <symbol id="brand-mark" viewBox="0 0 40 40">
+        <path fill="var(--kf-logo-fill, #175E34)" d="M9.5 2H24.2V9.8C24.2 11.9 25.9 13.6 28 13.6H35V33.5C35 36 33 38 30.5 38H9.5C7 38 5 36 5 33.5V6.5C5 4 7 2 9.5 2Z"/>
+        <path fill="var(--kf-logo-fill, #175E34)" d="M27.4 2.4L34.6 9.6C35 10 34.7 10.6 34.1 10.6H28.4C27.5 10.6 26.8 9.9 26.8 9V3.1C26.8 2.5 27 2 27.4 2.4Z"/>
+        <path fill="#FFFFFF" d="M20.2 11.4C20.6 15.8 22.8 18 27.2 18.4C22.8 18.8 20.6 21 20.2 25.4C19.8 21 17.6 18.8 13.2 18.4C17.6 18 19.8 15.8 20.2 11.4Z"/>
+        <path fill="#FFFFFF" d="M13.4 24.6C13.7 27.1 14.9 28.3 17.4 28.6C14.9 28.9 13.7 30.1 13.4 32.6C13.1 30.1 11.9 28.9 9.4 28.6C11.9 28.3 13.1 27.1 13.4 24.6Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header kf-dark-scope">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main" aria-label="KasFlowAI, beranda">
+        <svg class="brand-mark" aria-hidden="true"><use href="#brand-mark"/></svg>
+        KasFlowAI
+      </a>
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="#produk">Cara kerja</a>
+        <a href="#sandbox">Contoh audit</a>
+        <a href="#harga">Harga</a>
+      </nav>
+      <div class="header-actions">
+        <a class="ui-btn ui-btn--ghost-dark" href="./dashboard.html">Demo Dashboard</a>
+        <a class="ui-btn ui-btn--outline-dark" href="#sandbox">Coba Audit 50 Faktur <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+      <button class="ui-btn ui-btn--outline-dark ui-btn--icon menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-nav">
+        <i class="ph ph-list" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav kf-dark-scope" id="mobile-nav" aria-label="Navigasi seluler" hidden>
+    <a href="#produk">Cara kerja</a>
+    <a href="#sandbox">Contoh audit</a>
+    <a href="#harga">Harga</a>
+    <div class="mobile-nav-actions">
+      <a class="ui-btn ui-btn--outline-dark" href="./dashboard.html">Demo Dashboard</a>
+      <a class="ui-btn ui-btn--inverted" href="#sandbox">Coba Audit 50 Faktur</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- SECTION 1: DARK ATMOSPHERIC FOREST HERO -->
+    <section class="hero forest-atmosphere kf-dark-scope" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <h1 class="heading-display" id="hero-title">Faktur lebih rapi.<br>Keputusan tetap di Anda.</h1>
+        <p class="hero-copy">Bantu tim finance memeriksa faktur, menyiapkan Coretax, dan menagih lewat WhatsApp, tanpa mengganti ERP.</p>
+        <div class="hero-cta-stack">
+          <a class="ui-btn ui-btn--inverted" href="#sandbox">Coba Audit 50 Faktur</a>
+          <a class="ui-link-quiet ui-link-quiet--dark" href="./dashboard.html">Buka Demo Dashboard <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="hero-showcase" role="region" aria-label="Contoh alur pengelolaan faktur">
+          <div class="hero-panel" id="hero-panel">
+            <div class="hero-panel-top">
+              <span class="hero-panel-kicker">
+                <i class="ph ph-file-text" aria-hidden="true"></i>
+                <span id="hs-stage">Dari faktur masuk sampai dibayar</span>
+              </span>
+              <span class="ui-badge ui-badge--dark" id="hs-badge">Contoh faktur</span>
+            </div>
+
+            <div class="hero-amount-row">
+              <div>
+                <strong class="hero-amount kf-num" id="hs-amount">Rp12.500.000</strong>
+                <span class="hero-amount-unit" id="hs-inv">INV-001</span>
+              </div>
+              <span class="ui-badge ui-badge--dark" id="hs-client">Pelanggan B2B</span>
+            </div>
+
+            <ol class="ui-trace ui-trace--dark" id="hs-trace" role="list" aria-label="Tiga hal yang KasFlowAI bantu kerjakan">
+              <li class="ui-trace-step" data-tone="emerald">
+                <span class="ui-trace-left"><i class="ph ph-file-text ui-trace-icon" aria-hidden="true"></i>Baca data faktur</span>
+                <span class="ui-trace-val">Nomor, nilai, dan jatuh tempo</span>
+              </li>
+              <li class="ui-trace-step" data-tone="emerald">
+                <span class="ui-trace-left"><i class="ph ph-magnifying-glass ui-trace-icon" aria-hidden="true"></i>Periksa dokumen &amp; pajak</span>
+                <span class="ui-trace-val">Tandai yang perlu ditinjau</span>
+              </li>
+              <li class="ui-trace-step" data-tone="emerald">
+                <span class="ui-trace-left"><i class="ph ph-bank ui-trace-icon" aria-hidden="true"></i>Pantau sampai dibayar</span>
+                <span class="ui-trace-val">Bantu penagihan &amp; cocokkan pembayaran</span>
+              </li>
+            </ol>
+
+            <div class="hero-panel-foot">
+              <span id="hs-summary">Temuan dan tindakan penting tetap ditinjau tim Anda.</span>
+              <a class="ui-link-quiet ui-link-quiet--dark" id="hs-link" href="./dashboard.html#review">Lihat contoh pemeriksaan <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <p class="hero-sim-note">Data Simulasi Ilustratif. Contoh alur, bukan transaksi nyata.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WORKFLOW & HUMAN CONTROL -->
+    <section class="arch-band" id="produk" aria-labelledby="enterprise-title">
+      <div class="arch-shell">
+        <div class="arch-pad--tight">
+          <div class="section-intro section-intro--split">
+            <h2 class="heading-section" id="enterprise-title">Kendali penuh lintas ERP <span class="heading-muted">untuk setiap peran tim keuangan.</span></h2>
+            <p class="lead-copy">Dari pemeriksaan pajak hingga pelunasan, satu alur kerja dengan bukti yang jelas dan keputusan akhir di tangan tim Anda.</p>
+          </div>
+        </div>
+
+        <div class="enterprise-grid">
+          <div class="enterprise-matrix">
+            <article class="matrix-cell">
+              <span class="matrix-icon"><i class="ph ph-file-code" aria-hidden="true"></i></span>
+              <h3>Tahap 1: Pajak siap saat barang diterima.</h3>
+              <p>Cocokkan surat jalan dan faktur pada H-0. Siapkan XML Coretax untuk ditinjau, tanpa menunggu pelunasan kas.</p>
+            </article>
+            <article class="matrix-cell">
+              <span class="matrix-icon"><i class="ph ph-arrows-merge" aria-hidden="true"></i></span>
+              <h3>Tahap 2: Tagih, cocokkan, lunasi.</h3>
+              <p>Selama TOP 14–60 hari, bantu penagihan WhatsApp. Saat pembayaran masuk, cocokkan mutasi bank hingga selisih Rp0.</p>
+            </article>
+            <article class="matrix-cell">
+              <span class="matrix-icon"><i class="ph ph-clock-countdown" aria-hidden="true"></i></span>
+              <h3>Kurangi pencocokan manual.</h3>
+              <p>Dokumen dari WhatsApp dibaca dan dicocokkan dengan ERP. Tim fokus pada pengecualian yang perlu diperiksa.</p>
+            </article>
+            <article class="matrix-cell" id="ekosistem">
+              <span class="matrix-icon"><i class="ph ph-plugs-connected" aria-hidden="true"></i></span>
+              <h3>ERP Anda tetap jadi pusatnya.</h3>
+              <p>Dirancang di atas Accurate Online dan Mekari Jurnal. Buku besar tetap di sistem yang sudah Anda gunakan, tanpa migrasi.</p>
+            </article>
+          </div>
+
+          <aside class="enterprise-spotlight kf-dark-scope" id="keamanan" aria-label="Prinsip kendali manusia KasFlowAI">
+            <div class="spotlight-top">
+              <p class="spotlight-statement">Bukan mengganti manusia. Memberi bukti jelas sebelum keputusan dibuat.</p>
+              <ul class="ui-trace ui-trace--dark spotlight-trace">
+                <li class="ui-trace-step" data-tone="emerald">
+                  <span class="ui-trace-left"><i class="ph ph-shield-check ui-trace-icon" aria-hidden="true"></i>PII Tokenizer Lokal</span>
+                  <span class="ui-trace-val">UU PDP Ps. 35</span>
+                </li>
+                <li class="ui-trace-step" data-tone="emerald">
+                  <span class="ui-trace-left"><i class="ph ph-fingerprint ui-trace-icon" aria-hidden="true"></i>Audit Ledger</span>
+                  <span class="ui-trace-val">SHA-256</span>
+                </li>
+                <li class="ui-trace-step" data-tone="amber">
+                  <span class="ui-trace-left"><i class="ph ph-user-check ui-trace-icon" aria-hidden="true"></i>Persetujuan Akhir</span>
+                  <span class="ui-trace-val">Non-bypassable</span>
+                </li>
+              </ul>
+              <details class="spotlight-rules">
+                <summary class="ui-link-quiet ui-link-quiet--dark">Lihat 5 aturan kendali manusia <i class="ph ph-caret-down" aria-hidden="true"></i></summary>
+                <ul class="ui-trace ui-trace--dark">
+                  <li class="ui-trace-step"><span class="ui-trace-left">Transaksi &gt; Rp25 juta wajib ditinjau.</span></li>
+                  <li class="ui-trace-step"><span class="ui-trace-left">Selisih PPN &gt; Rp500 wajib ditinjau.</span></li>
+                  <li class="ui-trace-step"><span class="ui-trace-left">Confidence ekstraksi &lt; 95% wajib ditinjau.</span></li>
+                  <li class="ui-trace-step"><span class="ui-trace-left">Penagihan klien VIP ditahan sebagai draf.</span></li>
+                  <li class="ui-trace-step"><span class="ui-trace-left">XML Coretax memerlukan sign-off Wajib Pajak.</span></li>
+                </ul>
+              </details>
+            </div>
+            <div class="spotlight-foot">
+              <a class="ui-btn ui-btn--inverted" href="./dashboard.html">Buka Demo Dashboard <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: ROLE CARDS & PILOT TARGETS -->
+    <section class="arch-band" id="peran" aria-labelledby="roles-title">
+      <div class="arch-shell">
+        <div class="arch-pad--tight">
+          <div class="section-intro section-intro--left">
+            <h2 class="heading-section" id="roles-title">Satu alur, <span class="heading-muted">manfaat untuk seluruh tim.</span></h2>
+          </div>
+        </div>
+
+        <div class="cap-grid role-summary-grid" role="group" aria-label="Manfaat untuk setiap peran tim keuangan">
+          <article class="cap-cell"><div class="cap-body">
+            <h3>Owner &amp; CFO</h3>
+            <p><strong>Likuiditas lebih terbaca.</strong> Pantau piutang tertahan dan keputusan bernilai besar dalam satu ringkasan.</p>
+          </div></article>
+          <article class="cap-cell"><div class="cap-body">
+            <h3>Staf Finance &amp; AR</h3>
+            <p><strong>Fokus pada pengecualian.</strong> Tinjau selisih dan draf penagihan, bukan mengulang entri dokumen.</p>
+          </div></article>
+          <article class="cap-cell"><div class="cap-body">
+            <h3>Staf Pajak &amp; Coretax</h3>
+            <p><strong>Periksa sebelum impor.</strong> Tinjau temuan pajak dan bukti sumber sebelum memberi persetujuan XML.</p>
+          </div></article>
+          <article class="cap-cell"><div class="cap-body">
+            <h3>Konsultan Pajak KJA</h3>
+            <p><strong>Telusuri setiap keputusan.</strong> Ikuti bukti visual dan jejak audit SHA-256 saat melakukan pemeriksaan.</p>
+          </div></article>
+        </div>
+
+        <div class="pilot-row" aria-label="Target hipotesis Pilot Y0">
+          <div class="pilot-cell">
+            <strong class="kf-num">&ge;70%</strong>
+            <span>Target pengurangan waktu klerikal</span>
+          </div>
+          <div class="pilot-cell">
+            <strong class="kf-num">&lt;45 dtk</strong>
+            <span>Target proses ekstraksi per faktur</span>
+          </div>
+          <div class="pilot-cell">
+            <strong class="kf-num">&ge;99,2%</strong>
+            <span>Target akurasi rekonsiliasi</span>
+          </div>
+          <div class="pilot-cell">
+            <strong class="kf-num">&ge;20%</strong>
+            <span>Target percepatan DSO</span>
+          </div>
+        </div>
+        <p class="pilot-footnote">Target Pilot Y0. Angka di atas adalah hipotesis siap uji lapangan, bukan klaim hasil historis klien.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE DIAGNOSTIC AUDIT SANDBOX 50 FAKTUR -->
+    <section class="arch-band" id="sandbox" aria-labelledby="sandbox-title">
+      <div class="arch-shell">
+        <div class="arch-pad--tight">
+          <div class="section-intro section-intro--split">
+            <h2 class="heading-section" id="sandbox-title">Yang perlu perhatian, <span class="heading-muted">langsung terlihat.</span></h2>
+            <p class="lead-copy">Lihat hasil audit 50 faktur simulasi. Pilih temuan, periksa bukti, lalu lihat keputusan yang perlu diambil tim Anda.</p>
+          </div>
+        </div>
+
+        <div class="sandbox-frame">
+          <!-- Single Compact Deep Forest Workbench Bar -->
+          <div class="sandbox-bar kf-dark-scope">
+            <div class="sandbox-bar-left">
+              <h3>Diagnostic Audit Sandbox 50 Faktur</h3>
+              <div class="sandbox-inline-meter" aria-label="42 faktur tanpa temuan, 8 faktur perlu ditinjau">
+                <span><strong>42</strong> tanpa temuan (84%)</span>
+                <div class="sandbox-micro-bar" role="progressbar" aria-label="Faktur tanpa temuan hard gate" aria-valuemin="0" aria-valuemax="50" aria-valuenow="42">
+                  <div class="sandbox-micro-fill"></div>
+                </div>
+                <span><strong>8</strong> ditahan manusia (16%)</span>
+              </div>
+            </div>
+            <div class="ui-btn-group">
+              <button class="ui-btn ui-btn--inverted" id="run-audit" type="button">Coba Audit 50 Faktur</button>
+              <label class="ui-btn ui-btn--outline-dark ui-file-trigger">
+                <i class="ph ph-paperclip" aria-hidden="true"></i>Pilih berkas
+                <input class="ui-file-input" id="local-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.csv" aria-label="Pilih berkas lokal, tidak diunggah">
+              </label>
+            </div>
+          </div>
+
+          <p class="sandbox-feedback" id="file-feedback" aria-live="polite" hidden></p>
+
+          <div class="sandbox-split">
+            <div class="sandbox-list" role="group" aria-label="Daftar contoh temuan audit">
+              <button class="ui-item" type="button" data-finding="tax" aria-pressed="true" aria-controls="sandbox-evidence">
+                <div class="ui-item-meta">
+                  <span class="kf-mono sandbox-item-nsfp">04002700000000143</span>
+                  <span class="ui-badge ui-badge--crimson">Diblokir</span>
+                </div>
+                <strong class="ui-item-title">NPWP Pembeli tidak cocok dengan ERP</strong>
+                <div class="ui-item-meta">
+                  <span class="ui-badge">Pasal 49 &amp; 33b</span>
+                  <span class="kf-num sandbox-item-amount">Rp22.200.000</span>
+                </div>
+              </button>
+
+              <button class="ui-item" type="button" data-finding="vat" aria-pressed="false" aria-controls="sandbox-evidence">
+                <div class="ui-item-meta">
+                  <span class="kf-mono sandbox-item-nsfp">04002700000000145</span>
+                  <span class="ui-badge ui-badge--amber">Tinjau manusia</span>
+                </div>
+                <strong class="ui-item-title">Selisih PPN 12% atas DPP 11/12 (+Rp750)</strong>
+                <div class="ui-item-meta">
+                  <span class="ui-badge">Conf 94,2%</span>
+                  <span class="kf-num sandbox-item-amount">Rp22.200.750</span>
+                </div>
+              </button>
+
+              <button class="ui-item" type="button" data-finding="vip" aria-pressed="false" aria-controls="sandbox-evidence">
+                <div class="ui-item-meta">
+                  <span class="kf-mono sandbox-item-nsfp">04002700000000144</span>
+                  <span class="ui-badge ui-badge--amber">Draf saja</span>
+                </div>
+                <strong class="ui-item-title">Penagihan akun strategis PT Arunika</strong>
+                <div class="ui-item-meta">
+                  <span class="ui-badge ui-badge--wa"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Klien VIP</span>
+                  <span class="kf-num sandbox-item-amount">Rp16.650.000</span>
+                </div>
+              </button>
+
+              <!-- Focused Rule Verdict directly under findings (zero blank hole, zero duplicate dl) -->
+              <div class="sandbox-verdict" id="sandbox-verdict" aria-live="polite">
+                <span class="sandbox-verdict-label">Keputusan &amp; Aturan</span>
+                <strong class="sandbox-verdict-rule" id="ev-rule">PER-11/PJ/2025 Pasal 49 + Pasal 33 huruf b</strong>
+                <span class="sandbox-verdict-diff" id="ev-diff">NPWP Dokumen (0143) vs ERP (0142)</span>
+                <p class="sandbox-verdict-action" id="ev-action">Ekspor XML diblokir. Lakukan pembatalan wajib, bukan faktur pengganti.</p>
+                <div class="sandbox-verdict-foot">
+                  <a class="ui-link-quiet" id="ev-link" href="./dashboard.html#collection-tax">Buka di Decision Inbox <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+                  <button class="ui-btn ui-btn--ghost ui-btn--sm" id="reset-audit" type="button">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tactile Warm Stone Document Stage -->
+            <div class="sandbox-evidence" id="sandbox-evidence" aria-live="polite">
+              <div class="sandbox-evidence-top">
+                <span class="sandbox-stage-caption" id="ev-stage-caption">Bukti sumber · 04002700000000143</span>
+                <div class="ui-tabs" role="tablist" aria-label="Tampilan bukti faktur">
+                  <button class="ui-tab" type="button" role="tab" id="ev-tab-faktur" data-ev-view="faktur" aria-selected="true" aria-controls="ev-panel-faktur">Faktur Pajak</button>
+                  <button class="ui-tab" type="button" role="tab" id="ev-tab-xml" data-ev-view="xml" aria-selected="false" aria-controls="ev-panel-xml">TaxInvoiceBulk.xml</button>
+                </div>
+              </div>
+
+              <!-- Panel 1: Elevated Authentic Indonesian Faktur Pajak Coretax Sheet -->
+              <div id="ev-panel-faktur" role="tabpanel" aria-labelledby="ev-tab-faktur">
+                <div class="faktur-sheet" aria-label="Contoh format resmi Faktur Pajak Coretax">
+                  <div class="faktur-head">
+                    <span class="faktur-head-title">FAKTUR PAJAK</span>
+                    <span class="faktur-meta" id="fk-trx">Kode 04 · Normal (DPP Nilai Lain 11/12)</span>
+                  </div>
+                  <div class="faktur-nsfp">
+                    <span>Kode &amp; Nomor Seri Faktur Pajak: <strong class="kf-mono" id="fk-nsfp">04002700000000143</strong></span>
+                    <span class="kf-num faktur-meta" id="fk-date">14 Jan 2027</span>
+                  </div>
+                  <div class="faktur-parties">
+                    <div class="faktur-party">
+                      <span class="faktur-party-label">Pengusaha Kena Pajak</span>
+                      <strong>PT Distribusi Nusantara Jaya</strong>
+                      <span class="faktur-tax-id">NPWP: **** **** **** 1234</span>
+                      <span class="faktur-tax-id">NITKU: ****...1234000000</span>
+                    </div>
+                    <div class="faktur-party faktur-party--flag-crimson" id="fk-buyer-box">
+                      <span class="faktur-party-label">Pembeli BKP / Penerima JKP</span>
+                      <strong id="fk-buyer-name">PT Sinar Kemas Utama</strong>
+                      <span class="faktur-tax-id" id="fk-buyer-npwp">NPWP Sumber: **** **** **** 0143</span>
+                      <span class="faktur-tax-id" id="fk-buyer-nitku">NITKU: ****...0143000000</span>
+                      <span class="faktur-callout faktur-callout--crimson" id="fk-buyer-callout">ERP: **** **** **** 0142</span>
+                    </div>
+                  </div>
+                  <table class="faktur-items">
+                    <thead>
+                      <tr>
+                        <th scope="col">Kode</th>
+                        <th scope="col">Nama Barang Kena Pajak / Jasa Kena Pajak</th>
+                        <th scope="col">Harga Jual (Rp)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="kf-mono">000000</td>
+                        <td id="fk-item-desc">Karton Kemasan Corrugated 40x30cm (100 karton x Rp200.000)</td>
+                        <td class="kf-num" id="fk-item-price">20.000.000,00</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <div class="faktur-totals">
+                    <div class="faktur-total-row">
+                      <span>Harga Jual / Penggantian</span>
+                      <span class="kf-num" id="fk-subtotal">Rp20.000.000,00</span>
+                    </div>
+                    <div class="faktur-total-row">
+                      <span>Dasar Pengenaan Pajak (DPP Nilai Lain 11/12)</span>
+                      <span class="kf-num" id="fk-dpp">Rp18.333.333,33</span>
+                    </div>
+                    <div class="faktur-total-row" id="fk-ppn-row">
+                      <span>Jumlah PPN (12% x DPP Nilai Lain)</span>
+                      <span class="kf-num" id="fk-ppn">Rp2.200.000,00</span>
+                    </div>
+                    <div class="faktur-total-row faktur-total-row--strong">
+                      <span>Total Tagihan + PPN</span>
+                      <span class="kf-num" id="fk-total">Rp22.200.000,00</span>
+                    </div>
+                  </div>
+                  <div class="faktur-foot">
+                    <span class="kf-num" id="fk-ref">Referensi: INV/2027/01/0143 · SJ-118</span>
+                    <span>Format Coretax DJP · Contoh Simulasi</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2: Official Coretax TaxInvoiceBulk.xml Schema -->
+              <div id="ev-panel-xml" role="tabpanel" aria-labelledby="ev-tab-xml" hidden>
+                <div class="ui-code">
+                  <div class="ui-code-head">
+                    <span id="ev-filename">TaxInvoiceBulk.xml · 04002700000000143</span>
+                    <button class="ui-btn ui-btn--ghost ui-btn--sm" id="copy-evidence" type="button">
+                      <i class="ph ph-copy" aria-hidden="true"></i>
+                      <span id="copy-label">Salin</span>
+                    </button>
+                  </div>
+                  <div class="ui-code-body" id="ev-code" role="region" aria-label="Cuplikan resmi TaxInvoiceBulk.xml"></div>
+                </div>
+              </div>
+
+              <p class="sandbox-stage-note" id="audit-status" role="status">Data Simulasi Ilustratif · Berkas lokal tidak dibaca atau diunggah (zero upload).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: PRICING & FAQ -->
+    <section class="arch-band" id="harga" aria-labelledby="pricing-title">
+      <div class="arch-shell">
+        <div class="arch-pad--tight">
+          <div class="section-intro section-intro--split">
+            <h2 class="heading-section" id="pricing-title">Pilih sesuai <span class="heading-muted">volume faktur Anda.</span></h2>
+            <p class="lead-copy">Tiga paket dengan kuota, biaya tambahan, dan waktu layanan yang jelas.</p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-col">
+            <div class="price-overview">
+              <div class="price-head">
+                <h3>Starter</h3>
+              </div>
+              <p class="price-amount kf-num">Rp950.000</p>
+              <p class="price-unit">per bulan</p>
+              <p class="price-capacity">150 faktur per bulan</p>
+              <button class="ui-btn ui-btn--primary" type="button" data-plan="Starter" aria-pressed="false">Pilih Starter</button>
+            </div>
+            <div class="price-features">
+              <h4 class="price-features-title">Fitur &amp; ketentuan</h4>
+              <ul class="price-list" role="list">
+                <li><i class="ph ph-check" aria-hidden="true"></i>Tambahan Rp4.500 per faktur</li>
+                <li><i class="ph ph-check" aria-hidden="true"></i>1 ERP + Cek Pajak Standar</li>
+                <li><i class="ph ph-check" aria-hidden="true"></i>SLA HITL 4 jam</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="price-col price-col--featured">
+            <div class="price-overview">
+              <div class="price-head">
+                <h3>Growth</h3>
+                <span class="ui-badge ui-badge--forest">Paket Utama</span>
+              </div>
+              <p class="price-amount kf-num">Rp1.500.000</p>
+              <p class="price-unit">per bulan</p>
+              <p class="price-capacity">300 faktur per bulan</p>
+              <button class="ui-btn ui-btn--primary" type="button" data-plan="Growth" aria-pressed="false">Pilih Growth</button>
+            </div>
+            <div class="price-features">
+              <h4 class="price-features-title">Fitur &amp; ketentuan</h4>
+              <ul class="price-list" role="list">
+                <li><i class="ph ph-check" aria-hidden="true"></i>Tambahan Rp3.500 per faktur</li>
+                <li><i class="ph ph-check" aria-hidden="true"></i>1 ERP + WA Gateway + 3-Way Lengkap</li>
+                <li><i class="ph ph-check" aria-hidden="true"></i>SLA Prioritas &le;15 menit</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="price-col">
+            <div class="price-overview">
+              <div class="price-head">
+                <h3>Scale</h3>
+              </div>
+              <p class="price-amount kf-num">Rp2.500.000</p>
+              <p class="price-unit">per bulan</p>
+              <p class="price-capacity">750 faktur per bulan</p>
+              <button class="ui-btn ui-btn--primary" type="button" data-plan="Scale" aria-pressed="false">Pilih Scale</button>
+            </div>
+            <div class="price-features">
+              <h4 class="price-features-title">Fitur &amp; ketentuan</h4>
+              <ul class="price-list" role="list">
+                <li><i class="ph ph-check" aria-hidden="true"></i>Tambahan Rp2.500 per faktur</li>
+                <li><i class="ph ph-check" aria-hidden="true"></i>Multi-ERP + Multi-NITKU + Custom API</li>
+                <li><i class="ph ph-check" aria-hidden="true"></i>SLA Dedikasi 5 menit</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <p class="pricing-status" id="price-status" role="status">Pemilihan paket pada demo ini bersifat simulasi dan tidak membuat langganan atau tagihan.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 7B: FAQ WITH GENEROUS WHITESPACE -->
+    <section class="arch-band" id="faq" aria-labelledby="faq-title">
+      <div class="arch-shell">
+        <div class="faq-grid">
+          <div>
+            <h2 class="heading-section" id="faq-title">Sebelum mulai, <span class="heading-muted">ini yang perlu diketahui.</span></h2>
+          </div>
+          <div class="ui-accordion">
+            <details class="ui-accordion-item">
+              <summary class="ui-accordion-trigger">
+                Apakah perusahaan harus pindah dari Accurate atau Mekari Jurnal?
+                <i class="ph ph-caret-down" aria-hidden="true"></i>
+              </summary>
+              <p class="ui-accordion-panel">Tidak. KasFlowAI berjalan sebagai lapisan orkestrasi di atas Accurate Online dan Mekari Jurnal. Buku besar tetap berada di ERP Anda tanpa migrasi sistem.</p>
+            </details>
+            <details class="ui-accordion-item">
+              <summary class="ui-accordion-trigger">
+                Apakah pesan penagihan WhatsApp langsung terkirim otomatis?
+                <i class="ph ph-caret-down" aria-hidden="true"></i>
+              </summary>
+              <p class="ui-accordion-panel">Untuk klien strategis dalam daftar putih VIP, setiap pesan wajib ditahan sebagai draf dan diperiksa manusia terlebih dahulu. Demo ini tidak mengirim pesan nyata ke siapa pun.</p>
+            </details>
+            <details class="ui-accordion-item">
+              <summary class="ui-accordion-trigger">
+                Bagaimana pemisahan faktur pengganti dan pembatalan di Coretax?
+                <i class="ph ph-caret-down" aria-hidden="true"></i>
+              </summary>
+              <p class="ui-accordion-panel">Sistem menerapkan triase deterministik PER-11/PJ/2025: kesalahan identitas NPWP atau NITKU yang terkena Pasal 49 dan Pasal 33 huruf b otomatis diblokir agar tidak keliru dibuat sebagai faktur pengganti Pasal 48. Wajib Pajak selalu memegang sign-off akhir.</p>
+            </details>
+            <details class="ui-accordion-item">
+              <summary class="ui-accordion-trigger">
+                Apakah berkas yang dipilih di sandbox diunggah ke server?
+                <i class="ph ph-caret-down" aria-hidden="true"></i>
+              </summary>
+              <p class="ui-accordion-panel">Tidak. Pemilih berkas lokal pada demo hanya menampilkan nama file di peramban. Isi berkas tidak dibaca atau dikirim, dan seluruh hasil diagnostik berasal dari 50 faktur sintetis.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: DARK ATMOSPHERIC FOREST CLOSING CTA -->
+    <section class="arch-band" aria-labelledby="closing-title">
+      <div class="arch-shell closing-wrap">
+        <div class="closing-banner forest-atmosphere kf-dark-scope">
+          <h2 class="heading-section heading-section--dark" id="closing-title">Kendalikan arus kas dan kepatuhan Coretax hari ini.</h2>
+          <p class="lead-copy lead-copy--dark">Mulai dari 50 faktur simulasi. Lihat mana yang selesai otomatis dan mana yang membutuhkan keputusan manusia.</p>
+          <div class="hero-cta-stack">
+            <a class="ui-btn ui-btn--inverted" href="#sandbox">Coba Audit 50 Faktur</a>
+            <a class="ui-link-quiet ui-link-quiet--dark" href="./dashboard.html">Buka Demo Dashboard <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="arch-shell">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#main">
+            <svg class="brand-mark" aria-hidden="true"><use href="#brand-mark"/></svg>
+            KasFlowAI
+          </a>
+          <p>Faktur rapi. Keputusan tenang.<br>Di atas ERP yang Anda percaya.</p>
+          <div class="footer-meta">
+            <span class="ui-marker"><span class="ui-marker-dot" aria-hidden="true"></span>Mode demo aktif</span>
+            <span class="ui-badge">Data Simulasi Ilustratif</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Produk</h3>
+          <ul>
+            <li><a href="#produk">Cara kerja</a></li>
+            <li><a href="#ekosistem">Integrasi</a></li>
+            <li><a href="#harga">Harga</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Kontrol</h3>
+          <ul>
+            <li><a href="#keamanan">Keamanan</a></li>
+            <li><a href="#keamanan">Privasi data</a></li>
+            <li><a href="#faq">Tanya jawab</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Jelajahi</h3>
+          <ul>
+            <li><a href="./dashboard.html">Demo Dashboard</a></li>
+            <li><a href="./dashboard.html#review">Reviewer</a></li>
+            <li><a href="#sandbox">Audit 50 faktur</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-art" aria-hidden="true">
+      <img src="./assets/footer-folios.jpg" alt="" width="1344" height="756" loading="lazy">
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+      /* 3. Diagnostic Audit Sandbox 50 Faktur (Authentic Faktur Pajak Coretax + Official TaxInvoiceBulk.xml) */
+      const findings = {
+        tax: {
+          filename: 'TaxInvoiceBulk.xml · NSFP 04002700000000143',
+          stageCaption: 'Bukti sumber · 04002700000000143',
+          diff: 'NPWP Dokumen (0143) vs ERP (0142)',
+          rule: 'PER-11/PJ/2025 Pasal 49 + Pasal 33 huruf b',
+          action: 'Ekspor XML diblokir. Lakukan pembatalan wajib, bukan faktur pengganti.',
+          linkHref: './dashboard.html#collection-tax',
+          faktur: {
+            trx: 'Kode 04 · Normal (DPP Nilai Lain 11/12)',
+            nsfp: '04002700000000143',
+            date: '14 Jan 2027',
+            buyerName: 'PT Sinar Kemas Utama',
+            buyerNpwp: 'NPWP Sumber: **** **** **** 0143',
+            buyerNitku: 'NITKU: ****...0143000000',
+            buyerFlag: 'faktur-party faktur-party--flag-crimson',
+            buyerCallout: 'ERP: **** **** **** 0142',
+            buyerCalloutClass: 'faktur-callout faktur-callout--crimson',
+            itemDesc: 'Karton Kemasan Corrugated 40x30cm (100 karton x Rp200.000)',
+            itemPrice: '20.000.000,00',
+            subtotal: 'Rp20.000.000,00',
+            dpp: 'Rp18.333.333,33',
+            ppn: 'Rp2.200.000,00',
+            ppnFlag: 'faktur-total-row',
+            total: 'Rp22.200.000,00',
+            ref: 'Referensi: INV/2027/01/0143 · SJ-118'
+          },
+          code: [
+            ['', '<TaxInvoiceBulk xsi:noNamespaceSchemaLocation="TaxInvoice.xsd">'],
+            ['', '  <TaxInvoice><TaxInvoiceOpt>Normal</TaxInvoiceOpt><TrxCode>04</TrxCode>'],
+            ['crimson', '    <BuyerTin>****-****-****-0143</BuyerTin>  <!-- MISMATCH ERP 0142 -->'],
+            ['', '    <GoodService><TaxBase>20000000.00</TaxBase><OtherTaxBase>18333333.33</OtherTaxBase>'],
+            ['', '      <VATRate>12</VATRate><VAT>2200000.00</VAT></GoodService>'],
+            ['crimson', '    <!-- BLOCKED: PER-11/PJ/2025 Pasal 49 & 33b (Wajib Pembatalan) -->'],
+            ['', '  </TaxInvoice></TaxInvoiceBulk>']
+          ]
+        },
+        vat: {
+          filename: 'TaxInvoiceBulk.xml · NSFP 04002700000000145',
+          stageCaption: 'Bukti sumber · 04002700000000145',
+          diff: 'PPN Sumber Rp2.200.750 vs Sistem Rp2.200.000',
+          rule: 'Hard Gate: Selisih PPN > Rp500 & Confidence 94,2%',
+          action: 'Persetujuan terkunci. Verifikasi ulang nominal PPN pada dokumen sumber.',
+          linkHref: './dashboard.html#review',
+          faktur: {
+            trx: 'Kode 04 · Normal (DPP Nilai Lain 11/12)',
+            nsfp: '04002700000000145',
+            date: '14 Jan 2027',
+            buyerName: 'CV Pangan Mitra Bogor',
+            buyerNpwp: 'NPWP: **** **** **** 0145',
+            buyerNitku: 'NITKU: ****...0145000000',
+            buyerFlag: 'faktur-party',
+            buyerCallout: '',
+            buyerCalloutClass: 'faktur-callout',
+            itemDesc: 'Kemasan Food Grade Tray PP (100 box x Rp200.000)',
+            itemPrice: '20.000.000,00',
+            subtotal: 'Rp20.000.000,00',
+            dpp: 'Rp18.333.333,33',
+            ppn: 'Rp2.200.750,00 (+Rp750)',
+            ppnFlag: 'faktur-total-row faktur-total-row--flag-amber',
+            total: 'Rp22.200.750,00',
+            ref: 'Referensi: INV/2027/01/0145 · SJ-121'
+          },
+          code: [
+            ['', '<TaxInvoice><TaxInvoiceDate>2027-01-14</TaxInvoiceDate><TrxCode>04</TrxCode>'],
+            ['', '  <GoodService><Name>Kemasan Food Grade Tray PP</Name>'],
+            ['', '    <TaxBase>20000000.00</TaxBase><OtherTaxBase>18333333.33</OtherTaxBase>'],
+            ['amber', '    <VATRate>12</VATRate><VAT>2200750.00</VAT>  <!-- EXPECTED 2200000.00 -->'],
+            ['amber', '    <!-- GATE: VAT_DELTA_750 > 500 & CONFIDENCE 94.2% -->'],
+            ['', '  </GoodService></TaxInvoice>']
+          ]
+        },
+        vip: {
+          filename: 'WhatsAppDraft.txt · NSFP 04002700000000144',
+          stageCaption: 'Bukti sumber · 04002700000000144',
+          diff: 'Akun VIP · Jatuh tempo lewat 9 hari (Draf v1)',
+          rule: 'VIP-Client Whitelist & Draft-Only Gate',
+          action: 'Periksa penerima dan nada pesan sebelum menyetujui draf pengiriman WhatsApp.',
+          linkHref: './dashboard.html#collection-tax',
+          faktur: {
+            trx: 'Kode 04 · Normal (TOP 14, lewat 9 hari)',
+            nsfp: '04002700000000144',
+            date: '05 Jan 2027',
+            buyerName: 'PT Arunika Logistik',
+            buyerNpwp: 'NPWP: **** **** **** 0144',
+            buyerNitku: 'NITKU: ****...0144000000',
+            buyerFlag: 'faktur-party faktur-party--flag-amber',
+            buyerCallout: 'Daftar Putih VIP · Draf Saja',
+            buyerCalloutClass: 'faktur-callout faktur-callout--amber',
+            itemDesc: 'Pallet Wrap Industrial LLDPE 50cm (100 roll x Rp150.000)',
+            itemPrice: '15.000.000,00',
+            subtotal: 'Rp15.000.000,00',
+            dpp: 'Rp13.750.000,00',
+            ppn: 'Rp1.650.000,00',
+            ppnFlag: 'faktur-total-row',
+            total: 'Rp16.650.000,00',
+            ref: 'Referensi: INV/2027/01/0144 · Jatuh Tempo 19 Jan 2027'
+          },
+          code: [
+            ['', 'To: Finance PT Arunika Logistik (WA Tersamarkan UU PDP)'],
+            ['amber', 'Gate: VIP_DRAFT_ONLY · Auto-send dinonaktifkan'],
+            ['', 'NSFP: 04002700000000144 · Total Rp16.650.000,00 (TOP 14)'],
+            ['', 'Pesan: "Selamat pagi, mohon konfirmasi jadwal pembayaran'],
+            ['', '       faktur INV/2027/01/0144 yang jatuh tempo 19 Jan 2027."'],
+            ['emerald', 'Syarat kirim: Verifikasi penerima + setujui versi draf']
+          ]
+        }
+      };
+
+      let activeFindingKey = 'tax';
+      const renderCodeBlock = (lines) => {
+        const container = $('#ev-code');
+        container.replaceChildren(...lines.map(([tone, text], idx) => {
+          const row = document.createElement('div');
+          row.className = tone ? `ui-code-line ui-code-line--${tone}` : 'ui-code-line';
+          const ln = document.createElement('span');
+          ln.className = 'ui-code-ln';
+          ln.textContent = String(idx + 1);
+          const codeText = document.createElement('span');
+          codeText.textContent = text;
+          row.append(ln, codeText);
+          return row;
+        }));
+      };
+
+      const setEvidenceView = (view) => {
+        $$('[data-ev-view]').forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.evView === view)));
+        $('#ev-panel-faktur').hidden = view !== 'faktur';
+        $('#ev-panel-xml').hidden = view !== 'xml';
+      };
+      $$('[data-ev-view]').forEach((tab) => tab.addEventListener('click', () => setEvidenceView(tab.dataset.evView)));
+
+      const selectFinding = (key) => {
+        activeFindingKey = key;
+        const f = findings[key] || findings.tax;
+        const fk = f.faktur;
+        $$('[data-finding]').forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.finding === key)));
+        $('#ev-stage-caption').textContent = f.stageCaption;
+        $('#ev-filename').textContent = f.filename;
+        $('#ev-diff').textContent = f.diff;
+        $('#ev-rule').textContent = f.rule;
+        $('#ev-action').textContent = f.action;
+        $('#ev-link').href = f.linkHref;
+        $('#copy-label').textContent = 'Salin';
+        $('#fk-trx').textContent = fk.trx;
+        $('#fk-nsfp').textContent = fk.nsfp;
+        $('#fk-date').textContent = fk.date;
+        $('#fk-buyer-name').textContent = fk.buyerName;
+        $('#fk-buyer-npwp').textContent = fk.buyerNpwp;
+        $('#fk-buyer-nitku').textContent = fk.buyerNitku;
+        $('#fk-buyer-box').className = fk.buyerFlag;
+        const calloutEl = $('#fk-buyer-callout');
+        calloutEl.hidden = !fk.buyerCallout;
+        calloutEl.textContent = fk.buyerCallout;
+        calloutEl.className = fk.buyerCalloutClass;
+        $('#fk-item-desc').textContent = fk.itemDesc;
+        $('#fk-item-price').textContent = fk.itemPrice;
+        $('#fk-subtotal').textContent = fk.subtotal;
+        $('#fk-dpp').textContent = fk.dpp;
+        $('#fk-ppn').textContent = fk.ppn;
+        $('#fk-ppn-row').className = fk.ppnFlag;
+        $('#fk-total').textContent = fk.total;
+        $('#fk-ref').textContent = fk.ref;
+        renderCodeBlock(f.code);
+      };
+
+      selectFinding('tax');
+
+      $$('[data-finding]').forEach((btn) => btn.addEventListener('click', () => selectFinding(btn.dataset.finding)));
+
+      $('#copy-evidence').addEventListener('click', async () => {
+        const f = findings[activeFindingKey];
+        const plain = f.code.map(([, line]) => line).join('\n');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(plain);
+          }
+          $('#copy-label').textContent = 'Tersalin';
+          setTimeout(() => { $('#copy-label').textContent = 'Salin'; }, 1800);
+        } catch {
+          $('#copy-label').textContent = 'Siap salin';
+        }
+      });
+
+      $('#run-audit').addEventListener('click', () => {
+        selectFinding('tax');
+        $('#audit-status').textContent = 'Audit simulasi selesai: 42 faktur tanpa temuan, 8 perlu ditinjau. Aturan persetujuan tetap berlaku. Data Simulasi Ilustratif.';
+      });
+
+      $('#local-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        const fb = $('#file-feedback');
+        if (file) {
+          fb.textContent = `Berkas lokal terpilih: ${file.name}. Hanya nama file ditampilkan; isi tidak dibaca atau diunggah.`;
+          fb.hidden = false;
+        } else {
+          fb.hidden = true;
+        }
+      });
+
+      $('#reset-audit').addEventListener('click', () => {
+        selectFinding('tax');
+        setEvidenceView('faktur');
+        $('#local-file').value = '';
+        $('#file-feedback').hidden = true;
+        $('#audit-status').textContent = 'Data Simulasi Ilustratif · Berkas lokal tidak dibaca atau diunggah (zero upload).';
+      });
+
+      /* 5. Pricing Demo Selection */
+      $$('[data-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $$('[data-plan]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          $('#price-status').textContent = `Paket ${btn.dataset.plan} dipilih untuk simulasi. Tidak ada langganan atau tagihan dibuat.`;
+        });
+      });
+
+      /* 6. Accessible Mobile Drawer */
+      const menuBtn = $('#menu-toggle');
+      const mobileNav = $('#mobile-nav');
+      const setMenu = (open, focusBtn = false) => {
+        mobileNav.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+        menuBtn.querySelector('i').className = open ? 'ph ph-x' : 'ph ph-list';
+        if (focusBtn) menuBtn.focus();
+      };
+      menuBtn.addEventListener('click', () => setMenu(mobileNav.hidden));
+      mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mobileNav.hidden) setMenu(false, true);
+      });
+      document.addEventListener('click', (e) => {
+        if (!mobileNav.hidden && !mobileNav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+      });
+      window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => {
+        if (e.matches) setMenu(false);
+      });
+    })();
+  </script>
+</body>
+</html>

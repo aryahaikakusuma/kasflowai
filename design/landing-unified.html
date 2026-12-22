@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071511">
+<meta name="description" content="KasFlowAI membantu pemeriksaan faktur, persiapan Coretax, dan penagihan WhatsApp tanpa mengganti ERP. Pratinjau dengan data simulasi.">
+<title>KasFlowAI — Faktur lebih rapi. Keputusan tetap di Anda.</title>
+<link rel="stylesheet" href="./fonts/schibsted-grotesk.css">
+<link rel="stylesheet" href="./fonts/public-sans.css">
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--background,#fff);color:var(--foreground,#171717);font-family:'Public Sans',sans-serif}.dark{background:#071511;color:#fff}.site-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 5%;border-bottom:1px solid #33483c}.brand{font-family:'Schibsted Grotesk',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.04em}nav{display:flex;gap:22px;font-size:13px}a{color:inherit;text-underline-offset:4px}nav a{text-decoration:none}a:focus-visible,summary:focus-visible{outline:3px solid #a87b28;outline-offset:5px}h1,h2,h3{font-family:'Schibsted Grotesk',sans-serif;font-weight:500;text-wrap:balance}h1{font-size:clamp(36px,6.8vw,66px);line-height:1.06;letter-spacing:-.04em;margin:0;max-width:740px}h2{font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-.03em;margin:0 0 16px}h3{font-size:20px;margin:0 0 12px}p{line-height:1.65}.hero{padding:68px 7% 52px}.hero>p{max-width:540px;color:#bed0c3;font-size:16px;margin:24px 0}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 20px;background:#fff;color:#173f35;font-size:14px;font-weight:600;text-decoration:none}.hero .note{font-size:12px;margin:14px 0 0}.integration{margin-top:44px;padding-top:20px;border-top:1px solid #33483c;font-size:13px;line-height:1.6;color:#bed0c3}.section{padding:56px 7%;border-bottom:1px solid var(--line)}.intro{max-width:600px;color:var(--quiet);font-size:15px;margin:0 0 28px}.example{border:1px solid var(--line);background:#fff}.example-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:18px 22px;border-bottom:1px solid var(--line)}.example-head strong{font-size:16px}.caption{font-size:12px;color:var(--quiet)}.summary{padding:22px;font-size:18px;line-height:1.5;border-bottom:1px solid var(--line)}.summary span{color:var(--quiet)}.case{padding:22px}.case-label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}.status{color:#785009;background:#fff3d9;padding:4px 8px;font-weight:600}.case h3{margin:18px 0 8px;font-size:24px;font-variant-numeric:tabular-nums}.case p{font-size:14px;color:var(--quiet);max-width:580px;margin:0}.case .decision{color:var(--ink);margin-top:14px}details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-size:14px;font-weight:600;min-height:24px}details p,details li{font-size:14px;color:var(--quiet);line-height:1.65}details li{margin:8px 0}details ul{padding-left:20px}.pricing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:12px 0 24px}.plan{border-top:2px solid var(--forest);padding-top:20px}.price{font-family:'Schibsted Grotesk',sans-serif;font-size:clamp(22px,3vw,30px);font-weight:500;font-variant-numeric:tabular-nums;margin:0}.plan p:not(.price){font-size:13px;color:var(--quiet);margin:8px 0}.plan small{font-size:12px;color:var(--quiet)}.pricing-note{margin:0;font-size:13px;color:var(--quiet)}.faq details:first-of-type{margin-top:26px}footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 7%;font-size:12px;color:var(--quiet)}::selection{background:#cce3bc;color:#071511}@media(hover:hover) and (pointer:fine){nav a:hover{text-decoration:underline}.cta:hover{background:#e6efdf}summary:hover{color:#11764f}}@media(max-width:540px){.site-header{padding:16px 5%}nav{gap:14px}.hero{padding:44px 6% 36px}.section{padding:36px 6%}.pricing{grid-template-columns:1fr;gap:24px}.plan{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.plan h3{grid-column:1/-1}.plan p,.plan small{grid-column:1/-1}.integration{margin-top:30px}.example-head,.summary,.case{padding:18px}}
+
+
+    html { scroll-behavior: auto; }
+    .combined-flow { color: var(--kf-text); }
+    .flow-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 48px; margin-bottom: 28px; }
+    .flow-intro h2 { max-width: 570px; font-size: clamp(26px, 3.5vw, 40px); font-weight: 500; line-height: 1.15; letter-spacing: -.035em; }
+    .flow-intro h2 span { color: var(--kf-text-muted); }
+    .flow-intro p { max-width: 460px; color: var(--kf-text-muted); font-size: 15px; line-height: 1.65; }
+    .flow-board { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); border: 1px solid var(--kf-border-subtle); border-radius: var(--kf-radius-lg); overflow: clip; }
+    .flow-matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flow-cell { min-width: 0; padding: 28px; }
+    .flow-cell:nth-child(odd) { border-right: 1px solid var(--kf-border-subtle); }
+    .flow-cell:nth-child(-n+2) { border-bottom: 1px solid var(--kf-border-subtle); }
+    .flow-cell h3 { font-size: 19px; line-height: 1.35; font-weight: 500; letter-spacing: -.02em; margin-bottom: 10px; text-wrap: pretty; }
+    .flow-cell p { font-size: 14px; color: var(--kf-text-muted); line-height: 1.7; }
+    .flow-control { min-width: 0; display: flex; flex-direction: column; align-items: start; padding: 28px; background: radial-gradient(ellipse at bottom right, #104733 0%, transparent 60%), var(--kf-dark-base); color: var(--kf-on-dark); }
+    .flow-control h3 { font-size: 23px; line-height: 1.35; font-weight: 500; letter-spacing: -.025em; text-wrap: pretty; }
+    .control-list { width: 100%; margin: 26px 0 16px; }
+    .control-list div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 10px 0; border-top: 1px solid var(--kf-dark-border); font-size: 12px; }
+    .control-list div:last-child { border-bottom: 1px solid var(--kf-dark-border); }
+    .control-list dd { margin: 0; color: var(--kf-dark-emerald); }
+    .control-list div:last-child dd { color: var(--kf-dark-amber); }
+    .control-rules { width: 100%; margin: 0 0 24px; color: var(--kf-on-dark-muted); font-size: 12px; }
+    .control-rules summary { min-height: 36px; padding: 8px 0; text-underline-offset: 4px; }
+    .control-rules ul { padding: 8px 0 0 18px; }
+    .control-rules li { margin-bottom: 8px; line-height: 1.6; }
+    .flow-control .ui-btn { margin-top: auto; white-space: normal; text-align: center; padding: 12px 16px; }
+    /* This section is read, not played: no entrances, tabs, counters or hover movement. */
+    .combined-flow .ui-btn { transition: none; }
+    .combined-flow .ui-btn:hover, .combined-flow .ui-btn:active { transform: none; box-shadow: none; }
+    .flow-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--kf-ground); border: 1px solid var(--kf-border-subtle); border-radius: var(--kf-radius-lg); margin-top: 20px; overflow: clip; }
+    .flow-role { min-width: 0; padding: 24px; }
+    .flow-role + .flow-role { border-left: 1px solid var(--kf-border-subtle); }
+    .flow-role h3 { font: 600 12px/1.5 var(--kf-font-sans); color: var(--kf-brand); margin-bottom: 10px; }
+    .flow-role strong { display: block; font-size: 15px; line-height: 1.4; font-weight: 500; margin-bottom: 8px; }
+    .flow-role p { font-size: 13px; color: var(--kf-text-muted); line-height: 1.65; }
+    .pilot-targets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 20px; border: 1px solid var(--kf-border-subtle); border-radius: var(--kf-radius-lg); overflow: clip; }
+    .pilot-targets div { min-width: 0; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; }
+    .pilot-targets div + div { border-left: 1px solid var(--kf-border-subtle); }
+    .pilot-targets dt { order: 1; color: var(--kf-text-muted); font-size: 12px; line-height: 1.6; }
+    .pilot-targets dd { margin: 0; font: 600 27px/1.1 var(--kf-font-display); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+    .pilot-note { margin-top: 12px; color: var(--kf-text-muted); font-size: 12px; line-height: 1.6; }
+    .pilot-note strong { font-weight: 600; color: var(--kf-text); }
+    @media (max-width: 900px) {
+      .flow-intro { gap: 28px; }
+      .flow-cell, .flow-control { padding: 22px; }
+      .flow-control h3 { font-size: 20px; }
+      .flow-role { padding: 18px; }
+      .pilot-targets div { padding: 20px 18px; }
+    }
+    @media (max-width: 680px) {
+      .flow-intro { grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
+      .flow-board { grid-template-columns: 1fr; }
+      .flow-control { border-top: 1px solid var(--kf-border-subtle); padding: 24px; }
+      .flow-control h3 { max-width: 430px; font-size: 24px; }
+      .flow-roles, .pilot-targets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-role:nth-child(3), .pilot-targets div:nth-child(3) { border-left: 0; }
+      .flow-role:nth-child(n+3), .pilot-targets div:nth-child(n+3) { border-top: 1px solid var(--kf-border-subtle); }
+    }
+    @media (max-width: 420px) {
+      .flow-matrix { grid-template-columns: 1fr; }
+      .flow-cell:nth-child(odd) { border-right: 0; }
+      .flow-cell:not(:last-child) { border-bottom: 1px solid var(--kf-border-subtle); }
+      .flow-roles { grid-template-columns: 1fr; }
+      .flow-role + .flow-role { border-left: 0; border-top: 1px solid var(--kf-border-subtle); }
+      .pilot-targets dd { font-size: 24px; }
+    }
+  
+
+.mockup { --forest:var(--kf-brand); --ink:var(--kf-text); --paper:var(--kf-surface); --line:var(--kf-border-subtle); --quiet:var(--kf-text-muted); background:var(--paper); color:var(--ink); }
+.page-shell { max-width:1280px; margin:0 auto; }
+body { background:var(--kf-ground); color:var(--kf-text); }
+.site-header { background:var(--kf-dark-base); color:var(--kf-on-dark); padding-inline:7%; }
+.hero h1 { color:var(--kf-on-dark); }
+.hero .integration { max-width:740px; }
+.combined-flow { background:var(--kf-surface); }
+.flow-intro h2 { margin-bottom:0; }
+.flow-control h3 { margin:0; }
+.control-rules { border-top:0; padding:0; }
+.control-rules summary { font-size:12px; font-weight:400; }
+.control-rules li { color:var(--kf-on-dark-muted); font-size:12px; }
+.control-rules summary:focus-visible { outline-color:var(--kf-on-dark); }
+.control-rules summary:hover { color:var(--kf-on-dark); }
+.flow-control .ui-btn { font-weight:600; }
+.audit-layout { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:40px; align-items:start; }
+.audit-note { margin-top:16px; font-size:12px; color:var(--kf-text-muted); }
+#contoh { background:var(--kf-ground); }
+#contoh h2 { max-width:450px; }
+.faq a { text-decoration:underline; }
+.cta { border-radius:var(--kf-radius-md); }
+.site-footer { border-top:1px solid var(--kf-border-subtle); }
+@media(max-width:760px){.audit-layout{grid-template-columns:1fr;gap:0}}
+@media(max-width:540px){.site-header{padding-inline:6%;flex-wrap:wrap}.site-header nav{font-size:12px;gap:16px}.section{padding-block:40px}}
+</style>
+</head>
+<body>
+<a class="ui-skip ui-btn ui-btn--primary" href="#main">Lewati navigasi</a>
+<div class="page-shell mockup">
+<header class="site-header"><a class="brand" href="#main" aria-label="KasFlowAI, beranda">KasFlowAI</a><nav aria-label="Navigasi utama"><a href="#cara-kerja">Cara kerja</a><a href="#contoh">Contoh audit</a><a href="#harga">Harga</a></nav></header>
+<main id="main">
+<section class="hero dark" aria-labelledby="hero-title">
+<h1 id="hero-title">Faktur lebih rapi.<br>Keputusan tetap di Anda.</h1>
+<p>Bantu tim finance memeriksa faktur, menyiapkan Coretax, dan menagih lewat WhatsApp—tanpa mengganti ERP.</p>
+<a class="cta" href="#contoh">Lihat contoh audit 50 faktur</a>
+<p class="note">Data simulasi. Tidak perlu mengunggah dokumen.</p>
+<div class="integration">Dirancang untuk pengguna <strong>Accurate Online</strong> dan <strong>Mekari Jurnal</strong>.</div>
+</section>
+<section class="section combined-flow" id="cara-kerja" aria-labelledby="flow-title">
+    <header class="flow-intro">
+      <h2 id="flow-title">Kendali penuh lintas ERP <span>untuk setiap peran tim keuangan.</span></h2>
+      <p>Dari pemeriksaan pajak hingga pelunasan, satu alur kerja dengan bukti yang jelas dan keputusan akhir di tangan tim Anda.</p>
+    </header>
+
+    <div class="flow-board">
+      <div class="flow-matrix">
+        <article class="flow-cell">
+          <h3>Tahap 1: Pajak siap saat barang diterima.</h3>
+          <p>Cocokkan surat jalan dan faktur pada H-0. Siapkan XML Coretax untuk ditinjau, tanpa menunggu pelunasan kas.</p>
+        </article>
+        <article class="flow-cell">
+          <h3>Tahap 2: Tagih, cocokkan, lunasi.</h3>
+          <p>Selama TOP 14–60 hari, bantu penagihan WhatsApp. Saat pembayaran masuk, cocokkan mutasi bank hingga selisih Rp0.</p>
+        </article>
+        <article class="flow-cell">
+          <h3>Kurangi pencocokan manual.</h3>
+          <p>Dokumen dari WhatsApp dibaca dan dicocokkan dengan ERP. Tim fokus pada pengecualian yang perlu diperiksa.</p>
+        </article>
+        <article class="flow-cell">
+          <h3>ERP Anda tetap jadi pusatnya.</h3>
+          <p>Dirancang di atas Accurate Online dan Mekari Jurnal. Buku besar tetap di sistem yang sudah Anda gunakan, tanpa migrasi.</p>
+        </article>
+      </div>
+
+      <aside class="flow-control kf-dark-scope" aria-labelledby="control-title">
+        <h3 id="control-title">Bukan mengganti manusia. Memberi bukti jelas sebelum keputusan dibuat.</h3>
+        <dl class="control-list">
+          <div><dt>Perlindungan identitas</dt><dd>Tokenisasi lokal</dd></div>
+          <div><dt>Jejak audit</dt><dd>SHA-256</dd></div>
+          <div><dt>Persetujuan wajib</dt><dd>Tidak dapat dilewati</dd></div>
+        </dl>
+        <details class="control-rules">
+          <summary>Lihat 5 aturan kendali manusia</summary>
+          <ul>
+            <li>Transaksi &gt; Rp25 juta wajib ditinjau.</li>
+            <li>Selisih PPN &gt; Rp500 wajib ditinjau.</li>
+            <li>Confidence ekstraksi &lt; 95% wajib ditinjau.</li>
+            <li>Penagihan klien VIP ditahan sebagai draf.</li>
+            <li>XML Coretax memerlukan sign-off Wajib Pajak.</li>
+          </ul>
+        </details>
+        <a class="ui-btn ui-btn--inverted" href="./dashboard.html">Buka Demo Dashboard</a>
+      </aside>
+    </div>
+
+    <div class="flow-roles" role="group" aria-label="Manfaat untuk setiap peran">
+      <article class="flow-role"><h3>Owner &amp; CFO</h3><strong>Likuiditas lebih terbaca.</strong><p>Pantau piutang tertahan dan keputusan bernilai besar dalam satu ringkasan.</p></article>
+      <article class="flow-role"><h3>Staf Finance &amp; AR</h3><strong>Fokus pada pengecualian.</strong><p>Tinjau selisih dan draf penagihan, bukan mengulang entri dokumen.</p></article>
+      <article class="flow-role"><h3>Staf Pajak &amp; Coretax</h3><strong>Periksa sebelum impor.</strong><p>Tinjau temuan pajak dan bukti sumber sebelum memberi persetujuan XML.</p></article>
+      <article class="flow-role"><h3>Konsultan Pajak KJA</h3><strong>Telusuri setiap keputusan.</strong><p>Ikuti bukti visual dan jejak audit SHA-256 saat melakukan pemeriksaan.</p></article>
+    </div>
+
+    <dl class="pilot-targets" aria-label="Target Pilot Y0, bukan hasil historis" aria-describedby="pilot-note">
+      <div><dt>Target pengurangan waktu klerikal</dt><dd>≥70%</dd></div>
+      <div><dt>Target ekstraksi per faktur</dt><dd>&lt;45 dtk</dd></div>
+      <div><dt>Target akurasi rekonsiliasi</dt><dd>≥99,2%</dd></div>
+      <div><dt>Target percepatan DSO</dt><dd>≥20%</dd></div>
+    </dl>
+    <p class="pilot-note" id="pilot-note"><strong>Target Pilot Y0.</strong> Hipotesis untuk diuji, bukan hasil historis klien. Demo menggunakan Data Simulasi Ilustratif, tanpa koneksi ERP atau pengiriman WhatsApp nyata.</p>
+  </section>
+<section class="section" id="contoh" aria-labelledby="example-title">
+<div class="audit-layout"><div><h2 id="example-title">Yang perlu perhatian,<br>langsung terlihat.</h2>
+<p class="intro">Tidak perlu memeriksa semuanya satu per satu. Mulai dari temuan yang membutuhkan keputusan tim Anda.</p>
+</div><div><div class="example">
+<div class="example-head"><strong>Ringkasan audit · 50 faktur</strong><span class="caption">Data Simulasi Ilustratif</span></div>
+<div class="summary"><strong>42</strong> tanpa temuan <span>·</span> <strong>8</strong> perlu ditinjau</div>
+<article class="case">
+<div class="case-label"><span>Contoh temuan · INV-SIM-0142</span><span class="status">Perlu tinjauan Finance</span></div>
+<h3>Rp33.300.000</h3>
+<p>Bukti transaksi cocok, selisih Rp0. Nilai transaksi melewati ambang Rp25 juta.</p>
+<p class="decision"><strong>Langkah berikutnya:</strong> Finance memeriksa bukti sebelum memberi persetujuan.</p>
+</article>
+</div>
+<p class="audit-note">Tanpa temuan bukan berarti otomatis disetujui. Aturan tinjauan dan sign-off tetap berlaku.</p></div></div>
+</section>
+<section class="section" id="harga" aria-labelledby="pricing-title">
+<h2 id="pricing-title">Pilih sesuai volume faktur.</h2>
+<div class="pricing">
+<article class="plan"><h3>Starter</h3><p class="price">Rp950.000</p><small>per bulan · 150 faktur</small><p>1 ERP + cek pajak standar</p></article>
+<article class="plan"><h3>Growth</h3><p class="price">Rp1.500.000</p><small>per bulan · 300 faktur</small><p>1 ERP + WhatsApp + rekonsiliasi 3-way</p></article>
+<article class="plan"><h3>Scale</h3><p class="price">Rp2.500.000</p><small>per bulan · 750 faktur</small><p>Multi-ERP + multi-NITKU + custom API</p></article>
+</div>
+<details><summary>Biaya tambahan dan waktu layanan</summary><p>Starter: Rp4.500/faktur tambahan, SLA HITL 4 jam.<br>Growth: Rp3.500/faktur tambahan, SLA prioritas ≤ 15 menit.<br>Scale: Rp2.500/faktur tambahan, SLA dedikasi 5 menit.</p></details>
+<p class="pricing-note">Contoh tampilan paket, bukan formulir pembelian.</p>
+</section>
+<section class="section faq" aria-labelledby="faq-title">
+<h2 id="faq-title">Sebelum mulai.</h2>
+<details><summary>Apakah saya harus mengganti ERP?</summary><p>Tidak. KasFlowAI dirancang sebagai lapisan kerja di atas Accurate Online dan Mekari Jurnal. Buku besar tetap berada di ERP Anda.</p></details>
+<details><summary>Apakah contoh ini memproses data sungguhan?</summary><p>Tidak. Seluruh angka merupakan Data Simulasi Ilustratif. Contoh ini tidak membaca atau mengunggah dokumen, menghubungkan ERP, mengirim WhatsApp, atau mengimpor XML ke Coretax.</p></details>
+<details><summary>Di mana saya melihat bukti dan detail teknis?</summary><p>Buka <a href="./dashboard.html">demo dashboard</a> untuk melihat pemeriksaan dokumen, pratinjau XML, penagihan VIP, dan jejak audit dengan data simulasi.</p></details>
+</section>
+</main>
+<footer class="site-footer"><strong>KasFlowAI</strong><span>Data Simulasi Ilustratif · Bukan layanan produksi</span></footer>
+</div>
+</body>
+</html>

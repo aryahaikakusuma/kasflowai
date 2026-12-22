@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071511">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Decision Inbox KasFlowAI. Periksa bukti, putuskan rekonsiliasi, dan kendalikan penagihan serta Coretax dalam satu ruang kerja.">
+  <title>Ringkasan | KasFlowAI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath fill='%23175E34' d='M9.5 2H24.2V9.8C24.2 11.9 25.9 13.6 28 13.6H35V33.5C35 36 33 38 30.5 38H9.5C7 38 5 36 5 33.5V6.5C5 4 7 2 9.5 2Z'/%3E%3Cpath fill='%23175E34' d='M27.4 2.4L34.6 9.6C35 10 34.7 10.6 34.1 10.6H28.4C27.5 10.6 26.8 9.9 26.8 9V3.1C26.8 2.5 27 2 27.4 2.4Z'/%3E%3Cpath fill='%23FFFFFF' d='M20.2 11.4C20.6 15.8 22.8 18 27.2 18.4C22.8 18.8 20.6 21 20.2 25.4C19.8 21 17.6 18.8 13.2 18.4C17.6 18 19.8 15.8 20.2 11.4Z'/%3E%3Cpath fill='%23FFFFFF' d='M13.4 24.6C13.7 27.1 14.9 28.3 17.4 28.6C14.9 28.9 13.7 30.1 13.4 32.6C13.1 30.1 11.9 28.9 9.4 28.6C11.9 28.3 13.1 27.1 13.4 24.6Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./fonts/schibsted-grotesk.css">
+  <link rel="stylesheet" href="./fonts/public-sans.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./dashboard.css">
+</head>
+<body>
+  <a class="btn skip-link" href="#main">Lewati ke ruang kerja</a>
+  <div class="drawer-shade" id="drawer-shade" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi ruang kerja">
+    <div class="row between">
+      <a class="brand" href="./landing.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path fill="var(--kf-live)" d="M9.5 2H24.2V9.8C24.2 11.9 25.9 13.6 28 13.6H35V33.5C35 36 33 38 30.5 38H9.5C7 38 5 36 5 33.5V6.5C5 4 7 2 9.5 2Z"/><path fill="var(--kf-live)" d="M27.4 2.4L34.6 9.6C35 10 34.7 10.6 34.1 10.6H28.4C27.5 10.6 26.8 9.9 26.8 9V3.1C26.8 2.5 27 2 27.4 2.4Z"/><path fill="#FFFFFF" d="M20.2 11.4C20.6 15.8 22.8 18 27.2 18.4C22.8 18.8 20.6 21 20.2 25.4C19.8 21 17.6 18.8 13.2 18.4C17.6 18 19.8 15.8 20.2 11.4Z"/><path fill="#FFFFFF" d="M13.4 24.6C13.7 27.1 14.9 28.3 17.4 28.6C14.9 28.9 13.7 30.1 13.4 32.6C13.1 30.1 11.9 28.9 9.4 28.6C11.9 28.3 13.1 27.1 13.4 24.6Z"/></svg>KasFlowAI</a>
+      <button type="button" class="btn btn--ghost icon-btn mobile-only" id="close-drawer" aria-label="Tutup navigasi"><i class="ph ph-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="workspace-card"><strong>PT Distribusi<br>Nusantara Jaya</strong><div class="badge-pair"><span class="badge badge--sage">Scale</span></div></div>
+    <nav class="rail-nav" aria-label="Halaman utama">
+      <a href="#overview" aria-current="page"><i class="ph ph-squares-four" aria-hidden="true"></i>Ringkasan</a>
+      <a href="#review"><i class="ph ph-tray" aria-hidden="true"></i>Tinjauan bukti<span class="count" id="review-badge">8</span></a>
+      <a href="#collection-tax"><i class="ph ph-chats-circle" aria-hidden="true"></i>Penagihan &amp; Coretax</a>
+    </nav>
+    <div><p class="rail-caption">Sistem &amp; kontrol</p><nav class="rail-nav" aria-label="Utilitas"><button type="button" data-sheet="erp"><i class="ph ph-plugs-connected" aria-hidden="true"></i>Integrasi ERP</button><button type="button" data-sheet="audit"><i class="ph ph-fingerprint" aria-hidden="true"></i>Jejak Audit SHA-256</button></nav></div>
+    <div class="sidebar-bottom">
+      <div class="row"><div class="avatar" aria-hidden="true">A</div><div><strong>Ayu</strong><p class="caption">Peninjau aktif</p></div><span class="dot-live" aria-hidden="true"></span></div>
+      <div class="field"><span id="role-label">Peran aktif</span><div class="role-select" id="role-select">
+        <input type="hidden" id="demo-role" name="active-role" value="Finance">
+        <button type="button" class="role-trigger" id="role-trigger" aria-labelledby="role-label role-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="role-menu"><span id="role-value">Finance</span><i class="ph ph-caret-up-down" aria-hidden="true"></i></button>
+        <!-- html-validate-disable-next prefer-native-element -->
+        <div class="role-menu" id="role-menu" role="listbox" aria-labelledby="role-label" hidden>
+          <div class="role-option" id="role-finance" role="option" tabindex="-1" data-role="Finance" aria-selected="true"><span>Finance<small>Rekonsiliasi &amp; VIP</small></span><i class="ph ph-check" aria-hidden="true"></i></div>
+          <div class="role-option" id="role-pajak" role="option" tabindex="-1" data-role="Pajak" aria-selected="false"><span>Pajak<small>Coretax &amp; XML</small></span><i class="ph ph-check" aria-hidden="true"></i></div>
+          <div class="role-option" id="role-owner" role="option" tabindex="-1" data-role="Owner" aria-selected="false"><span>Owner<small>Persetujuan penuh</small></span><i class="ph ph-check" aria-hidden="true"></i></div>
+        </div>
+      </div></div>
+    </div>
+  </aside>
+  <div class="workspace" id="workspace">
+    <header class="utility-bar">
+      <button type="button" class="btn btn--ghost icon-btn mobile-only" id="open-drawer" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar"><i class="ph ph-list" aria-hidden="true"></i></button>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><span class="company">PT Distribusi Nusantara Jaya</span><i class="ph ph-caret-right" aria-hidden="true"></i><strong id="breadcrumb-view">Ringkasan</strong></nav>
+      <div class="utility-actions">
+        <button type="button" class="input-group search-trigger" id="open-command" aria-label="Cari faktur atau buka halaman, Control K"><span class="search-leading"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><span class="search-label">Cari faktur...</span></span><kbd>⌘K</kbd></button>
+        <span class="badge sandbox-badge"><span class="dot-live" aria-hidden="true"></span>Mode Sandbox</span>
+        <time class="clock" datetime="2027-01-28T09:41:00+07:00"><span>28 Jan 2027</span><span class="sep-v"></span><span>09.41 WIB</span></time>
+        <button type="button" class="btn btn--ghost btn--compact" id="reset-button" aria-label="Reset"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i><span class="reset-label">Reset</span></button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <noscript><div class="alert alert--amber">Aktifkan JavaScript untuk membuka faktur dan meninjau keputusan.</div></noscript>
+      <section id="overview" aria-labelledby="overview-title">
+        <div class="page-header"><div><h1 id="overview-title" tabindex="-1">Ringkasan arus kas</h1><p>Yang sudah bergerak, yang perlu keputusan Anda.</p></div><a class="btn btn--primary" href="#review">Tinjau bukti<i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="kpi-strip" role="group" aria-label="Ringkasan snapshot 50 faktur">
+          <div class="kpi-cell"><p class="kpi-label">Piutang terbuka</p><p class="kpi-value num" id="kpi-receivables">Rp428.500.000</p><p class="caption">Termasuk alokasi belum disetujui</p></div>
+          <div class="kpi-cell"><p class="kpi-label">Kas teralokasi</p><p class="kpi-value num green" id="kpi-cash">Rp186.400.000</p><p class="caption">1–28 Jan 2027</p></div>
+          <div class="kpi-cell"><p class="kpi-label">DSO historis</p><p class="kpi-value num">38 <span class="muted">hari</span></p><div class="rel-anchor"><button type="button" class="btn btn--ghost" data-popover="dso-popover" aria-expanded="false" aria-controls="dso-popover">Rumus DSO<i class="ph ph-info" aria-hidden="true"></i></button><div id="dso-popover" class="popover" hidden><strong>Periode historis 30 hari</strong><p>Rp380jt / Rp300jt × 30 = 38 hari</p><p class="caption">Rata-rata piutang dibagi penjualan kredit neto. Tidak berubah oleh satu alokasi pada snapshot ini.</p></div></div></div>
+          <div class="kpi-cell"><p class="kpi-label">Perlu tinjau</p><p class="kpi-value num amber" id="kpi-review">8 faktur</p><a class="btn btn--ghost" href="#review">Buka antrean<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></div>
+        </div>
+        <div class="overview-grid">
+          <div class="stack">
+            <section class="ui-card" aria-labelledby="pipeline-title"><div class="ui-card-header"><div><h2 id="pipeline-title">Sembilan tahap, satu jejak</h2><p class="ui-card-desc">Distribusi 50 faktur aktif</p></div><span class="badge">50 faktur</span></div><div class="ui-card-content"><ol class="pipeline" id="pipeline-list"></ol><div class="stage-detail" id="stage-detail" hidden></div></div><div class="ui-card-footer row between"><span class="caption">Pilih tahap untuk melihat bukti</span><span class="tip-wrap"><button type="button" class="tip-trigger" aria-describedby="wq-tip">Target Wq ≤ 15 mnt</button><span class="tip-bubble" role="tooltip" id="wq-tip">Target waktu antrean mengikuti SLA paket. Stage 9 menandakan audit tercatat.</span></span></div></section>
+            <section class="ui-card" aria-labelledby="cash-title"><div class="ui-card-header"><div><h2 id="cash-title">Kas teralokasi</h2><p class="ui-card-desc">Januari 2027, dalam Rp juta</p></div><span class="badge badge--emerald" id="chart-total">Rp186.400.000</span></div><div class="ui-card-content"><div id="cash-chart"></div></div><div class="ui-card-footer"><button type="button" class="btn btn--ghost btn--compact" data-disclosure="cash-data" aria-expanded="false" aria-controls="cash-data"><i class="ph ph-table" aria-hidden="true"></i>Lihat tabel data</button><div id="cash-data" hidden><table class="ui-table"><caption>Kas mingguan, Januari 2027</caption><thead><tr><th scope="col">Periode</th><th scope="col" class="num">Kas teralokasi</th></tr></thead><tbody id="cash-table"></tbody></table></div></div></section>
+          </div>
+          <div class="stack overview-aside">
+            <section class="ui-card" aria-labelledby="erp-title"><div class="ui-card-header"><h2 id="erp-title">Kesehatan integrasi ERP</h2></div><div class="ui-card-content"><div class="erp-item"><div class="row between"><strong>Accurate Online</strong><i class="ph ph-check-circle green" aria-hidden="true"></i></div><div class="row between"><span class="badge badge--emerald">Tersinkron</span><time class="caption">09.38 WIB</time></div></div><div class="erp-item"><div class="row between"><strong>Mekari Jurnal</strong><i class="ph ph-clock amber" aria-hidden="true"></i></div><div id="jurnal-status"></div></div></div><div class="ui-card-footer"><button type="button" class="btn btn--ghost btn--compact" data-sheet="erp">Buka integrasi<i class="ph ph-arrow-up-right" aria-hidden="true"></i></button></div></section>
+            <section class="ui-card" aria-labelledby="calendar-title"><div class="ui-card-header"><div><h2 id="calendar-title">Kalender Coretax</h2><p class="ui-card-desc">Januari 2027</p></div><i class="ph ph-calendar-blank" aria-hidden="true"></i></div><div class="ui-card-content"><table class="calendar" aria-label="Januari 2027, beban puncak 25 sampai 31"><thead><tr><th scope="col">Sen</th><th scope="col">Sel</th><th scope="col">Rab</th><th scope="col">Kam</th><th scope="col">Jum</th><th scope="col">Sab</th><th scope="col">Min</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr><tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr><tr><td class="peak">25</td><td class="peak">26</td><td class="peak">27</td><td class="peak today" aria-current="date">28</td><td class="peak">29</td><td class="peak">30</td><td class="peak">31</td></tr></tbody></table><div class="tight"><div class="row"><span class="badge badge--amber">Beban puncak</span><span class="caption">25–31 Jan</span></div><span class="badge">Tenggat XML 15 Feb 2027</span><p class="caption">Ambang confidence dapat diperketat saat puncak sesuai kebijakan risiko.</p></div></div></section>
+          </div>
+        </div>
+        <section class="ui-card activity-card" aria-labelledby="activity-title"><div class="ui-card-header"><div><h2 id="activity-title">Aktivitas terbaru</h2><p class="ui-card-desc">Keputusan dan jejak sumber dalam sesi ini</p></div><button type="button" class="btn btn--ghost btn--compact" data-sheet="audit">Semua jejak audit<i class="ph ph-arrow-up-right" aria-hidden="true"></i></button></div><section class="table-wrap" aria-label="Tabel aktivitas terbaru" tabindex="0"><table class="ui-table activity-table"><caption id="activity-caption">2 aktivitas tercatat</caption><thead><tr><th scope="col">Waktu</th><th scope="col">Faktur</th><th scope="col">Klien</th><th scope="col">Aktivitas</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead><tbody id="activity-list"></tbody></table></section></section>
+      </section>
+      <section id="review" aria-labelledby="review-title" hidden>
+        <div class="page-header"><div><h1 id="review-title" tabindex="-1">Tinjauan bukti</h1><p>Pilih faktur, lihat alasan peninjauan, lalu periksa bukti sumbernya.</p></div><span class="badge badge--amber" id="review-count-label">8 faktur perlu keputusan</span></div>
+        <div class="inbox-frame"><div class="inbox-body"><details class="inbox-queue" id="review-queue"><summary id="review-queue-trigger"><strong>Ganti faktur</strong><span class="caption" id="review-queue-count">6 faktur tersedia</span><i class="ph ph-caret-down" aria-hidden="true"></i></summary><div class="queue-content"><div class="queue-head row between"><h2>Faktur</h2><div class="rel-anchor"><button type="button" class="btn btn--ghost btn--compact" id="filter-trigger" data-popover="gate-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="gate-menu"><i class="ph ph-funnel" aria-hidden="true"></i>Filter</button><div class="popover menu-popover" role="menu" id="gate-menu" aria-label="Filter alasan peninjauan" hidden><button type="button" class="menu-item" role="menuitemradio" aria-checked="true" data-filter="all"><span>Semua faktur</span><i class="ph ph-check" aria-hidden="true"></i></button><button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-filter="human"><span>&gt; Rp25jt</span><i class="ph ph-check" aria-hidden="true"></i></button><button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-filter="identity"><span>Pasal 49</span><i class="ph ph-check" aria-hidden="true"></i></button><button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-filter="tax"><span>PPN &gt; Rp500</span><i class="ph ph-check" aria-hidden="true"></i></button><button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-filter="vip"><span>VIP</span><i class="ph ph-check" aria-hidden="true"></i></button></div></div></div><p class="caption" id="queue-filter-label"></p><div class="queue-list" id="queue-list"></div></div></details><div class="inbox-work" id="review-work"></div></div><div id="approval-region"></div></div>
+      </section>
+      <section id="collection-tax" aria-labelledby="collection-tax-title" hidden>
+        <div class="page-header"><div><h1 id="collection-tax-title" tabindex="-1">Penagihan &amp; Coretax</h1><p>Dua antrean berbeda. Persetujuan tetap di tangan Anda.</p></div></div>
+        <div class="tabs-list collection-tabs" role="tablist" aria-label="Penagihan dan pajak"><button type="button" class="tabs-trigger" role="tab" id="tab-vip" aria-selected="true" aria-controls="panel-vip" tabindex="0" data-collection-tab="vip">WhatsApp VIP</button><button type="button" class="tabs-trigger" role="tab" id="tab-tax" aria-selected="false" aria-controls="panel-tax" tabindex="-1" data-collection-tab="tax">Gerbang XML Coretax</button></div>
+        <section id="panel-vip" role="tabpanel" aria-labelledby="tab-vip"></section><section id="panel-tax" role="tabpanel" aria-labelledby="tab-tax" hidden></section>
+      </section>
+      <p class="footer-note">Mode sandbox aktif dengan data simulasi ilustratif. Perubahan tersimpan di sesi browser ini.</p>
+    </main>
+  </div>
+  <dialog id="reset-dialog" role="alertdialog" aria-labelledby="reset-title" aria-describedby="reset-description"><div class="dialog-head"><div><h2 id="reset-title">Atur ulang sesi?</h2><p id="reset-description">Verifikasi bukti, draf, persetujuan, dan jejak audit sesi ini akan dikembalikan ke posisi awal 28 Jan 2027.</p></div></div><div class="dialog-actions"><button type="button" class="btn" data-close-dialog="reset-dialog" autofocus>Batal, lanjutkan pekerjaan</button><button type="button" class="btn btn--danger" id="confirm-reset">Reset sesi</button></div></dialog>
+  <dialog id="command-dialog" class="command-dialog" aria-labelledby="command-title"><h2 class="sr-only" id="command-title">Cari faktur atau buka halaman</h2><div class="cmd-input-row"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><label for="command-input" class="sr-only">Cari faktur, klien, atau halaman</label><input id="command-input" type="search" placeholder="Cari faktur, klien, atau halaman…" autocomplete="off"><button type="button" class="btn btn--ghost icon-btn" data-close-dialog="command-dialog" aria-label="Tutup pencarian"><i class="ph ph-x" aria-hidden="true"></i></button></div><div class="cmd-list" id="command-results"></div><div class="cmd-footer">Panah untuk berpindah, Enter untuk membuka, Esc untuk menutup</div></dialog>
+  <dialog id="utility-sheet" class="sheet" aria-labelledby="sheet-title"><div class="dialog-head"><div><h2 id="sheet-title">Integrasi ERP</h2><p id="sheet-description">Status sinkronisasi konektor ERP</p></div><button type="button" class="btn btn--ghost icon-btn" data-close-dialog="utility-sheet" aria-label="Tutup panel"><i class="ph ph-x" aria-hidden="true"></i></button></div><div id="sheet-content"></div></dialog>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script id="dashboard-model">
+
+    'use strict';
+    // All financial comparisons and mutations use integer Rupiah or integer sen.
+    // Confidence is integer basis points; rounded DPP uses BigInt rational arithmetic.
+    const DEMO_TIME = '28 Jan 2027 / 09.41 WIB';
+    const DEMO_ISO = '2027-01-28T09:41:00+07:00';
+    const ID = suffix => `INV-SIM-2701-${suffix}`;
+    const CATEGORY_LABELS = { identity: 'Identitas NPWP / NITKU', quantity: 'Kuantitas terkirim', base: 'Harga jual & DPP', tax: 'PPN & jumlah faktur', bank: 'Alokasi bank' };
+    const SOURCE_MAP = {
+      identity: [{ key: 'npwp', doc: 'Faktur', label: 'NPWP / Faktur' }, { key: 'nitku', doc: 'Faktur', label: 'NITKU / Faktur' }],
+      quantity: [{ key: 'po-quantity', doc: 'PO', label: 'Kuantitas / PO' }, { key: 'sj-quantity', doc: 'Surat Jalan', label: 'Kuantitas / Surat Jalan' }, { key: 'invoice-quantity', doc: 'Faktur', label: 'Kuantitas / Faktur' }],
+      base: [{ key: 'po-base', doc: 'PO', label: 'Harga jual / PO' }, { key: 'invoice-base', doc: 'Faktur', label: 'DPP / Faktur' }],
+      tax: [{ key: 'tax-amount', doc: 'Faktur', label: 'PPN & jumlah / Faktur' }],
+      bank: [{ key: 'bank-amount', doc: 'Bank', label: 'Mutasi & alokasi / Bank' }]
+    };
+    const STAGES = ['Penerimaan (Ingestion)', 'Tokenisasi PII (PII Tokenization)', 'Ekstraksi multimodal (Multimodal Extraction)', 'Normalisasi aritmetika (Arithmetic Normalization)', 'Pencocokan Coretax 2-Way/3-Way', 'Pemeriksaan tandingan (Adversarial Critic)', 'Gerbang confidence & risiko', 'Eksekusi API / Antrean HITL', 'SHA-256 Audit Ledger'];
+    const STAGE_SHORT = ['Penerimaan', 'Tokenisasi PII', 'Ekstraksi multimodal', 'Normalisasi aritmetika', 'Pencocokan Coretax', 'Pemeriksaan tandingan', 'Confidence & risiko', 'API / Antrean HITL', 'SHA-256 Audit Ledger'];
+    const TONES = {
+      Ramah: 'Selamat pagi, Tim Keuangan PT Arunika Logistik. Kami ingin menindaklanjuti faktur INV-SIM-2701-0144 senilai Rp16.650.000 yang jatuh tempo pada 19 Januari 2027. Boleh dibantu informasi perkiraan pembayarannya? Jika ada dokumen yang perlu kami lengkapi, kabari kami ya. Terima kasih.',
+      Ringkas: 'Selamat pagi, Tim Keuangan PT Arunika Logistik. Mohon informasi rencana pembayaran faktur INV-SIM-2701-0144 sebesar Rp16.650.000, jatuh tempo 19 Januari 2027. Kami siap membantu melengkapi dokumen. Terima kasih.',
+      Formal: 'Yth. Tim Keuangan PT Arunika Logistik, kami menindaklanjuti faktur INV-SIM-2701-0144 sebesar Rp16.650.000 dengan jatuh tempo 19 Januari 2027. Mohon konfirmasi estimasi tanggal pembayaran. Silakan informasikan apabila diperlukan dokumen pendukung. Terima kasih atas kerja samanya.'
+    };
+    function dppMinor(priceRp) { return Number((BigInt(priceRp) * 1100n + 6n) / 12n); }
+    function chartMaximum(s) { return Math.max(...s.weeks) > 60000000 ? 100 : 60; }
+    function createStore() {
+      const seeds = [
+        ['0142', 'CV Baja Mandiri Bekasi', 30000000, 3300000, 33300000, 2, 9860, 'human'],
+        ['0143', 'PT Sinar Kemas Utama', 20000000, 2200000, 22200000, 1, 9810, 'identity'],
+        ['0144', 'PT Arunika Logistik', 15000000, 1650000, 16650000, 2, 9770, 'vip'],
+        ['0145', 'CV Pangan Mitra Bogor', 20000000, 2200750, 22200750, 1, 9420, 'tax'],
+        ['0146', 'PT Lintas Bahan Prima', 18000000, 1980000, 19980000, 2, 9920, 'settled'],
+        ['0147', 'CV Mekar Teknik Bogor', 10000000, 1100000, 11100000, 1, 9830, 'signoff']
+      ];
+      const invoices = Object.fromEntries(seeds.map(([suffix, client, price, ppn, total, stage, confidence, gate]) => {
+        const id = ID(suffix);
+        return [id, { id, suffix, client, price, dpp: dppMinor(price), ppn, expectedPpn: Number(BigInt(price) * 11n / 100n), total, stage, confidence, gate, quantity: 100, version: 'dok-v1', bank: gate === 'vip' || stage === 1 ? null : total, difference: gate === 'tax' ? 750 : gate === 'vip' ? total : 0, status: gate === 'settled' ? 'settled' : 'review', verified: new Map(), inspected: new Set(), sourceStale: false, correction: '', approval: null }];
+      }));
+      const s = { invoices, view: 'overview', activeInvoiceId: ID('0142'), role: 'Finance', query: '', gateFilter: 'all', selectedCategory: 'identity', selectedSource: 'npwp', doc: 'Faktur', masked: true, zoom: 1, selectedStage: null, collectionTab: 'vip', receivables: 428500000, cash: 186400000, reviewCount: 8, stageCounts: [4, 2, 5, 3, 6, 2, 4, 8, 16], weeks: [40000000, 45000000, 47000000, 54400000], pendingApproval: null, integration: { synced: false }, sequence: 2, events: [], drafts: {}, tax: { selected: new Set([ID('0147')]), version: 1, schemaVersion: 'TaxInvoice.xsd / fixture-v1', schemaPass: true, previewed: null, acknowledged: false, signed: null } };
+      s.drafts[ID('0144')] = { invoiceId: ID('0144'), recipient: 'Tim Keuangan PT Arunika Logistik', destination: 'Kontak WhatsApp bisnis tersamarkan (UU PDP)', tone: 'Ramah', text: TONES.Ramah, version: 1, savedVersion: null, reviewOpen: false, checked: false, approved: null, sentEventIds: new Set(), notice: '' };
+      s.events = [
+        { id: 'demo-2', actor: 'Aturan Coretax', time: '09.40', timestamp: '2027-01-28T09:40:00+07:00', invoiceId: ID('0143'), action: 'NPWP berbeda, ekspor ditahan', result: 'Pasal 49 + Pasal 33 huruf b / pembatalan wajib', revision: 'dok-v1', hash: null },
+        { id: 'demo-1', actor: 'KasFlowAI Agent', time: '09.38', timestamp: '2027-01-28T09:38:00+07:00', invoiceId: ID('0146'), action: 'Alokasi bank dicatat', result: 'Settled / audit tercatat sebelum snapshot', revision: 'dok-v1', hash: null }
+      ];
+      // 0147's four tax categories were reviewed before this fixed snapshot, not by the current user.
+      for (const suffix of ['0146', '0147']) {
+        const inv = invoices[ID(suffix)];
+        for (const cat of requiredCategories(inv)) {
+          for (const source of SOURCE_MAP[cat]) inv.inspected.add(`${inv.version}:${source.key}`);
+          inv.verified.set(cat, { invoiceId: inv.id, evidenceId: cat, documentVersion: inv.version, reviewer: 'Tim Pajak', timestamp: '2027-01-28T09:35:00+07:00' });
+        }
+      }
+      return s;
+    }
+    function requiredCategories(inv) { return inv.stage === 1 ? ['identity', 'quantity', 'base', 'tax'] : ['identity', 'quantity', 'base', 'tax', 'bank']; }
+    function isVerified(inv, cat) { return inv.verified.get(cat)?.documentVersion === inv.version; }
+    function verifiedCount(inv) { return requiredCategories(inv).filter(cat => isVerified(inv, cat)).length; }
+    function sourcesInspected(inv, cat) { return SOURCE_MAP[cat].every(source => inv.inspected.has(`${inv.version}:${source.key}`)); }
+    function inspectSource(s, invoiceId, category, sourceKey) {
+      const inv = s.invoices[invoiceId], source = SOURCE_MAP[category]?.find(item => item.key === sourceKey);
+      if (!inv || !source || !requiredCategories(inv).includes(category) || (category === 'bank' && inv.bank === null)) return false;
+      inv.inspected.add(`${inv.version}:${sourceKey}`);
+      return true;
+    }
+    function verifyCategory(s, invoiceId, category) {
+      const inv = s.invoices[invoiceId];
+      if (!inv || !requiredCategories(inv).includes(category) || !sourcesInspected(inv, category) || inv.sourceStale || inv.status === 'settled' || !['Finance', 'Pajak', 'Owner'].includes(s.role)) return false;
+      inv.verified.set(category, { invoiceId, evidenceId: category, documentVersion: inv.version, reviewer: `Ayu / ${s.role}`, timestamp: DEMO_ISO });
+      return true;
+    }
+    function hardGates(inv) {
+      return { human: inv.total > 25000000, ppn: Math.abs(inv.ppn - inv.expectedPpn) > 500, confidence: inv.confidence < 9500 };
+    }
+    function reconciliationReason(s, invoiceId) {
+      const inv = s.invoices[invoiceId];
+      if (!inv) return 'Pilih faktur untuk ditinjau.';
+      if (inv.status === 'settled') return 'Rekonsiliasi sudah dicatat. Alokasi tidak dapat dijalankan dua kali.';
+      if (inv.gate === 'identity') return 'NPWP berbeda. Tinjau pembatalan Pasal 49 + Pasal 33 huruf b; bukan pengganti Pasal 48.';
+      if (inv.difference !== 0 && inv.bank !== null) return `Selisih belum Rp0. Koreksi dan validasi ulang sebelum persetujuan.`;
+      if (hardGates(inv).ppn || hardGates(inv).confidence) return 'PPN berbeda Rp750 dan confidence 94,2%. Koreksi sumber dan ekstraksi ulang; persetujuan tetap terkunci.';
+      if (inv.stage === 1) return 'Tahap 1 tidak menunggu bank. Lanjutkan pemeriksaan dan Wajib Pajak Sign-Off di Gerbang XML Coretax.';
+      if (inv.bank === null) return 'Bukti bank belum tersedia. Persetujuan tetap terkunci; lanjutkan penagihan, bukan alokasi kas.';
+      if (inv.sourceStale) return 'Sumber ditandai perlu koreksi. Verifikasi lama dibatalkan; jangan setujui sebelum revisi ditinjau.';
+      if (!['Finance', 'Owner'].includes(s.role)) return 'Peran Pajak tidak menyetujui alokasi kas untuk peran ini. Pilih Finance atau Owner.';
+      if (verifiedCount(inv) !== requiredCategories(inv).length) return `Periksa ${requiredCategories(inv).length - verifiedCount(inv)} bukti untuk melanjutkan.`;
+      return '';
+    }
+    function addEvent(s, invoiceId, action, result, extra = {}) {
+      const event = { id: `demo-${++s.sequence}`, actor: `Ayu / ${s.role}`, timestamp: DEMO_ISO, time: '09.41', invoiceId, action, result, revision: s.invoices[invoiceId]?.version || 'sim-v1', hash: null, ...extra };
+      s.events.unshift(event);
+      return event;
+    }
+    async function digestEvent(event) {
+      if (!globalThis.crypto?.subtle) return null;
+      try {
+        const canonical = JSON.stringify(Object.fromEntries(Object.keys(event).sort().map(key => [key, event[key]])));
+        const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
+        return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+      } catch { return null; }
+    }
+    async function approveReconciliation(s, invoiceId) {
+      if (s.pendingApproval || reconciliationReason(s, invoiceId)) return false;
+      const inv = s.invoices[invoiceId], version = inv.version, actorRole = s.role;
+      s.pendingApproval = invoiceId;
+      const record = { action: 'Rekonsiliasi kas disetujui', actor: `Ayu / ${actorRole}`, invoiceId, amountRp: inv.total, sourceRevision: version, timestamp: DEMO_ISO, evidence: requiredCategories(inv).map(cat => inv.verified.get(cat)) };
+      const hash = await digestEvent(record);
+      if (s.role !== actorRole || inv.version !== version || reconciliationReason(s, invoiceId)) { s.pendingApproval = null; return false; }
+      inv.status = 'settled';
+      inv.approval = { ...record, hash };
+      s.receivables -= inv.total;
+      s.cash += inv.total;
+      s.weeks[3] += inv.total;
+      s.stageCounts[7] -= 1;
+      s.stageCounts[8] += 1;
+      s.reviewCount -= 1;
+      addEvent(s, invoiceId, record.action, 'Selisih Rp0 / alokasi kas dan audit diperbarui sekali', { hash, canonicalEvent: record });
+      s.pendingApproval = null;
+      return true;
+    }
+    function requestCorrection(s, invoiceId, reason) {
+      const inv = s.invoices[invoiceId];
+      if (!inv || inv.status === 'settled' || !reason.trim() || !['Finance', 'Pajak', 'Owner'].includes(s.role)) return false;
+      inv.correction = reason.trim(); inv.sourceStale = true; inv.verified.clear(); inv.inspected.clear(); inv.approval = null;
+      invalidateTax(s);
+      addEvent(s, invoiceId, 'Dikembalikan untuk koreksi', inv.correction);
+      return true;
+    }
+    function changeDraft(s, field, value) {
+      const d = s.drafts[ID('0144')];
+      if (!['recipient', 'text', 'tone', 'invoiceId'].includes(field) || d[field] === value) return false;
+      const wasApproved = Boolean(d.approved);
+      d[field] = value;
+      if (field === 'tone') d.text = TONES[value] || d.text;
+      d.version++; d.approved = null; d.checked = false; d.savedVersion = null;
+      d.notice = wasApproved ? 'Versi draf berubah. Persetujuan sebelumnya dibatalkan. Tinjau kembali isi pesan.' : 'Perubahan belum disimpan. Tinjau versi ini sebelum menyetujui.';
+      return true;
+    }
+    function canApproveDraft(s) {
+      const d = s.drafts[ID('0144')];
+      return ['Finance', 'Owner'].includes(s.role) && d.invoiceId === ID('0144') && d.recipient.trim().length > 0 && d.text.trim().length > 0 && d.reviewOpen && d.checked && d.approved?.version !== d.version;
+    }
+    function approveDraft(s) {
+      if (!canApproveDraft(s)) return false;
+      const d = s.drafts[ID('0144')];
+      d.approved = { version: d.version, recipient: d.recipient, text: d.text, invoiceId: d.invoiceId, tone: d.tone, actor: `Ayu / ${s.role}`, timestamp: DEMO_ISO };
+      d.notice = 'Draf versi ini disetujui. Kirim ke log sesi melalui tombol terpisah.';
+      addEvent(s, d.invoiceId, `Draf WhatsApp v${d.version} disetujui`, 'VIP / persetujuan tidak mengirim pesan');
+      return true;
+    }
+    function canSendDraft(s) {
+      const d = s.drafts[ID('0144')], a = d.approved;
+      return ['Finance', 'Owner'].includes(s.role) && a?.version === d.version && a.invoiceId === d.invoiceId && a.recipient === d.recipient && a.text === d.text && a.tone === d.tone && !d.sentEventIds.has(`${d.invoiceId}:v${d.version}`);
+    }
+    function sendDraft(s) {
+      if (!canSendDraft(s)) return false;
+      const d = s.drafts[ID('0144')];
+      d.sentEventIds.add(`${d.invoiceId}:v${d.version}`);
+      d.notice = 'Draf terkirim ke log sesi.';
+      addEvent(s, d.invoiceId, `Draf WhatsApp v${d.version} dikirim ke log sesi`, 'Draf tercatat di log sesi; piutang tidak berubah');
+      return true;
+    }
+    function taxEligible(s, id) {
+      const inv = s.invoices[id];
+      return Boolean(inv && inv.gate === 'signoff' && inv.difference === 0 && !inv.sourceStale && !hardGates(inv).ppn && !hardGates(inv).confidence && verifiedCount(inv) === requiredCategories(inv).length);
+    }
+    function invalidateTax(s) { s.tax.version++; s.tax.previewed = null; s.tax.acknowledged = false; s.tax.signed = null; }
+    function selectTax(s, id, selected) {
+      if (!taxEligible(s, id) && selected) return false;
+      if (s.tax.selected.has(id) === selected) return false;
+      selected ? s.tax.selected.add(id) : s.tax.selected.delete(id);
+      invalidateTax(s);
+      return true;
+    }
+    function taxFingerprint(s) { return Array.from(s.tax.selected).sort().map(id => `${id}:${s.invoices[id].version}`).join('|') + `:${s.tax.schemaVersion}`; }
+    function canSignTax(s) {
+      const t = s.tax;
+      return ['Pajak', 'Owner'].includes(s.role) && t.selected.size > 0 && Array.from(t.selected).every(id => taxEligible(s, id)) && t.schemaPass && t.previewed === taxFingerprint(s) && t.acknowledged && !t.signed;
+    }
+    function signTax(s) {
+      if (!canSignTax(s)) return false;
+      s.tax.signed = { version: s.tax.version, fingerprint: taxFingerprint(s), actor: `Ayu / ${s.role}`, timestamp: DEMO_ISO };
+      addEvent(s, Array.from(s.tax.selected).join(', '), 'Wajib Pajak Sign-Off dicatat', 'Pratinjau XML siap diunduh. Impor Coretax memerlukan validasi XSD resmi.', { revision: `batch-v${s.tax.version}`, actor: s.tax.signed.actor });
+      return true;
+    }
+  
+  </script>
+  <script id="dashboard-ui">
+    'use strict';
+    let store = createStore();
+    let sheetKind = 'erp';
+    let toastTimer;
+    let drawerReturn;
+    const dialogReturns = new Map();
+    const $ = id => document.getElementById(id);
+    const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const nf = new Intl.NumberFormat('id-ID');
+    const money = value => `Rp${nf.format(value)}`;
+    const minorMoney = value => `${money(Math.trunc(value / 100))},${String(value % 100).padStart(2,'0')}`;
+    const millions = value => new Intl.NumberFormat('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1}).format(value / 1000000);
+    const conf = value => `${Math.trunc(value / 100)},${Math.trunc(value % 100 / 10)}%`;
+    const icon = name => `<i class="ph ph-${name}" aria-hidden="true"></i>`;
+    const badge = (label,variant='') => `<span class="badge${variant ? ` badge--${variant}` : ''}">${esc(label)}</span>`;
+    const metadata = values => values.map(esc).join('<span class="sep-v"></span>');
+    const views = {'overview':'Ringkasan','review':'Tinjauan bukti','collection-tax':'Penagihan & Coretax'};
+    function announce(message) { $('announcer').textContent=message; }
+    function toast(message) { clearTimeout(toastTimer); $('toast').textContent=message; $('toast').hidden=false; announce(message); toastTimer=setTimeout(()=>$('toast').hidden=true,6000); }
+    function focusSnapshot() { const el=document.activeElement; return {id:el?.id,start:el?.selectionStart,end:el?.selectionEnd}; }
+    function restoreFocus(snapshot) { const el=snapshot.id && $(snapshot.id); if(!el || el.disabled || el.closest('[hidden]')) return; el.focus({preventScroll:true}); if(typeof snapshot.start==='number' && /^(text|search|textarea)$/.test(el.type)) el.setSelectionRange(snapshot.start,snapshot.end); }
+    function status(inv) {
+      if(inv.sourceStale) return [badge('Perlu koreksi','amber')];
+      if(inv.status==='settled') return [badge('Terekonsiliasi','emerald'),badge('Audit tercatat')];
+      if(reviewTaxSigned(inv)) return [badge('Sign-off tercatat','emerald'),badge('Pajak saja')];
+      return {human:[badge('Tinjau manusia','amber'),badge('> Rp25jt')],identity:[badge('Diblokir','crimson'),badge('Pasal 49 & 33b')],vip:[badge('Draf saja','amber'),badge('Klien VIP')],tax:[badge('Tinjau manusia','amber'),badge('PPN > Rp500')],signoff:[badge('Siap Sign-Off','amber'),badge('Pasal 48')]}[inv.gate];
+    }
+    function renderAll() {
+      const focus=focusSnapshot();
+      $('kpi-receivables').textContent=money(store.receivables); $('kpi-cash').textContent=money(store.cash);
+      $('kpi-review').textContent=`${store.reviewCount} faktur`; $('review-badge').textContent=store.reviewCount;
+      $('review-badge').setAttribute('title',`${store.reviewCount} faktur perlu tinjau`);
+      $('review-count-label').textContent=`${store.reviewCount} faktur perlu keputusan`; syncRoleSelect();
+      renderOverview(); renderReview(); renderVIP(); renderTax(); setCollectionTab(store.collectionTab); renderSheet();
+      restoreFocus(focus); hydrateHashes(store);
+    }
+    function renderOverview() {
+      $('pipeline-list').innerHTML=STAGE_SHORT.map((label,i)=>`<li><button type="button" class="stage-btn" id="stage-${i}" data-stage="${i}" aria-expanded="${store.selectedStage===i}" aria-controls="stage-detail" title="${esc(STAGES[i])}"><span class="stage-name"><span>${i+1}</span>${esc(label)}</span><span class="stage-count ${i===7?'amber':i===8?'green':''}"><strong>${store.stageCounts[i]}</strong><small>${i===7?'Perlu tinjau':i===8?'Audit tercatat':'Dalam proses'}</small></span></button></li>`).join('');
+      const stage=store.selectedStage;
+      $('stage-detail').hidden=stage===null;
+      if(stage!==null) {
+        const invoices=Object.values(store.invoices).filter(inv=>stage===8?inv.status==='settled':stage===7?inv.status!=='settled':false);
+        $('stage-detail').innerHTML=`<h3>${stage+1}. ${esc(STAGES[stage])}</h3><p class="caption">${store.stageCounts[stage]} faktur pada tahap ini; ${invoices.length} dokumen tersedia.</p>${invoices.length?invoices.map(inv=>`<div class="detail-row"><div><code>${inv.id}</code><p>${esc(inv.client)}</p></div><button type="button" class="btn btn--compact" data-invoice="${inv.id}">Lihat bukti</button></div>`).join(''):'<p class="caption">Dokumen tahap ini berada di luar enam prioritas. Distribusi mencakup seluruh 50 faktur.</p>'}`;
+      }
+      const max=chartMaximum(store);
+      const ticks=max===100?[0,25,50,75,100]:[0,20,40,60];
+      $('cash-chart').innerHTML=`<p class="caption">Rp juta</p><div class="chart-bars" role="img" aria-label="${store.weeks.map((v,i)=>`Minggu ${i+1}: ${millions(v)} juta`).join('; ')}"><div class="chart-axis" aria-hidden="true">${[...ticks].reverse().map(t=>`<span>${t}</span>`).join('')}</div>${store.weeks.map((v,i)=>`<div class="bar-col"><span class="bar-val num">${millions(v)}</span><div class="bar-fill" style="height:${v/1000000/max*170}px"></div><span class="bar-lbl">Minggu ${i+1}</span></div>`).join('')}</div><p class="sr-only">Sumbu 0 sampai ${max} juta. Total ${money(store.cash)}.</p>`;
+      $('cash-table').innerHTML=store.weeks.map((v,i)=>`<tr><th scope="row">Minggu ${i+1}</th><td class="num">${money(v)}</td></tr>`).join('');
+      $('chart-total').textContent=money(store.cash);
+      $('jurnal-status').innerHTML=`<div class="row between">${badge(store.integration.synced?'Tersinkron':'Tertunda 7 menit',store.integration.synced?'emerald':'amber')}<span class="caption">${store.integration.synced?'09.41':'09.34'} WIB</span></div>`;
+      $('activity-caption').textContent=`${store.events.length} aktivitas tercatat`;
+      $('activity-list').innerHTML=store.events.slice(0,6).map(event=>`<tr><td><time datetime="${event.timestamp}">${event.time}</time></td><td><code>${esc(event.invoiceId)}</code></td><td>${esc(store.invoices[event.invoiceId]?.client || 'Ruang kerja')}</td><td>${esc(event.action)}</td><td>${badge(event.invoiceId===ID('0143')?'Diblokir':'Tercatat',event.invoiceId===ID('0143')?'crimson':'emerald')}</td><td><button type="button" class="btn btn--ghost btn--compact" data-sheet="audit" aria-label="Lihat audit ${esc(event.invoiceId)}">Audit${icon('arrow-up-right')}</button></td></tr>`).join('');
+    }
+    function identity(inv,kind,erp=false) {
+      const suffix=erp && inv.gate==='identity'?'0044':`00${inv.suffix.slice(-2)}`;
+      if(store.masked) return kind==='npwp'?`•••• •••• •••• ${suffix}`:`•••• •••• •••• ${suffix} •••001`;
+      const npwp=suffix.padStart(16,'0'); return kind==='npwp'?npwp:`${npwp}000001`;
+    }
+    function evidenceValues(inv,category) {
+      return {
+        identity:[['NPWP sumber',identity(inv,'npwp')],['NPWP ERP',identity(inv,'npwp',true)],['NITKU sumber',identity(inv,'nitku')],['NITKU ERP',identity(inv,'nitku',true)]],
+        quantity:[['PO / Surat Jalan / Faktur','100 / 100 / 100 unit']],
+        base:[['Harga jual',money(inv.price)],['DPP Nilai Lain 11/12',minorMoney(inv.dpp)]],
+        tax:[['PPN diharapkan',money(inv.expectedPpn)],['PPN ekstraksi',money(inv.ppn)],['Total faktur',money(inv.total)]],
+        bank:[['Total faktur',money(inv.total)],['Alokasi bank',inv.bank===null?'Belum tersedia':money(inv.bank)]]
+      }[category];
+    }
+    function sourceValue(inv,key) {
+      return {'npwp':identity(inv,'npwp'),'nitku':identity(inv,'nitku'),'po-quantity':`100 unit × ${money(inv.price/100)}`,'sj-quantity':'100 unit diterima lengkap','invoice-quantity':`100 unit × ${money(inv.price/100)}`,'po-base':`Harga jual ${money(inv.price)}`,'invoice-base':`DPP 11/12 ${minorMoney(inv.dpp)}`,'tax-amount':`PPN ${money(inv.ppn)} / Total ${money(inv.total)}`,'bank-amount':`Dana masuk ${money(inv.bank || 0)}`}[key];
+    }
+    function sourceLabel(key) {
+      return {npwp:'NPWP sumber',nitku:'NITKU sumber','po-quantity':'Kuantitas pesanan','sj-quantity':'Kuantitas terkirim','invoice-quantity':'Kuantitas faktur','po-base':'Harga jual','invoice-base':'Dasar pengenaan pajak','tax-amount':'PPN dan jumlah faktur','bank-amount':'Mutasi dan alokasi bank'}[key];
+    }
+    function documentMarkup(inv) {
+      const doc=store.doc;
+      if(doc==='Bank' && inv.bank===null) return `<div class="empty"><i class="ph ph-file-dashed" aria-hidden="true"></i><h3>${inv.stage===1?'Tidak diperlukan pada tahap ini':'Bukti bank belum tersedia'}</h3><p>${inv.stage===1?'Gerbang pajak H-0 tidak menunggu bank. Periksa PO, Surat Jalan, dan Faktur.':'Belum ada pelunasan. Persetujuan draf penagihan bukan bukti dana masuk.'}</p><button type="button" class="btn" data-doc="Faktur">Kembali ke Faktur</button></div>`;
+      const reference=doc==='PO'?(inv.suffix==='0142'?'PO-SIM-2701-0088':`PO-SIM-${inv.suffix}`):doc==='Surat Jalan'?(inv.suffix==='0142'?'SJ-SIM-2701-0117':`SJ-SIM-${inv.suffix}`):doc==='Bank'?(inv.suffix==='0142'?'BANK-SIM-2701-0321':`BANK-SIM-${inv.suffix}`):inv.id;
+      const fields=Object.entries(SOURCE_MAP).flatMap(([cat,sources])=>sources.filter(source=>source.doc===doc).map(source=>({...source,cat})));
+      return `<div class="document-ground" role="region" aria-label="Pratinjau dokumen"><div class="document-zoom"><article class="document-sheet" aria-label="${esc(doc)}, dokumen sumber"><header class="paper-head"><p class="paper-title">${esc(doc==='PO'?'Purchase Order':doc==='Bank'?'Mutasi Bank':doc)}</p><code>${reference}</code><p>${esc(inv.client)}</p></header><div class="work-meta">${metadata([inv.gate==='vip'?'5 Jan 2027':'14 Jan 2027',inv.version])}</div><p class="paper-caption">${doc==='Bank'?'Rekening tersamarkan •••• 0042. Mutasi 28 Jan 2027.':`Barang non-mewah yang memenuhi syarat DPP 11/12. TOP 14 hari. Jatuh tempo ${inv.gate==='vip'?'19':'28'} Jan 2027.`}</p>${fields.map(field=>`<button type="button" class="paper-field" id="box-${field.key}" data-source="${field.key}" data-category="${field.cat}" data-doc="${esc(doc)}" aria-pressed="${store.selectedSource===field.key}" data-verified="${isVerified(inv,field.cat)}" aria-label="Pilih bukti ${esc(sourceLabel(field.key))}"><span class="field-name">${sourceLabel(field.key)}</span><strong class="${field.cat==='identity'?'mono':''}">${esc(sourceValue(inv,field.key))}</strong></button>`).join('')}<p class="paper-stamp">Snapshot 28 Jan 2027</p></article></div></div>`;
+    }
+    function reviewTaxSigned(inv) {
+      const t=store.tax;
+      return inv.stage===1 && taxEligible(store,inv.id) && t.selected.has(inv.id) && t.schemaPass && Boolean(t.signed && t.signed.version===t.version && t.signed.fingerprint===taxFingerprint(store));
+    }
+    function reviewNotice(inv) {
+      if(inv.sourceStale) return { tone:'amber', icon:'arrow-u-up-left', title:'Dokumen menunggu koreksi', detail:inv.correction || 'Versi sumber perlu diperbaiki. Verifikasi sebelumnya tidak lagi berlaku.' };
+      if(inv.status==='settled') return { tone:'emerald', icon:'check-circle', title:'Faktur sudah direkonsiliasi', detail:'Pembayaran telah dicocokkan dan dicatat. Alokasi tidak dapat dijalankan dua kali.' };
+      if(reviewTaxSigned(inv)) return { tone:'emerald', icon:'check-circle', title:'Sign-off pajak sudah dicatat', detail:'Persetujuan pajak tercatat untuk versi ini. Ini bukan bukti pelunasan.' };
+      if(inv.gate==='identity') return { tone:'crimson', icon:'prohibit', title:'Identitas pembeli tidak cocok', detail:'NPWP pada faktur berbeda dari data ERP. Ekspor pajak diblokir; tidak ada pembatalan otomatis.' };
+      if(inv.gate==='tax') return { tone:'amber', icon:'warning', title:'PPN dan hasil ekstraksi perlu ditinjau', detail:`Selisih PPN ${money(Math.abs(inv.ppn-inv.expectedPpn))}. Confidence ${conf(inv.confidence)}; minimum 95%.` };
+      if(inv.gate==='vip') return { tone:'amber', icon:'lock-simple', title:'Klien VIP belum melunasi faktur', detail:'Bukti pembayaran belum tersedia. Penagihan ditahan sebagai draf agar tim memeriksa penerima dan isi pesan.' };
+      if(inv.stage===1) return { tone:'amber', icon:'file-code', title:'Faktur menunggu persetujuan pajak', detail:'Dokumen pajak memerlukan sign-off Pajak atau Owner. Pemeriksaan tahap ini tidak menunggu pembayaran.' };
+      if(hardGates(inv).human) return { tone:'amber', icon:'user-check', title:'Nilai faktur di atas Rp25 juta', detail:`Nominal ${money(inv.total)} melewati ambang Rp25 juta. Persetujuan Finance atau Owner tetap diperlukan.` };
+      return { tone:'amber', icon:'magnifying-glass', title:'Bukti perlu diperiksa', detail:'Periksa dokumen sumber sebelum memutuskan langkah berikutnya.' };
+    }
+    let documentViewMode='page';
+    let documentViewScale=1;
+    let reviewChecksOpen=true;
+    function calculateDocumentScale(mode,width,height,paperWidth,paperHeight,manualScale=1) {
+      if(![width,height,paperWidth,paperHeight].every(value=>Number.isFinite(value)&&value>0))return null;
+      const value=mode==='manual'?Math.min(4,Math.max(0.1,manualScale)):mode==='width'?Math.min(4,width/paperWidth):Math.min(1,width/paperWidth,height/paperHeight);
+      return mode==='manual'?value:Math.floor(value*10000)/10000||value;
+    }
+    function fitReviewDocument() {
+      const panel=$('document-panel'),paper=panel?.querySelector('.document-sheet'),frame=panel?.querySelector('.document-zoom');
+      if(!panel||panel.closest('[hidden]'))return;
+      const pageButton=$('zoom-reset'),widthButton=$('zoom-fit-width'),out=$('zoom-out'),zoomIn=$('zoom-in');
+      if(!paper||!frame){[pageButton,widthButton,out,zoomIn].forEach(button=>{if(button)button.disabled=true;});if($('document-scale'))$('document-scale').textContent='';return;}
+      const ground=panel.querySelector('.document-ground'),style=getComputedStyle(ground);
+      const availableWidth=panel.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0)-2;
+      const availableHeight=panel.clientHeight-(parseFloat(style.paddingTop)||0)-(parseFloat(style.paddingBottom)||0)-2;
+      // Offset dimensions are rounded; reserve one CSS pixel to avoid clipping the bottom border.
+      const paperWidth=paper.offsetWidth,paperHeight=Math.max(paper.offsetHeight,paper.scrollHeight)+1;
+      const scale=calculateDocumentScale(documentViewMode,availableWidth,availableHeight,paperWidth,paperHeight,store.zoom);
+      if(scale!==null){
+        documentViewScale=scale;
+        paper.style.transform=`scale(${scale})`;
+        frame.style.width=`${Math.ceil(paperWidth*scale)}px`;
+        frame.style.height=`${Math.ceil(paperHeight*scale)}px`;
+      }else if(documentViewMode==='manual')documentViewScale=store.zoom;
+      ground.dataset.scale=String(documentViewScale);
+      ground.dataset.fit=documentViewMode;
+      pageButton.disabled=false;widthButton.disabled=false;
+      pageButton.setAttribute('aria-pressed',String(documentViewMode==='page'));
+      widthButton.setAttribute('aria-pressed',String(documentViewMode==='width'));
+      out.disabled=documentViewScale<=0.1;zoomIn.disabled=documentViewScale>=4;
+      $('document-scale').textContent=`${Math.round(documentViewScale*100)}%`;
+    }
+    const documentFitObserver=typeof ResizeObserver==='function'?new ResizeObserver(()=>fitReviewDocument()):null;
+    function observeReviewDocument() {
+      documentFitObserver?.disconnect();
+      const panel=$('document-panel'),paper=panel?.querySelector('.document-sheet');
+      if(panel)documentFitObserver?.observe(panel);
+      if(paper)documentFitObserver?.observe(paper);
+      fitReviewDocument();
+    }
+    window.addEventListener('resize',fitReviewDocument);
+    document.fonts?.ready.then(()=>fitReviewDocument());
+    function toggleReviewChecks(open) {
+      saveReviewScroll();
+      reviewChecksOpen=open;
+      setReviewPane(open&&reviewViewport.matches?'checks':'source',false,false);
+      if(open&&reviewViewport.matches)$('review-check-title').focus({preventScroll:true});
+      else $('review-toggle-checks').focus({preventScroll:true});
+    }
+
+    let reviewPane='checks';
+    const reviewViewport=matchMedia('(max-width:899px)');
+    const REVIEW_LABELS={identity:'Identitas',quantity:'Kuantitas',base:'Harga & DPP',tax:'PPN & total',bank:'Pembayaran'};
+    const reviewScroll={invoice:null,document:null,sourceTop:0,sourceLeft:0,checksTop:0};
+    function saveReviewScroll() {
+      const panels=$('review-panels');if(!panels||panels.closest('[hidden]'))return;
+      if(reviewScroll.invoice!==panels.dataset.invoice)Object.assign(reviewScroll,{invoice:panels.dataset.invoice,document:null,sourceTop:0,sourceLeft:0,checksTop:0});
+      if(!$('review-source-pane').hidden)Object.assign(reviewScroll,{document:panels.dataset.document,sourceTop:$('document-panel').scrollTop,sourceLeft:$('document-panel').scrollLeft});
+      if(!$('review-check-pane').hidden)reviewScroll.checksTop=$('review-table-scroll').scrollTop;
+    }
+    function restoreReviewScroll() {
+      const panels=$('review-panels');if(!panels||panels.closest('[hidden]')||reviewScroll.invoice!==panels.dataset.invoice)return;
+      if(!$('review-source-pane').hidden&&reviewScroll.document===panels.dataset.document){$('document-panel').scrollTop=reviewScroll.sourceTop;$('document-panel').scrollLeft=reviewScroll.sourceLeft;}
+      if(!$('review-check-pane').hidden)$('review-table-scroll').scrollTop=reviewScroll.checksTop;
+    }
+    function setReviewPane(pane,focus=false,remember=true) {
+      if(!['source','checks'].includes(pane))return;
+      if(remember)saveReviewScroll();
+      reviewPane=pane;
+      if(pane==='checks')reviewChecksOpen=true;
+      const panels=$('review-panels');if(!panels)return;
+      panels.dataset.pane=pane;
+      panels.dataset.checksOpen=String(reviewChecksOpen);
+      $('review-mode').hidden=!reviewViewport.matches;
+      $('review-source-pane').hidden=reviewViewport.matches&&pane!=='source';
+      const checkPaneHidden=reviewViewport.matches?pane!=='checks':!reviewChecksOpen;
+      $('review-check-pane').hidden=checkPaneHidden;
+      const toggle=$('review-toggle-checks');
+      toggle.setAttribute('aria-expanded',String(!checkPaneHidden));
+      toggle.setAttribute('aria-label',checkPaneHidden?'Buka panel Cocokkan & verifikasi':'Tutup panel Cocokkan & verifikasi');
+      toggle.title=checkPaneHidden?'Buka panel verifikasi':'Tutup panel verifikasi';
+      fitReviewDocument();
+      document.querySelectorAll('[data-review-pane]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.reviewPane===pane)));
+      restoreReviewScroll();
+      if(focus)$(pane==='source'?'review-source-title':'review-check-title').focus({preventScroll:true});
+    }
+    reviewViewport.addEventListener('change',()=>{
+      const active=document.activeElement,mode=$('review-mode');
+      const modeFocused=mode?.contains(active)&&!mode.closest('[hidden]');
+      if(modeFocused)reviewPane=active.dataset.reviewPane||reviewPane;
+      else if($('review-source-pane')?.contains(active))reviewPane='source';
+      else if($('review-check-pane')?.contains(active))reviewPane='checks';
+      setReviewPane(reviewPane,Boolean(modeFocused));
+    });
+    function revealReviewSource(key) {
+      const panel=$('document-panel'),field=$(`box-${key}`);if(!panel||!field)return;
+      const viewport=panel.getBoundingClientRect(),box=field.getBoundingClientRect();
+      if(box.top<viewport.top)panel.scrollTop+=box.top-viewport.top-12;
+      else if(box.bottom>viewport.bottom)panel.scrollTop+=box.bottom-viewport.bottom+12;
+      if(box.left<viewport.left||box.width>viewport.width)panel.scrollLeft+=box.left-viewport.left-12;
+      else if(box.right>viewport.right)panel.scrollLeft+=box.right-viewport.right+12;
+    }
+    function reviewComparison(inv,cat) {
+      if(cat==='identity')return {source:[identity(inv,'npwp'),identity(inv,'nitku')],reference:[identity(inv,'npwp',true),identity(inv,'nitku',true)],mismatch:inv.gate==='identity'};
+      if(cat==='quantity')return {source:['100 / 100 / 100 unit','PO / Surat Jalan / Faktur'],reference:[`${inv.quantity} unit`,'Jumlah pesanan'],mismatch:inv.quantity!==100};
+      if(cat==='base')return {source:[money(inv.price),`DPP ${minorMoney(inv.dpp)}`],reference:[money(inv.price),`DPP ${minorMoney(dppMinor(inv.price))}`],mismatch:inv.dpp!==dppMinor(inv.price)};
+      if(cat==='tax')return {source:[money(inv.ppn),`Total ${money(inv.total)}`],reference:[money(inv.expectedPpn),`Total ${money(inv.price+inv.expectedPpn)}`],mismatch:inv.ppn!==inv.expectedPpn||inv.total!==inv.price+inv.expectedPpn};
+      return {source:[inv.bank===null?'Belum tersedia':money(inv.bank)],reference:[money(inv.total),'Total faktur'],mismatch:inv.bank===null||inv.bank!==inv.total};
+    }
+    function reviewComparisonCell(values) {
+      return values.map((value,index)=>index===0?`<strong>${esc(value)}</strong>`:`<small>${esc(value)}</small>`).join('');
+    }
+
+    function renderReview() {
+      saveReviewScroll();
+      const contextOpen=$('review-context')?.open && $('review-context').dataset.invoice===store.activeInvoiceId;
+      const queue=Object.values(store.invoices).filter(inv=>store.gateFilter==='all'||inv.gate===store.gateFilter);
+      $('review-queue-count').textContent=`${Object.keys(store.invoices).length} faktur tersedia`;
+      $('queue-filter-label').textContent=store.gateFilter==='all'?'':`Filter aktif: ${queue.length} faktur`;
+      $('queue-list').innerHTML=queue.length?queue.map(inv=>`<button type="button" class="q-item" id="queue-${inv.suffix}" data-invoice="${inv.id}" aria-pressed="${store.activeInvoiceId===inv.id}"><strong class="q-client">${esc(inv.client)}</strong><span class="q-amount num">${money(inv.total)}</span><code class="q-reference">${inv.id}</code><span class="badge-pair">${status(inv).join('')}</span></button>`).join(''):'<div class="empty"><p>Tidak ada faktur untuk filter ini.</p><button type="button" class="btn" data-filter="all">Tampilkan semua</button></div>';
+      const inv=store.invoices[store.activeInvoiceId];
+      const categories=requiredCategories(inv),count=verifiedCount(inv);
+      if(!categories.includes(store.selectedCategory)) store.selectedCategory='identity';
+      const stateBadge=inv.gate==='identity'?badge('Diblokir','crimson'):inv.difference!==0?badge(inv.gate==='tax'?'Selisih PPN Rp750':'Belum dibayar','amber'):badge('Selisih Rp0','emerald');
+      const notice=reviewNotice(inv),taxSigned=reviewTaxSigned(inv);
+      const nextStep=inv.status==='settled'?'Lihat jejak audit atau pilih faktur berikutnya.':taxSigned?'Buka Gerbang XML untuk mengunduh pratinjau. Persetujuan pajak tidak melunasi faktur. Impor Coretax tetap memerlukan validasi XSD resmi.':reconciliationReason(store,inv.id) || 'Semua bukti versi ini lengkap. Finance atau Owner dapat menyetujui rekonsiliasi.';
+      $('review-work').innerHTML=`<header class="work-head"><div class="review-invoice-header"><div><h2>${esc(inv.client)}</h2><div class="work-meta"><code>${inv.id}</code><span class="sep-v"></span><span>${esc(inv.version)}</span>${stateBadge}${badge(`Confidence ${conf(inv.confidence)}`)}</div></div><div class="review-total"><span>Total faktur</span><strong class="num">${money(inv.total)}</strong></div></div><div class="review-notice" id="review-notice" data-tone="${notice.tone}" aria-labelledby="review-notice-title">${icon(notice.icon)}<div><h3 id="review-notice-title">${esc(notice.title)}</h3><p>${esc(notice.detail)}</p></div></div></header>
+        <div class="review-mode" id="review-mode" role="group" aria-label="Panel pemeriksaan" hidden><button type="button" class="btn" id="review-show-source" data-review-pane="source" aria-controls="review-source-pane" aria-pressed="false">Dokumen sumber</button><button type="button" class="btn" id="review-show-checks" data-review-pane="checks" aria-controls="review-check-pane" aria-pressed="true">Pemeriksaan</button></div>
+        <div class="review-panels" id="review-panels" data-pane="${reviewPane}" data-invoice="${inv.id}" data-document="${esc(store.doc)}" data-checks-open="${reviewChecksOpen}">
+          <section class="review-source-pane" id="review-source-pane" aria-labelledby="review-source-title">
+            <div class="viewer-toolbar"><div class="viewer-header"><h3 id="review-source-title" tabindex="-1">Dokumen sumber</h3><div class="switch-label" title="Samarkan 12 digit awal NPWP &amp; NITKU sesuai UU PDP. Matikan untuk melihat nomor penuh."><button type="button" class="switch-btn" id="pii-toggle" role="switch" aria-checked="${store.masked}" aria-labelledby="pii-label"><span class="switch-track"><span class="switch-thumb"></span></span></button><span id="pii-label">PII disamarkan</span></div></div><div class="viewer-navigation"><div class="tabs-list" role="tablist" aria-label="Jenis dokumen sumber">${['PO','Surat Jalan','Faktur','Bank'].map((doc,i)=>`<button type="button" class="tabs-trigger" role="tab" id="doc-tab-${i}" data-document-tab="${esc(doc)}" data-empty="${doc==='Bank'&&inv.bank===null}" aria-selected="${store.doc===doc}" aria-controls="document-panel" tabindex="${store.doc===doc?0:-1}">${doc}</button>`).join('')}</div><div class="row viewer-zoom"><span class="caption document-scale" id="document-scale">100%</span><div class="button-group" role="group" aria-label="Zoom dokumen"><button type="button" class="btn" id="zoom-out" data-zoom="out" aria-label="Perkecil dokumen">${icon('minus')}</button><button type="button" class="btn zoom-reset" id="zoom-reset" data-zoom="reset" aria-pressed="${documentViewMode==='page'}" aria-label="Tampilkan seluruh halaman">Pas halaman</button><button type="button" class="btn zoom-fit-width" id="zoom-fit-width" data-zoom="width" aria-pressed="${documentViewMode==='width'}">Pas lebar</button><button type="button" class="btn" id="zoom-in" data-zoom="in" aria-label="Perbesar dokumen">${icon('plus')}</button></div></div></div></div>
+            <div role="tabpanel" id="document-panel" tabindex="0" aria-labelledby="doc-tab-${['PO','Surat Jalan','Faktur','Bank'].indexOf(store.doc)}">${documentMarkup(inv)}</div>
+          </section>
+          <div class="review-checks-shell" id="review-checks-shell">
+            <button type="button" class="review-sidebar-toggle" id="review-toggle-checks" aria-expanded="${reviewChecksOpen}" aria-controls="review-check-pane" aria-label="${reviewChecksOpen?'Tutup panel Cocokkan &amp; verifikasi':'Buka panel Cocokkan &amp; verifikasi'}" title="${reviewChecksOpen?'Tutup panel verifikasi':'Buka panel verifikasi'}"><span class="sidebar-toggle-icon" aria-hidden="true">${icon('caret-right')}</span><span class="sidebar-toggle-label">Verifikasi</span><span class="sidebar-toggle-count num" data-complete="${count===categories.length}">${count}/${categories.length}</span></button>
+            <section class="review-check-pane" id="review-check-pane" aria-labelledby="review-check-title">
+              <div class="review-check-heading"><h3 id="review-check-title" tabindex="-1">Cocokkan &amp; verifikasi</h3><p class="caption">Membuka sumber tidak menandai bukti sebagai terverifikasi.</p></div>
+              <div class="review-table-scroll" id="review-table-scroll" tabindex="0" role="region" aria-label="Tabel perbandingan bukti">
+                <table class="review-comparison" id="verification-table"><caption class="sr-only">Perbandingan sumber dan acuan untuk ${esc(inv.id)}</caption><thead><tr><th scope="col">Periksa</th><th scope="col">Dokumen</th><th scope="col">ERP / acuan</th><th scope="col">Verifikasi</th></tr></thead><tbody>
+                  ${categories.map(cat=>{const values=reviewComparison(inv,cat),verified=isVerified(inv,cat),opened=SOURCE_MAP[cat].filter(source=>inv.inspected.has(`${inv.version}:${source.key}`)).length;return `<tr id="evidence-${cat}" data-selected="${store.selectedCategory===cat}" data-mismatch="${values.mismatch}"><th scope="row"><button type="button" class="evidence-select" id="select-${cat}" data-category-select="${cat}" aria-controls="document-panel" aria-pressed="${store.selectedCategory===cat}">${REVIEW_LABELS[cat]}</button>${values.mismatch?'<span class="comparison-flag">Perlu tinjau</span>':''}</th><td class="${cat==='identity'?'mono':''}">${reviewComparisonCell(values.source)}</td><td class="${cat==='identity'?'mono':''}">${reviewComparisonCell(values.reference)}</td><td class="review-verify-cell"><button type="button" class="verify-check" id="verify-${cat}" data-verify="${cat}" aria-pressed="${verified}" aria-label="${verified?'Bukti sudah diperiksa':'Tandai sudah diperiksa'}: ${esc(CATEGORY_LABELS[cat])}" aria-describedby="verify-help-${cat}" ${!sourcesInspected(inv,cat)||verified||inv.sourceStale||inv.status==='settled'?'disabled':''}>${icon('check')}</button><span class="review-source-count">${opened}/${SOURCE_MAP[cat].length}<span class="sr-only"> sumber dibuka</span></span><span class="sr-only" id="verify-help-${cat}">${verified?`Dicatat untuk ${inv.version}.`:sourcesInspected(inv,cat)?'Sumber dibuka. Tandai hanya setelah memeriksa.':'Buka semua sumber kategori ini sebelum memverifikasi.'}</span></td></tr>`;}).join('')}
+                </tbody></table>
+              </div>
+              <div class="review-source-links">
+                ${categories.map(cat=>`<section class="review-source-detail" id="sources-${cat}" aria-labelledby="select-${cat}" ${store.selectedCategory===cat?'':'hidden'}><p class="caption">${isVerified(inv,cat)?`Bukti diperiksa oleh ${esc(inv.verified.get(cat).reviewer)} untuk ${esc(inv.version)}.`:'Buka sumber berikut, lalu tandai kategori setelah Anda memeriksanya.'}</p><div class="source-links">${SOURCE_MAP[cat].map(source=>`<button type="button" class="btn btn--compact" id="source-${source.key}" data-source="${source.key}" data-category="${cat}" data-doc="${esc(source.doc)}" aria-label="Buka ${esc(sourceLabel(source.key))} pada ${esc(source.doc)}" ${cat==='bank'&&inv.bank===null?'disabled':''}>${esc(source.label)}${inv.inspected.has(`${inv.version}:${source.key}`)?icon('check'):''}</button>`).join('')}</div>${cat==='bank'&&inv.bank===null?'<p class="caption">Belum ada bukti bank. Lanjutkan penagihan, bukan alokasi kas.</p>':''}</section>`).join('')}
+                ${inv.stage===1?'<p class="caption tax-evidence-note">Tahap pajak hanya memerlukan empat kategori. Bukti bank tidak diperlukan.</p>':''}
+              </div>
+            </section>
+          </div>
+        </div>`;
+
+      const audit=inv.approval || store.events.find(event=>event.invoiceId===inv.id && inv.status==='settled');
+      const scopeMarkup=`<div class="scope-block"><h3>Tujuan &amp; Sistem</h3><strong>${inv.stage===1?'Pemeriksaan pajak H-0':'Alokasi kas masuk'}</strong><p>${inv.stage===1?'Faktur dan payload pajak dengan referensi penyerahan. Bank tidak menjadi syarat.':'PO sebagai acuan komersial. Surat Jalan, Faktur, dan Bank dicocokkan.'}</p>${badge('Accurate Online')}<p class="caption">Overlay di atas buku besar ERP.</p></div><div class="scope-block"><h3>Versi Dokumen</h3><div class="row">${badge(inv.version)}${badge(inv.sourceStale?'Perlu koreksi':'Snapshot tetap',inv.sourceStale?'amber':'sage')}</div><p class="caption">Penyerahan ${inv.gate==='vip'?'5':'14'} Jan 2027</p><p class="caption">Bukti terikat faktur dan versi sumber. Revisi membatalkan verifikasi lama.</p></div><div class="scope-block"><h3>Peninjau Aktif</h3><div class="row"><div class="avatar" aria-hidden="true">A</div><strong>Ayu</strong>${badge(store.role)}</div><p class="caption">Hak akses mengikuti peran aktif.</p></div><div class="scope-block"><h3>Dampak Persetujuan</h3>${inv.suffix==='0142'?`<div class="row between"><span>Kas</span><strong class="num green">+${money(inv.total)}</strong></div><div class="row between"><span>Antrean</span><strong>${inv.status==='settled'?'7, telah diperbarui':'8 ke 7'}</strong></div><p class="caption">Piutang berkurang dengan nominal yang sama. DSO historis tetap 38 hari.</p>`:`<p>${inv.stage===1?'Persetujuan pajak tidak melunasi faktur.':'Kas hanya berubah setelah bukti bank dan rekonsiliasi disetujui.'}</p>`}</div><div class="scope-block"><h3>Stempel SHA-256</h3><code class="hash">${audit?.hash || (inv.status==='settled'?'Hash tidak tersedia':'Tersedia setelah persetujuan')}</code>${audit?.hash?`<button type="button" class="btn btn--compact" data-copy-value="${audit.hash}">${icon('copy')}Salin hash lengkap</button>`:''}<p class="caption">Jejak integritas dokumen &amp; keputusan.</p></div><div class="scope-block"><h3>Pemulihan Error</h3><p>Jika proses gagal, bukti dan draf tetap di sesi ini. Periksa sumber lalu coba lagi; alokasi tidak digandakan.</p></div>`;
+      const reason=taxSigned?'Sign-off pajak sudah dicatat. Persetujuan pajak tidak melunasi faktur.':reconciliationReason(store,inv.id);
+      $('approval-region').innerHTML=`<div class="approval-bar"><div class="approval-copy"><div class="approval-progress"><strong id="evidence-progress">${count}/${categories.length} bukti diverifikasi</strong><div class="progress-track" role="progressbar" aria-label="Bukti sudah diperiksa" aria-valuemin="0" aria-valuemax="${categories.length}" aria-valuenow="${count}"><div class="progress-fill" style="width:${count/categories.length*100}%"></div></div></div><strong class="caption">${inv.status==='settled'?'Rekonsiliasi tercatat':taxSigned?'Sign-off pajak tercatat':count===categories.length?'Bukti lengkap, keputusan Anda':'Bukti dulu. Persetujuan kemudian.'}</strong><p id="approval-reason"><span id="review-next">${esc(nextStep)}</span></p></div><div class="row">${inv.status==='settled'?`<button type="button" class="btn" data-sheet="audit">Lihat jejak audit</button><button type="button" class="btn btn--primary" id="next-case">Lanjut ke kasus berikutnya${icon('arrow-right')}</button>`:`<button type="button" class="btn" data-disclosure="correction-form" aria-expanded="false" aria-controls="correction-form">Kembalikan untuk koreksi</button><button type="button" class="btn btn--primary" id="approve-reconciliation" aria-describedby="approval-reason" aria-busy="${Boolean(store.pendingApproval)}" ${reason||store.pendingApproval?'disabled':''}>${icon(store.pendingApproval?'circle-notch':reason?'lock-simple':'check')}${store.pendingApproval?'Membuat jejak audit…':'Setujui rekonsiliasi'}</button>`}</div></div>${inv.status!=='settled'?`<form id="correction-form" class="correction-form tight" hidden><div class="field"><label for="correction-reason">Alasan koreksi (wajib)</label><textarea id="correction-reason" class="textarea" required maxlength="600" aria-describedby="correction-help"></textarea><p class="caption" id="correction-help">Jelaskan bidang dan sumber yang perlu diperbaiki. Perubahan pajak tetap memerlukan persetujuan.</p></div><div class="row"><button class="btn btn--primary" type="submit">Catat permintaan koreksi</button><button class="btn" type="button" data-disclosure="correction-form" aria-expanded="true" aria-controls="correction-form">Batal</button></div></form>`:''}<details class="review-context" id="review-context" data-invoice="${inv.id}" ${contextOpen?'open':''}><summary id="review-context-trigger"><span>Informasi pendukung</span><span class="caption">ERP, versi, peninjau &amp; audit</span>${icon('caret-down')}</summary><div class="inbox-scope" id="review-scope" role="group" aria-label="Konteks keputusan">${scopeMarkup}</div></details>`;
+      setReviewPane(reviewPane,false,false);
+      observeReviewDocument();
+    }
+    function renderVIP() {
+      const inv=store.invoices[ID('0144')],d=store.drafts[inv.id];
+      $('panel-vip').innerHTML=`<div class="collection-grid"><aside class="collection-queue" aria-label="Antrean penagihan VIP"><div class="row between"><h2>Antrean penagihan</h2>${badge('1 antrean')}</div><article class="collection-item"><code>${inv.id}</code><h2>${inv.client}</h2><strong class="collection-total num">${money(inv.total)}</strong><div class="badge-pair">${badge('Lewat 9 hari','crimson')}${badge('Draf saja','amber')}${badge('Klien VIP')}${badge('WhatsApp','wa')}</div><dl class="evidence-values"><dt>Terbit</dt><dd>5 Jan 2027</dd><dt>Jatuh tempo</dt><dd>19 Jan 2027</dd><dt>TOP</dt><dd>14 hari</dd></dl><p class="caption">${d.sentEventIds.size?'Draf terkirim ke log sesi.':'Belum ada pengiriman pada snapshot ini.'}</p><button type="button" class="btn btn--ghost btn--compact" data-invoice="${inv.id}">Lihat bukti faktur${icon('arrow-up-right')}</button><hr class="sep-h"><p class="caption">Persetujuan draf tidak mengalokasikan kas dan tidak mengizinkan ekspor pajak.</p></article></aside><div class="composer stack"><header><h2>Jaga relasi, tetap jelas soal pembayaran.</h2><div class="work-meta">${metadata([`Draf v${d.version}`,d.savedVersion===d.version?'Tersimpan dalam sesi':'Periksa sebelum dikirim'])}</div></header><div class="alert alert--amber">${icon('lock-simple')}<div><strong>Pesan klien VIP tidak dikirim otomatis</strong><p>Persetujuan hanya berlaku untuk penerima dan isi pada versi yang diperiksa.</p></div></div><div class="field"><label for="vip-recipient">Penerima</label><input type="text" class="input" id="vip-recipient" value="${esc(d.recipient)}" maxlength="160" aria-describedby="vip-destination"><p class="caption" id="vip-destination">Kontak WhatsApp bisnis tersamarkan (UU PDP).</p></div><fieldset class="radio-group"><legend>Nada pesan</legend>${Object.keys(TONES).map(tone=>`<label class="radio-card"><input type="radio" name="vip-tone" value="${tone}" ${d.tone===tone?'checked':''}>${tone}</label>`).join('')}</fieldset><div class="field"><label for="vip-message">Isi pesan</label><textarea class="textarea" id="vip-message" rows="7" maxlength="2000" aria-describedby="vip-edit-help">${esc(d.text)}</textarea><p id="vip-edit-help" class="caption">Setiap edit membatalkan persetujuan versi sebelumnya.</p></div><div class="row between"><span class="badge">Versi ${d.version}</span><button type="button" class="btn btn--ghost btn--compact" id="save-draft">${icon('floppy-disk')}Simpan draf</button></div><hr class="sep-h"><label class="check-row"><input type="checkbox" id="vip-ack" ${d.checked?'checked':''}>Saya sudah memeriksa penerima dan isi pesan.</label><p class="caption">${store.role==='Pajak'?'Peran Pajak dapat meninjau. Pilih Finance atau Owner untuk menyetujui draf.':'Finance dan Owner dapat menyetujui draf.'}</p><div class="row"><button type="button" class="btn btn--primary" id="approve-draft" ${canApproveDraft(store)?'':'disabled'}>Setujui draf</button><button type="button" class="btn" id="send-draft" ${canSendDraft(store)?'':'disabled'}>Kirim draf WhatsApp${icon('paper-plane-tilt')}</button></div><p class="${d.approved?'green':'muted'}" id="draft-status">${esc(d.notice || 'Belum ada persetujuan versi ini. Pengiriman tetap terkunci.')}</p></div></div>`;
+    }
+    function taxReason() {
+      const t=store.tax;
+      if(t.signed) return 'Pratinjau XML siap diunduh. Impor Coretax memerlukan validasi XSD resmi.';
+      if(!t.selected.size) return 'Pilih faktur yang memenuhi syarat. Baris diblokir tidak dapat disertakan.';
+      if([...t.selected].some(id=>!taxEligible(store,id))) return 'Sumber berubah atau perlu koreksi. Kembali ke bukti sebelum persetujuan.';
+      if(!['Pajak','Owner'].includes(store.role)) return 'Wajib Pajak Sign-Off memerlukan peran Pajak atau Owner.';
+      if(!t.schemaPass) return 'Pemeriksaan schema belum lolos. Perbaiki sumber sebelum melanjutkan.';
+      if(t.previewed!==taxFingerprint(store)) return 'Pratinjau batch saat ini sebelum menyetujui.';
+      if(!t.acknowledged) return 'Konfirmasi pemeriksaan Wajib Pajak terlebih dahulu.';
+      return 'Bukti dan pemeriksaan struktur lolos. Siap untuk Wajib Pajak Sign-Off.';
+    }
+    function xmlPreview() { return `<?xml version="1.0" encoding="UTF-8"?>\n<TaxInvoicePreview importable="false" batchVersion="${store.tax.version}">\n${[...store.tax.selected].sort().map(id=>`  <Invoice invoiceRef="${id}" sourceRevision="${store.invoices[id].version}" />`).join('\n')}\n</TaxInvoicePreview>`; }
+    function renderTax() {
+      const t=store.tax;
+      $('panel-tax').innerHTML=`<section class="ui-card tax-shell"><div class="row between"><div><h2>Periksa aturan sebelum XML keluar.</h2><p class="ui-card-desc">Tahap 1, H-0. Pajak tidak menunggu pembayaran bank.</p></div>${badge('Januari 2027')}</div><div class="alert alert--amber" style="margin-top:20px">${icon('shield-check')}<div class="tight"><div class="badge-pair">${badge('PER-11/PJ/2025')}${badge('PMK 131/2024')}${badge('PMK 11/2025')}</div><p>Berlaku untuk suplai non-mewah yang memenuhi syarat DPP Nilai Lain.</p><div class="row"><span class="tip-wrap"><button type="button" class="tip-trigger" aria-describedby="nitku-tip">NITKU</button><span class="tip-bubble" id="nitku-tip" role="tooltip">22 digit: NPWP 16 digit dan kode tempat kegiatan usaha 6 digit. Identitas ditampilkan sebagai token tersamarkan.</span></span><span class="sep-v"></span><span class="tip-wrap"><button type="button" class="tip-trigger" aria-describedby="dpp-tip">DPP 11/12</button><span class="tip-bubble" id="dpp-tip" role="tooltip">Harga jual × 11/12 untuk suplai yang memenuhi syarat. DPP dibulatkan ke sen, PPN 12% × DPP ditinjau dalam Rupiah.</span></span></div></div></div><section class="table-wrap" aria-label="Antrean XML Coretax, tiga faktur" tabindex="0"><table class="ui-table tax-table"><caption>3 faktur dalam antrean validasi Coretax.</caption><thead><tr><th scope="col">Pilih</th><th scope="col">Faktur / klien</th><th scope="col">Identitas sumber–ERP</th><th scope="col">DPP / PPN</th><th scope="col">Aturan &amp; status</th><th scope="col">Aksi</th></tr></thead><tbody>${['0143','0147','0145'].map(suffix=>{const inv=store.invoices[ID(suffix)],eligible=taxEligible(store,inv.id);return `<tr><td><label class="check-row"><input type="checkbox" id="tax-select-${suffix}" data-tax-select="${inv.id}" ${t.selected.has(inv.id)?'checked':''} ${eligible?'':'disabled'} aria-label="Pilih ${inv.id}"></label></td><td><code>${inv.id}</code><p>${inv.client}</p><span class="caption">Tahap 1</span><strong class="num">${money(inv.total)}</strong></td><td>${inv.gate==='identity'?'NPWP berbeda':'Terverifikasi'}<span class="caption">${inv.gate==='identity'?`Sumber ${identity(inv,'npwp')}<br>ERP ${identity(inv,'npwp',true)}`:'Sumber sesuai ERP'}</span></td><td><span class="num">${minorMoney(inv.dpp)}</span><br><span class="num">PPN ${money(inv.ppn)}</span>${inv.gate==='tax'?'<span class="caption">Harapan Rp2.200.000<br>Confidence 94,2%</span>':''}</td><td><div class="badge-pair">${inv.gate==='identity'?badge('Diblokir','crimson')+badge('Pasal 49 & 33b'):inv.gate==='tax'?badge('Tinjau manusia','amber')+badge('Selisih PPN Rp750'):badge('Pasal 48')+badge(eligible?'Siap Sign-Off':'Perlu koreksi','amber')}</div><span class="caption">${inv.gate==='identity'?'Pembatalan wajib sesuai Pasal 49.':inv.gate==='tax'?'Koreksi PPN dan ekstraksi ulang.':'Deskripsi non-identitas dikoreksi, bukti dok-v1 diperiksa 09.35 WIB.'}</span></td><td><button type="button" class="btn btn--compact" data-invoice="${inv.id}">${inv.gate==='identity'?'Tinjau pembatalan':'Lihat bukti'}</button></td></tr>`;}).join('')}</tbody></table></section><div class="tax-signoff"><div class="row between"><h3>Wajib Pajak Sign-Off</h3><div class="badge-pair">${badge(`${t.selected.size} faktur dipilih`)}${badge(`Batch v${t.version}`)}</div></div><p class="caption">Pemeriksaan struktur ${t.schemaPass?'lolos':'gagal'}. Target berkas <code>TaxInvoiceBulk.xml</code> memerlukan validasi <code>TaxInvoice.xsd</code> resmi.</p><div><button type="button" class="btn" id="preview-xml" ${t.selected.size?'':'disabled'}>${icon('code')}Pratinjau XML</button></div><div class="tight" ${t.previewed===taxFingerprint(store)?'':'hidden'}><p class="caption">Pratinjau struktur XML, impor Coretax dilakukan setelah Wajib Pajak Sign-Off.</p><div class="ui-code"><div class="ui-code-head"><span>TaxInvoiceBulk.preview.xml</span><span>Batch v${t.version}</span></div><pre class="ui-code-body mono">${esc(xmlPreview())}</pre></div></div><label class="check-row"><input type="checkbox" id="tax-ack" ${t.acknowledged?'checked':''} ${t.previewed!==taxFingerprint(store)||t.signed?'disabled':''}>Saya menyetujui berkas dan memahami impor ke Coretax dilakukan setelah pemeriksaan Wajib Pajak.</label><div class="row between"><p id="tax-lock-reason" class="caption">${taxReason()}</p><button type="button" class="btn btn--primary" id="sign-tax" aria-describedby="tax-lock-reason" ${canSignTax(store)?'':'disabled'}>Setujui &amp; siapkan XML</button></div>${t.signed?`<div class="alert alert--emerald">${icon('check-circle')}<div class="tight"><strong>Pratinjau XML siap diunduh. Impor Coretax memerlukan validasi XSD resmi.</strong><p>${esc(t.signed.actor)}<br>28 Jan 2027, 09.41 WIB</p><button type="button" class="btn" id="download-preview">Unduh TaxInvoiceBulk.preview.txt</button></div></div>`:''}</div></section>`;
+    }
+    function setCollectionTab(tab,focus=false) {
+      store.collectionTab=tab;
+      document.querySelectorAll('[data-collection-tab]').forEach(button=>{const selected=button.dataset.collectionTab===tab;button.setAttribute('aria-selected',selected);button.tabIndex=selected?0:-1;});
+      $('panel-vip').hidden=tab!=='vip'; $('panel-tax').hidden=tab!=='tax'; if(focus)$(`tab-${tab}`).focus();
+    }
+    function showInvoice(id) {
+      if(!store.invoices[id])return;
+      closeDialog('command-dialog');
+      reviewPane=reviewChecksOpen?'checks':'source';documentViewMode='page';documentViewScale=1;store.zoom=1;$('review-queue').open=false;
+      store.activeInvoiceId=id;store.selectedCategory='identity';store.selectedSource='npwp';store.doc='Faktur';
+      if(store.gateFilter!=='all' && store.invoices[id].gate!==store.gateFilter) setFilter('all');
+      if(location.hash!=='#review')location.hash='review';else{renderAll();$('review-title').focus({preventScroll:true});}
+    }
+    function navigate(focus=true) {
+      saveReviewScroll();
+      const view=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'overview';
+      store.view=view;
+      for(const id of Object.keys(views))$(id).hidden=id!==view;
+      restoreReviewScroll();
+      document.querySelectorAll('.rail-nav a').forEach(a=>{if(a.hash===`#${view}`)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+      $('breadcrumb-view').textContent=views[view];document.title=`${views[view]} | KasFlowAI`;
+      closeDrawer(false);renderAll();if(focus)$(`${view}-title`).focus({preventScroll:true});
+    }
+    function setFilter(filter) {
+      store.gateFilter=filter;
+      document.querySelectorAll('[data-filter]').forEach(el=>{if(el.getAttribute('role')==='menuitemradio')el.setAttribute('aria-checked',el.dataset.filter===filter);});
+      const match=Object.values(store.invoices).find(inv=>filter==='all'||inv.gate===filter);
+      if(match && filter!=='all' && store.invoices[store.activeInvoiceId].gate!==filter){store.activeInvoiceId=match.id;store.selectedCategory='identity';store.selectedSource='npwp';store.doc='Faktur';}
+    }
+    function syncRoleSelect() {
+      $('demo-role').value=store.role; $('role-value').textContent=store.role;
+      document.querySelectorAll('[data-role]').forEach(option=>option.setAttribute('aria-selected',option.dataset.role===store.role));
+    }
+    function closeRoleSelect(restore=false) {
+      $('role-menu').hidden=true; $('role-trigger').setAttribute('aria-expanded','false');
+      if(restore)$('role-trigger').focus();
+    }
+    function openRoleSelect() {
+      closePopovers(); $('role-menu').hidden=false; $('role-trigger').setAttribute('aria-expanded','true');
+      $('role-menu').querySelector('[aria-selected="true"]').focus();
+    }
+    function selectRole(role) {
+      if(!['Finance','Pajak','Owner'].includes(role))return;
+      store.role=role; store.tax.acknowledged=false; store.drafts[ID('0144')].checked=false;
+      closeRoleSelect(true); renderAll(); toast(`Peran ${store.role} dipilih.`);
+    }
+    function closePopovers() {
+      closeRoleSelect();
+      document.querySelectorAll('[data-popover]').forEach(button=>{const panel=$(button.dataset.popover);panel.hidden=true;button.setAttribute('aria-expanded','false');});
+    }
+    function openDialog(id) { closePopovers();dialogReturns.set(id,document.activeElement);$(id).showModal(); }
+    function closeDialog(id) { if($(id).open)$(id).close(); }
+    function renderCommand(query='') {
+      const q=query.trim().toLocaleLowerCase('id-ID');
+      const pages=Object.entries(views).filter(([,label])=>label.toLocaleLowerCase('id-ID').includes(q));
+      const invoices=Object.values(store.invoices).filter(inv=>`${inv.id} ${inv.client}`.toLocaleLowerCase('id-ID').includes(q));
+      $('command-results').innerHTML=pages.map(([id,label])=>`<button type="button" class="cmd-item" data-view="${id}"><span><strong>${esc(label)}</strong><small>Halaman ruang kerja</small></span>${icon('arrow-up-right')}</button>`).join('')+invoices.map(inv=>`<button type="button" class="cmd-item" data-invoice="${inv.id}"><span><strong>${esc(inv.client)}</strong><code>${inv.id}</code></span><span class="num">${money(inv.total)}</span></button>`).join('') || '<div class="empty"><p>Tidak ada faktur atau halaman yang cocok.</p><button type="button" class="btn" id="clear-command">Hapus pencarian</button></div>';
+    }
+    function openCommand() { renderCommand();$('command-input').value='';openDialog('command-dialog');$('command-input').focus(); }
+    function openSheet(kind) { const returnTarget=$('sidebar').dataset.open==='true'?$('open-drawer'):document.activeElement; closeDrawer(false);sheetKind=kind;renderSheet();openDialog('utility-sheet');dialogReturns.set('utility-sheet',returnTarget); }
+    function renderSheet() {
+      $('sheet-title').textContent=sheetKind==='erp'?'Integrasi ERP':'Jejak Audit SHA-256';
+      $('sheet-description').textContent=sheetKind==='erp'?'Status sinkronisasi konektor ERP':'Dokumen dan keputusan dalam sesi ini';
+      if(sheetKind==='erp') {
+        $('sheet-content').innerHTML=`<div class="alert alert--amber">${icon('info')}<p>KasFlowAI berjalan sebagai overlay di atas ERP tanpa mengubah buku besar inti.</p></div><div class="erp-item"><strong>Accurate Online</strong><div class="row between">${badge('Tersinkron','emerald')}<time class="caption">09.38 WIB</time></div><p class="caption">Snapshot terakhir dipertahankan. Buku besar tidak diubah.</p></div><div class="erp-item"><strong>Mekari Jurnal</strong>${badge(store.integration.synced?'Tersinkron':'Tertunda 7 menit',store.integration.synced?'emerald':'amber')}<p class="caption">${store.integration.synced?'2 webhook selesai diproses pada 09.41 WIB.':'2 webhook diterima 09.34 WIB. Data terakhir tetap tersedia selama menunggu.'}</p><button type="button" class="btn btn--primary" id="resync" ${store.integration.synced||store.integration.busy?'disabled':''} aria-busy="${Boolean(store.integration.busy)}">${store.integration.busy?'Menyinkronkan…':store.integration.synced?'Sinkronisasi selesai':'Coba sinkron ulang'}</button></div>`;
+      } else {
+        $('sheet-content').innerHTML=`<p class="caption">${store.events.length} peristiwa dalam sesi ini. SHA-256 dihitung dari dokumen dan keputusan yang tercatat.</p>${store.events.map(event=>`<article class="audit-event"><h3>${esc(event.action)}</h3><div class="work-meta">${metadata([event.time+' WIB',event.revision])}</div><code>${esc(event.invoiceId)}</code><p>${esc(event.actor)}</p><p class="caption">${esc(event.result)}</p><code class="hash">${event.hash||'Hash tidak tersedia'}</code>${event.hash?`<button type="button" class="btn btn--compact" data-copy-value="${event.hash}">${icon('copy')}Salin 64 karakter</button>`:''}</article>`).join('')}`;
+      }
+    }
+    async function hydrateHashes(target) {
+      for(const event of target.events) {
+        if(event.hash || event.hashAttempted) continue;
+        event.hashAttempted=true;
+        const canonical=event.canonicalEvent || {id:event.id,actor:event.actor,invoiceId:event.invoiceId,action:event.action,result:event.result,sourceRevision:event.revision,timestamp:event.timestamp};
+        event.hash=await digestEvent(canonical);event.canonicalEvent=canonical;
+        if(store===target){renderSheet();if(store.view==='review' && store.invoices[store.activeInvoiceId].status==='settled'){const focus=focusSnapshot();renderReview();restoreFocus(focus);}}
+      }
+    }
+    function openDrawer() {
+      drawerReturn=document.activeElement;$('sidebar').dataset.open='true';$('sidebar').setAttribute('role','dialog');$('sidebar').setAttribute('aria-modal','true');
+      $('drawer-shade').hidden=false;$('workspace').inert=true;$('open-drawer').setAttribute('aria-expanded','true');$('close-drawer').focus();
+    }
+    function closeDrawer(restore=true) {
+      closeRoleSelect();
+      const wasOpen=$('sidebar').dataset.open==='true';$('sidebar').dataset.open='false';$('sidebar').removeAttribute('role');$('sidebar').removeAttribute('aria-modal');$('drawer-shade').hidden=true;$('workspace').inert=false;$('open-drawer').setAttribute('aria-expanded','false');
+      if(wasOpen&&restore)(drawerReturn||$('open-drawer')).focus();
+    }
+    function selectEvidence(category,key,doc) {
+      store.selectedCategory=category;store.selectedSource=key;store.doc=doc;
+      inspectSource(store,store.activeInvoiceId,category,key);
+      const focus=focusSnapshot();renderReview();setReviewPane('source');
+      if(reviewViewport.matches)($(`box-${key}`)||$('review-source-title')).focus({preventScroll:true});
+      else restoreFocus(focus);
+      revealReviewSource(key);
+      announce(`Bukti ${CATEGORY_LABELS[category]} dipilih. Membuka sumber belum memverifikasi kategori.`);
+    }
+    document.addEventListener('click',async event=>{
+      const option=event.target.closest('[data-role]');
+      if(option){selectRole(option.dataset.role);return;}
+      if(event.target.closest('#role-trigger')){if($('role-menu').hidden)openRoleSelect();else closeRoleSelect(true);return;}
+      if(!event.target.closest('#role-select'))closeRoleSelect();
+      const button=event.target.closest('button');
+      if(!event.target.closest('.rel-anchor'))closePopovers();
+      if(!button||button.disabled)return;
+      const d=button.dataset;
+      if(d.closeDialog){closeDialog(d.closeDialog);return;}
+      if(d.popover){const panel=$(d.popover),open=panel.hidden;closePopovers();panel.hidden=!open;button.setAttribute('aria-expanded',open);if(open&&panel.getAttribute('role')==='menu')panel.querySelector('button').focus();return;}
+      if(d.disclosure){const panel=$(d.disclosure);panel.hidden=!panel.hidden;document.querySelectorAll(`[data-disclosure="${d.disclosure}"]`).forEach(b=>b.setAttribute('aria-expanded',!panel.hidden));if(!panel.hidden)panel.querySelector('textarea')?.focus();return;}
+      if(d.sheet){openSheet(d.sheet);return;}
+      if(d.view){closeDialog('command-dialog');if(location.hash===`#${d.view}`)navigate();else location.hash=d.view;return;}
+      if(d.invoice){showInvoice(d.invoice);return;}
+      if(d.filter){setFilter(d.filter);closePopovers();renderReview();$('filter-trigger').focus();return;}
+      if(d.stage!==undefined){store.selectedStage=store.selectedStage===Number(d.stage)?null:Number(d.stage);renderAll();return;}
+      if(d.collectionTab){setCollectionTab(d.collectionTab);return;}
+      if(d.zoom){
+        if(d.zoom==='reset'||d.zoom==='width'){documentViewMode=d.zoom==='reset'?'page':'width';documentViewScale=1;store.zoom=1;}
+        else{documentViewMode='manual';store.zoom=Math.round(Math.max(0.1,Math.min(4,documentViewScale+(d.zoom==='in'?0.1:-0.1)))*100)/100;}
+        fitReviewDocument();
+        if(d.zoom==='reset'||d.zoom==='width'){$('document-panel').scrollTop=0;$('document-panel').scrollLeft=0;saveReviewScroll();}
+        if(button.disabled)$('zoom-reset').focus({preventScroll:true});
+        announce(documentViewMode==='page'?'Seluruh halaman ditampilkan.':documentViewMode==='width'?'Dokumen disesuaikan dengan lebar panel.':`Zoom dokumen ${Math.round(documentViewScale*100)} persen.`);return;
+      }
+      if(button.id==='review-toggle-checks'){toggleReviewChecks($('review-check-pane').hidden);return;}
+      if(d.reviewPane){setReviewPane(d.reviewPane,true);return;}
+      if(d.source){selectEvidence(d.category,d.source,d.doc);return;}
+      if(d.categorySelect){const source=SOURCE_MAP[d.categorySelect][0];selectEvidence(d.categorySelect,source.key,source.doc);$(`box-${source.key}`)?.focus({preventScroll:true});return;}
+      if(d.documentTab||d.doc){store.doc=d.documentTab||d.doc;const focus=focusSnapshot();renderReview();restoreFocus(focus);return;}
+      if(d.verify){if(verifyCategory(store,store.activeInvoiceId,d.verify)){renderAll();setReviewPane('checks');$(`select-${d.verify}`).focus({preventScroll:true});toast(`${CATEGORY_LABELS[d.verify]} diperiksa. ${verifiedCount(store.invoices[store.activeInvoiceId])}/${requiredCategories(store.invoices[store.activeInvoiceId]).length} bukti tercatat.`);}return;}
+      if(d.copyValue){try{await navigator.clipboard.writeText(d.copyValue);toast('SHA-256 lengkap disalin.');}catch{toast('Salin otomatis tidak tersedia. Pilih teks hash lengkap untuk menyalin manual.');}return;}
+      if(button.id==='open-command'){openCommand();return;}
+      if(button.id==='clear-command'){$('command-input').value='';renderCommand();$('command-input').focus();return;}
+      if(button.id==='reset-button'){openDialog('reset-dialog');return;}
+      if(button.id==='confirm-reset'){store=createStore();reviewPane='checks';reviewChecksOpen=true;documentViewMode='page';documentViewScale=1;$('review-queue').open=false;closeDialog('reset-dialog');setFilter('all');navigate();toast('Sesi diatur ulang ke snapshot 28 Jan 2027.');return;}
+      if(button.id==='open-drawer'){openDrawer();return;}
+      if(button.id==='close-drawer'){closeDrawer();return;}
+      if(button.id==='pii-toggle'){store.masked=!store.masked;renderAll();toast(store.masked?'Identitas diganti token tersamarkan.':'Token identitas ditampilkan.');return;}
+      if(button.id==='approve-reconciliation'){
+        const target=store,id=store.activeInvoiceId,operation=approveReconciliation(target,id);renderAll();
+        const approved=await operation;if(store!==target)return;renderAll();
+        toast(approved?`${id} disetujui sekali. Kas ${money(store.cash)}, antrean ${store.reviewCount} faktur.`:'Persetujuan tidak dijalankan. Bukti tetap tersimpan; periksa peran dan versi sumber.');if(approved)$('next-case')?.focus({preventScroll:true});return;
+      }
+      if(button.id==='next-case'){const queue=Object.values(store.invoices).filter(inv=>inv.status!=='settled'&&!inv.sourceStale);if(queue.length)showInvoice(queue[0].id);else toast('Semua faktur yang dapat ditinjau sudah selesai. Lihat jejak audit untuk riwayat.');return;}
+      if(button.id==='save-draft'){const draft=store.drafts[ID('0144')];draft.savedVersion=draft.version;draft.notice='Draf tersimpan dalam sesi ini. Tidak ada pesan yang dikirim.';renderAll();toast(draft.notice);return;}
+      if(button.id==='approve-draft'){if(approveDraft(store)){renderAll();toast('Draf disetujui untuk versi ini. Pengiriman tetap tindakan terpisah.');}return;}
+      if(button.id==='send-draft'){if(sendDraft(store)){renderAll();toast('Draf terkirim ke log sesi.');}return;}
+      if(button.id==='preview-xml'){if(store.tax.selected.size){store.tax.previewed=taxFingerprint(store);renderAll();toast('Pratinjau struktur XML dibuka.');}return;}
+      if(button.id==='sign-tax'){if(signTax(store)){renderAll();toast('Wajib Pajak Sign-Off dicatat.');}return;}
+      if(button.id==='download-preview'){
+        if(!store.tax.signed||store.tax.signed.fingerprint!==taxFingerprint(store))return;
+        const url=URL.createObjectURL(new Blob([xmlPreview()],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='TaxInvoiceBulk.preview.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return;
+      }
+      if(button.id==='resync'){
+        const target=store;if(target.integration.busy||target.integration.synced)return;target.integration.busy=true;renderSheet();
+        await new Promise(resolve=>setTimeout(resolve,650));if(target!==store)return;
+        target.integration.busy=false;target.integration.synced=true;addEvent(target,'ERP-SIM-JURNAL','Sinkron ulang Jurnal dicatat','2 webhook diproses dalam sesi ini');renderAll();toast('Sinkron ulang selesai.');
+      }
+    });
+    document.addEventListener('input',event=>{
+      const el=event.target;
+      if(el.id==='command-input'){renderCommand(el.value);return;}
+      if(el.id==='vip-message'||el.id==='vip-recipient'){
+        const focus=focusSnapshot();changeDraft(store,el.id==='vip-message'?'text':'recipient',el.value);renderVIP();restoreFocus(focus);announce('Versi draf berubah. Persetujuan lama dibatalkan.');
+      }
+    });
+    document.addEventListener('change',event=>{
+      const el=event.target;
+      if(el.id==='demo-role'){selectRole(el.value);}
+      if(el.name==='vip-tone'){changeDraft(store,'tone',el.value);renderAll();toast('Nada pesan berubah. Tinjau dan setujui versi baru.');}
+      if(el.id==='vip-ack'){const d=store.drafts[ID('0144')];d.reviewOpen=true;d.checked=el.checked;renderAll();}
+      if(el.dataset.taxSelect){selectTax(store,el.dataset.taxSelect,el.checked);renderAll();toast('Pilihan batch berubah. Pratinjau dan Sign-Off perlu diulang.');}
+      if(el.id==='tax-ack'){store.tax.acknowledged=el.checked;renderAll();}
+    });
+    document.addEventListener('submit',event=>{
+      if(event.target.id!=='correction-form')return;event.preventDefault();
+      const reason=$('correction-reason').value.trim();if(!reason){$('correction-reason').setCustomValidity('Tuliskan alasan koreksi.');$('correction-reason').reportValidity();$('correction-reason').setCustomValidity('');return;}
+      if(requestCorrection(store,store.activeInvoiceId,reason)){renderAll();toast('Permintaan koreksi dicatat. Verifikasi versi ini dibatalkan.');}
+    });
+    document.addEventListener('focusin',event=>{if(!event.target.closest('#role-select'))closeRoleSelect();});
+    document.addEventListener('keydown',event=>{
+      if(event.target.closest('#role-select')) {
+        const options=[...$('role-menu').querySelectorAll('[role="option"]')],index=options.indexOf(event.target);
+        if(event.key==='Escape'&&!$('role-menu').hidden){event.preventDefault();closeRoleSelect(true);return;}
+        if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)) {
+          event.preventDefault();
+          if($('role-menu').hidden){openRoleSelect();return;}
+          options[event.key==='Home'?0:event.key==='End'?options.length-1:(index+(event.key==='ArrowDown'?1:-1)+options.length)%options.length].focus();return;
+        }
+        if(['Enter',' '].includes(event.key)) {event.preventDefault();if(index>=0)selectRole(options[index].dataset.role);else if($('role-menu').hidden)openRoleSelect();else closeRoleSelect(true);return;}
+        if(event.key==='Tab'&&!$('role-menu').hidden)closeRoleSelect(true);
+      }
+      if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();if($('sidebar').dataset.open==='true')closeDrawer(false);if(!document.querySelector('dialog[open]'))openCommand();return;}
+      if(event.key==='Escape'){
+        const open=document.querySelector('[data-popover][aria-expanded="true"]');if(open){event.preventDefault();closePopovers();open.focus();}
+        if($('sidebar').dataset.open==='true'){event.preventDefault();closeDrawer();}
+        else if(!open&&$('review-check-pane')?.contains(event.target)&&!$('review-check-pane').hidden){event.preventDefault();toggleReviewChecks(false);}
+        return;
+      }
+      const tabs=event.target.closest('[role="tablist"]');
+      if(tabs&&['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){
+        const buttons=[...tabs.querySelectorAll('[role="tab"]')],i=buttons.indexOf(event.target);if(i<0)return;
+        const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(i+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;event.preventDefault();const id=buttons[next].id;buttons[next].click();$(id)?.focus();return;
+      }
+      const menu=event.target.closest('[role="menu"]');
+      if(menu&&['ArrowDown','ArrowUp','Home','End'].includes(event.key)){
+        const items=[...menu.querySelectorAll('button')],index=items.indexOf(event.target);event.preventDefault();items[event.key==='Home'?0:event.key==='End'?items.length-1:(index+(event.key==='ArrowDown'?1:-1)+items.length)%items.length].focus();return;
+      }
+      if($('command-dialog').open&&['ArrowDown','ArrowUp','Enter'].includes(event.key)){
+        const items=[...$('command-results').querySelectorAll('button')],index=items.indexOf(document.activeElement);
+        if(event.key==='Enter'&&document.activeElement===$('command-input')){event.preventDefault();items[0]?.click();}
+        else if(event.key!=='Enter'&&items.length){event.preventDefault();items[(index+(event.key==='ArrowDown'?1:-1)+items.length)%items.length].focus();}return;
+      }
+      if(event.key==='Tab'&&$('sidebar').dataset.open==='true'){
+        const items=[...$('sidebar').querySelectorAll('a,button,select')].filter(el=>!el.disabled&&el.getClientRects().length),first=items[0],last=items.at(-1);
+        if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+      }
+    });
+    document.querySelectorAll('dialog').forEach(dialog=>{
+      dialog.addEventListener('close',()=>{const target=dialogReturns.get(dialog.id);if(target?.isConnected&&!target.disabled&&!target.closest('[hidden]'))target.focus({preventScroll:true});});
+      dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
+    });
+    $('drawer-shade').addEventListener('click',()=>closeDrawer());
+    document.querySelector('.skip-link').addEventListener('click',event=>{event.preventDefault();$('main').focus();});
+    document.querySelectorAll('.rail-nav a').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)navigate();}));
+    matchMedia('(min-width:1200px)').addEventListener('change',event=>{if(event.matches)closeDrawer(false);});
+    window.addEventListener('hashchange',()=>navigate());
+    navigate(false);
+  </script>
+  <!-- Non-browser regression checks: extract this inert block and execute with Node from the project root. -->
+  <script type="text/plain" id="dashboard-model-tests">
+
+    const assert = require('node:assert/strict');
+    const fs = require('node:fs');
+    const vm = require('node:vm');
+    const { webcrypto, createHash } = require('node:crypto');
+    const html = fs.readFileSync('design/dashboard.html', 'utf8');
+    const model = html.match(/<script id="dashboard-model">([\s\S]*?)<\/script>/)[1];
+    const context = vm.createContext({ crypto: webcrypto, TextEncoder });
+    vm.runInContext(model, context);
+    const id = suffix => `INV-SIM-2701-${suffix}`;
+    const sourceMap = vm.runInContext('SOURCE_MAP', context);
+    let checks = 0;
+    function check(actual, expected, label) { assert.deepEqual(actual, expected, label); checks++; }
+    function verifyAll(s, invoiceId, runtime = context) {
+      for (const category of runtime.requiredCategories(s.invoices[invoiceId])) {
+        for (const source of sourceMap[category]) runtime.inspectSource(s, invoiceId, category, source.key);
+        runtime.verifyCategory(s, invoiceId, category);
+      }
+    }
+    async function run() {
+      check((html.match(/\u00b7/g) || []).length, 0, 'Atomic labels contain no middle dots');
+      check((html.match(/\u2014/g) || []).length, 0, 'No em dashes anywhere in the file');
+      check(/^<!DOCTYPE html>/i.test(html), true, 'HTML5 doctype');
+      for (const view of ['overview', 'review', 'collection-tax']) check(html.includes(`id="${view}"`), true, `Shareable ${view} route exists`);
+      for (const font of ['public-sans', 'schibsted-grotesk']) check(html.includes(`./fonts/${font}.css`), true, `Local ${font} font retained`);
+      check(html.includes('href="data:image/svg+xml,'), true, 'Inline favicon does not request a missing file');
+      check(/__(MODEL|UI|TESTS)__/.test(html), false, 'No unresolved generation placeholders');
+      let s = context.createStore(), invoice = s.invoices[id('0142')];
+      check(context.chartMaximum(s), 60, 'Initial chart axis is 60 million');
+      check([s.receivables, s.cash, s.reviewCount, ...s.weeks], [428500000, 186400000, 8, 40000000, 45000000, 47000000, 54400000], 'Initial shared snapshot is exact');
+      check(s.stageCounts.reduce((a, b) => a + b, 0), 50, 'Initial occupancy totals 50');
+      check([invoice.dpp, invoice.ppn, invoice.total, invoice.bank, invoice.difference], [2750000000, 3300000, 33300000, 33300000, 0], '0142 integer-sen DPP and exact settlement');
+      check([s.invoices[id('0143')].dpp, s.invoices[id('0147')].dpp], [1833333333, 916666667], 'Rational DPP rounding in integer sen');
+      check(Object.values(s.invoices).every(inv => ['price', 'dpp', 'ppn', 'total', 'difference', 'confidence'].every(key => Number.isSafeInteger(inv[key]))), true, 'All decision arithmetic uses safe integers');
+      check(await context.approveReconciliation(s, invoice.id), false, 'Uninspected evidence cannot approve');
+      check(context.verifyCategory(s, invoice.id, 'identity'), false, 'Verification requires source inspection');
+      context.inspectSource(s, invoice.id, 'identity', 'npwp');
+      check(context.verifyCategory(s, invoice.id, 'identity'), false, 'Both identity sources must be inspected');
+      context.inspectSource(s, invoice.id, 'identity', 'nitku');
+      check(context.verifiedCount(invoice), 0, 'Opening sources never verifies');
+      context.verifyCategory(s, invoice.id, 'identity');
+      context.verifyCategory(s, invoice.id, 'identity');
+      check(context.verifiedCount(invoice), 1, 'Repeated verification is set-based, not increment-only');
+      check([invoice.verified.get('identity').invoiceId, invoice.verified.get('identity').evidenceId, invoice.verified.get('identity').documentVersion, invoice.verified.get('identity').reviewer, invoice.verified.get('identity').timestamp], [id('0142'), 'identity', 'dok-v1', 'Ayu / Finance', '2027-01-28T09:41:00+07:00'], 'Verification binds invoice, evidence, revision, reviewer and time');
+      check(context.verifiedCount(s.invoices[id('0143')]), 0, 'Evidence cannot leak across invoices');
+      verifyAll(s, invoice.id);
+      s.role = 'Pajak';
+      check(await context.approveReconciliation(s, invoice.id), false, 'Pajak cannot allocate cash');
+      s.role = 'Finance';
+      const approvals = await Promise.all([context.approveReconciliation(s, invoice.id), context.approveReconciliation(s, invoice.id)]);
+      check(approvals, [true, false], 'Concurrent approval is idempotent');
+      check([s.receivables, s.cash, s.reviewCount, s.stageCounts[7], s.stageCounts[8], s.weeks[3]], [395200000, 219700000, 7, 7, 17, 87700000], 'Exact 0142 approval deltas');
+      check(s.stageCounts.reduce((a, b) => a + b, 0), 50, 'Approval preserves occupancy 50');
+      check(s.weeks.reduce((a, b) => a + b, 0), 219700000, 'Chart total equals cash aggregate');
+      check(context.chartMaximum(s), 100, 'Approved chart automatically expands to 100 million');
+      check(s.events.filter(event => event.invoiceId === invoice.id && event.canonicalEvent).length, 1, 'Exactly one allocation audit event');
+      check(await context.approveReconciliation(s, invoice.id), false, 'Repeated approval cannot allocate twice');
+      const event = s.events[0], canonical = JSON.stringify(Object.fromEntries(Object.keys(event.canonicalEvent).sort().map(key => [key, event.canonicalEvent[key]])));
+      check(/^[a-f0-9]{64}$/.test(event.hash), true, 'Audit is a real full-length SHA-256 digest');
+      check(event.hash, createHash('sha256').update(canonical).digest('hex'), 'Digest matches the actual canonical event');
+      check(context.requestCorrection(s, invoice.id, 'Revert'), false, 'Correction cannot silently reverse an allocated settlement');
+      for (const suffix of ['0143', '0144', '0145', '0146', '0147']) check(await context.approveReconciliation(s, id(suffix)), false, `${suffix} is not eligible for the 0142 allocation path`);
+      s = context.createStore(); invoice = s.invoices[id('0142')]; verifyAll(s, invoice.id);
+      invoice.version = 'dok-v2';
+      check(context.verifiedCount(invoice), 0, 'New source version invalidates old evidence');
+      check(await context.approveReconciliation(s, invoice.id), false, 'Outdated evidence cannot approve');
+      s = context.createStore(); invoice = s.invoices[id('0142')]; verifyAll(s, invoice.id);
+      const pending = context.approveReconciliation(s, invoice.id); s.role = 'Pajak';
+      check(await pending, false, 'Role change during digest cancels pending approval');
+      check(s.cash, 186400000, 'Cancelled approval has no financial side effect');
+      invoice.difference = 1; s.role = 'Finance';
+      check(await context.approveReconciliation(s, invoice.id), false, 'Even Rp1 discrepancy fails Rp0 requirement');
+      const boundary = { total: 25000000, ppn: 2200500, expectedPpn: 2200000, confidence: 9500 };
+      check(JSON.parse(JSON.stringify(context.hardGates(boundary))), { human: false, ppn: false, confidence: false }, 'Exact 25m / 500 / 95% boundaries are not strict-inequality triggers');
+      check(JSON.parse(JSON.stringify(context.hardGates({ ...boundary, total: 25000001, ppn: 2200501, confidence: 9499 }))), { human: true, ppn: true, confidence: true }, 'One unit beyond every boundary triggers a gate');
+      s = context.createStore();
+      check(context.requiredCategories(s.invoices[id('0143')]).includes('bank'), false, 'Tahap 1 never waits for bank evidence');
+      check(context.taxEligible(s, id('0147')), true, 'Reviewed Pasal 48 fixture is eligible for sign-off, not paid');
+      check(context.taxEligible(s, id('0143')), false, 'Identity mismatch cannot use Pasal 48');
+      check(context.taxEligible(s, id('0145')), false, 'PPN and low confidence block XML');
+      let d = s.drafts[id('0144')];
+      check(context.sendDraft(s), false, 'VIP cannot send before approval');
+      d.reviewOpen = true; d.checked = true;
+      check(context.approveDraft(s), true, 'Explicit recipient/message check permits Finance draft approval');
+      check(d.sentEventIds.size, 0, 'Draft approval is separate from sending');
+      check(context.sendDraft(s), true, 'Unchanged approved version can simulate sending');
+      check(context.sendDraft(s), false, 'Simulated send is idempotent for its event ID');
+      for (const [field, value] of [['text', 'Teks yang diperbarui'], ['recipient', 'Tim Keuangan contoh'], ['tone', 'Formal'], ['invoiceId', id('0142')]]) {
+        s = context.createStore(); d = s.drafts[id('0144')]; d.reviewOpen = true; d.checked = true; context.approveDraft(s);
+        context.changeDraft(s, field, value);
+        check([d.approved, d.checked, context.canSendDraft(s)], [null, false, false], `Editing ${field} invalidates current approval immediately`);
+      }
+      s = context.createStore(); d = s.drafts[id('0144')]; d.reviewOpen = true; d.checked = true; s.role = 'Pajak';
+      check(context.approveDraft(s), false, 'Pajak cannot approve collection drafts');
+      s = context.createStore();
+      check(context.selectTax(s, id('0143'), true), false, 'Blocked tax row cannot enter selection via model');
+      check(context.selectTax(s, id('0145'), true), false, 'PPN blocked row cannot enter selection via model');
+      s.tax.previewed = context.taxFingerprint(s); s.tax.acknowledged = true;
+      check(context.signTax(s), false, 'Finance cannot perform Wajib Pajak Sign-Off');
+      s.role = 'Pajak'; s.tax.acknowledged = false;
+      check(context.signTax(s), false, 'WP acknowledgement starts required and unchecked');
+      s.tax.acknowledged = true; s.tax.previewed = null;
+      check(context.signTax(s), false, 'Cannot sign an unseen batch');
+      s.tax.previewed = context.taxFingerprint(s); s.tax.schemaPass = false;
+      check(context.signTax(s), false, 'Failed schema check blocks sign-off');
+      s.tax.schemaPass = true;
+      check(context.signTax(s), true, 'Pajak can sign eligible reviewed batch with acknowledgement');
+      check([s.cash, s.receivables, s.reviewCount], [186400000, 428500000, 8], 'Tax sign-off does not alter cash settlement or queue aggregates');
+      check(context.signTax(s), false, 'Tax sign-off is idempotent');
+      context.selectTax(s, id('0147'), false);
+      check([s.tax.signed, s.tax.previewed, s.tax.acknowledged], [null, null, false], 'Changing selection invalidates sign-off and acknowledgement');
+      check(context.signTax(s), false, 'Empty selection cannot sign');
+      context.selectTax(s, id('0147'), true); s.role = 'Owner'; s.tax.previewed = context.taxFingerprint(s); s.tax.acknowledged = true;
+      check(context.signTax(s), true, 'Owner may sign newly reviewed batch');
+      check(context.requestCorrection(s, id('0147'), '  '), false, 'Correction requires a meaningful reason');
+      check(context.requestCorrection(s, id('0147'), 'Periksa ulang deskripsi sumber'), true, 'Explicit correction records a held state');
+      check([s.tax.signed, context.taxEligible(s, id('0147')), context.verifiedCount(s.invoices[id('0147')])], [null, false, 0], 'Correction invalidates evidence and tax sign-off');
+      const fallback = vm.createContext({ TextEncoder }); vm.runInContext(model, fallback);
+      const noCrypto = fallback.createStore(); verifyAll(noCrypto, id('0142'), fallback);
+      check(await fallback.approveReconciliation(noCrypto, id('0142')), true, 'Local demo can finish with explicit hash-unavailable fallback');
+      check(noCrypto.events[0].hash, null, 'No Web Crypto means no fabricated digest');
+      console.log(`PASS: ${checks} state-logic assertions; no browser, network, real ERP, WhatsApp, or DJP calls.`);
+    }
+    run().catch(error => { console.error(error); process.exitCode = 1; });
+  
+  </script>
+  <!-- Extract and run with Node and jsdom installed; no browser or network required. -->
+  <script type="text/plain" id="dashboard-dom-tests">
+    const assert = require('node:assert/strict');
+    const fs = require('node:fs');
+    const vm = require('node:vm');
+    const { webcrypto, createHash } = require('node:crypto');
+    const { JSDOM, VirtualConsole } = require('jsdom');
+    const html = fs.readFileSync('design/dashboard.html', 'utf8');
+    const errors = [], consoleBridge = new VirtualConsole();
+    consoleBridge.on('jsdomError', error => errors.push(error.message));
+    const dom = new JSDOM(html, { url: 'https://kasflow.test/#review', runScripts: 'outside-only', virtualConsole: consoleBridge });
+    const w = dom.window, doc = w.document, context = dom.getInternalVMContext();
+    Object.defineProperty(w, 'crypto', { value: webcrypto }); w.TextEncoder = TextEncoder;
+    const mediaQueries = new Map();
+    w.matchMedia = query => {
+      if(!mediaQueries.has(query))mediaQueries.set(query,{matches:false,listeners:[],addEventListener(type,listener){this.listeners.push(listener);},setMatches(value){this.matches=value;this.listeners.forEach(listener=>listener({matches:value}));}});
+      return mediaQueries.get(query);
+    };
+    const geometry={enabled:false,width:420,height:360,paperHeight:906};
+    const resizeObservers=[];
+    w.ResizeObserver=class {
+      constructor(callback){this.callback=callback;this.targets=new Set();resizeObservers.push(this);}
+      observe(target){
+        this.targets.add(target);
+        if(target.id==='document-panel'){
+          Object.defineProperties(target,{clientWidth:{configurable:true,get:()=>geometry.enabled&&!target.closest('[hidden]')?geometry.width:0},clientHeight:{configurable:true,get:()=>geometry.enabled&&!target.closest('[hidden]')?geometry.height:0}});
+          const ground=target.querySelector('.document-ground');if(ground)ground.style.padding='16px';
+        }else if(target.classList.contains('document-sheet'))Object.defineProperties(target,{offsetWidth:{configurable:true,get:()=>geometry.enabled?640:0},offsetHeight:{configurable:true,get:()=>geometry.enabled?geometry.paperHeight:0},scrollHeight:{configurable:true,get:()=>geometry.enabled?geometry.paperHeight:0}});
+      }
+      disconnect(){this.targets.clear();}
+      deliver(){this.callback([]);}
+    };
+    w.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+    w.HTMLDialogElement.prototype.close = function () { this.open = false; this.dispatchEvent(new w.Event('close')); };
+    for (const id of ['dashboard-model', 'dashboard-ui']) vm.runInContext(doc.getElementById(id).textContent, context);
+    const $ = id => doc.getElementById(id);
+    const state = () => vm.runInContext('store', context);
+    const key = (el, value) => el.dispatchEvent(new w.KeyboardEvent('keydown', { key: value, bubbles: true, cancelable: true }));
+    const change = (el, value) => { el.checked = value; el.dispatchEvent(new w.Event('change', { bubbles: true })); };
+    const tick = () => new Promise(resolve => setTimeout(resolve, 10));
+    let checks = 0;
+    const check = (actual, expected, label) => { assert.deepEqual(actual, expected, label); checks++; };
+    const copy = new Set();
+    function captureCopy() {
+      const root = doc.body.cloneNode(true);
+      root.querySelectorAll('script,style').forEach(el => el.remove());
+      const walker = doc.createTreeWalker(root, w.NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) { const text = walker.currentNode.textContent.trim(); if (text) copy.add(text); }
+      root.querySelectorAll('[aria-label],[title]').forEach(el => ['aria-label', 'title'].forEach(attr => { if (el.hasAttribute(attr)) copy.add(el.getAttribute(attr)); }));
+    }
+    function role(value) {
+      if(w.getComputedStyle($('sidebar')).display==='none')$('open-drawer').click();
+      $('role-trigger').click(); doc.querySelector(`[data-role="${value}"]`).click();
+      if($('sidebar').dataset.open==='true')$('close-drawer').click();
+    }
+    async function run() {
+      await tick(); captureCopy();
+      check(doc.querySelector('#queue-0142').firstElementChild.className, 'q-client', 'Queue leads with the customer, not the invoice code');
+      check(doc.querySelector('.review-total strong').textContent, 'Rp33.300.000', 'Selected invoice total has a dedicated heading area');
+      check($('review-next').textContent.includes('5 bukti'), true, 'Unverified invoice explains the next review step');
+      check($('review-context').open, false, 'Secondary metadata starts collapsed');
+      check($('review-scope').closest('details').id, 'review-context', 'All supporting metadata remains accessible in the disclosure');
+      check($('document-panel').parentElement.id, 'review-source-pane', 'Document viewer lives in its own bounded source pane');
+      check(doc.querySelectorAll('#verification-table tbody tr').length, 5, 'Cash review uses five compact comparison rows');
+      check($('review-panels').contains($('review-check-pane')), true, 'Comparison table shares the workspace with the source pane');
+      check($('review-queue').open, false, 'Invoice queue does not consume a permanent review column');
+      check($('zoom-reset').textContent,'Pas halaman','Document defaults to full-page fitting rather than width-only zoom');
+      check($('zoom-fit-width').textContent,'Pas lebar','Fit width remains available for reading');
+      check($('review-toggle-checks').getAttribute('aria-controls'),'review-check-pane','Verification sidebar has an explicit disclosure control');
+      check([$('review-toggle-checks').parentElement.id, $('review-source-pane').contains($('review-toggle-checks'))], ['review-checks-shell', false], 'Sidebar toggle lives on the right verification shell instead of inside the document toolbar');
+      check($('review-toggle-checks').getAttribute('aria-label'), 'Tutup panel Cocokkan & verifikasi', 'Open sidebar toggle announces close action');
+      check($('doc-tab-3').dataset.empty, 'false', 'Bank tab is marked available when bank evidence exists');
+      const pageScale=vm.runInContext('calculateDocumentScale',context);
+      for(const [width,height] of [[280,220],[420,320],[600,480],[1000,700]])for(const pageHeight of [906,1200]){
+        const scale=pageScale('page',width,height,640,pageHeight);
+        check(scale>0&&scale*640<=width&&scale*pageHeight<=height,true,`Full page fits ${width} by ${height} with page height ${pageHeight}`);
+      }
+      check(pageScale('width',320,200,640,906),0.5,'Fit width uses the width rather than clipping a full-size page');
+      check(pageScale('page',0,200,640,906),null,'A hidden viewer cannot produce a zero-sized document');
+      geometry.enabled=true;const viewport=geometry;
+      const panel=$('document-panel'),paper=panel.querySelector('.document-sheet');
+      vm.runInContext('fitReviewDocument()',context);
+      const frame=panel.querySelector('.document-zoom');
+      check(parseFloat(frame.style.width)+32<=viewport.width&&parseFloat(frame.style.height)+32<=viewport.height,true,'Fit reserves both page dimensions inside actual viewer padding');
+      check(paper.style.zoom,'','No second CSS zoom is applied');
+      check(resizeObservers.length,1,'One fit observer serves the document viewer');
+      const observer=resizeObservers[0];
+      check(observer.targets.has(panel)&&observer.targets.has(paper),true,'Observer tracks available space and natural page size');
+      viewport.height=300;observer.deliver();
+      check(parseFloat(frame.style.height)+32<=300,true,'Resize callback refits the page into a shorter viewer');
+      const beforeCollapse=state().invoices['INV-SIM-2701-0142'].verified.size;
+      viewport.width=1000;viewport.height=620;$('review-toggle-checks').click();
+      check([$('review-check-pane').hidden,$('review-panels').dataset.checksOpen,$('review-toggle-checks').getAttribute('aria-expanded'),$('review-toggle-checks').getAttribute('aria-label')],[true,'false','false','Buka panel Cocokkan & verifikasi'],'Sidebar collapse folds into the right rail and updates its toggle label');
+      check(parseFloat(frame.style.height)+32<=viewport.height,true,'Full-page fit recalculates for the expanded document area');
+      check(state().invoices['INV-SIM-2701-0142'].verified.size,beforeCollapse,'Sidebar collapse never verifies evidence');
+      viewport.width=420;viewport.height=360;$('review-toggle-checks').click();
+      check($('review-check-pane').hidden,false,'Sidebar reopens without replacing document or evidence nodes');
+      $('review-check-title').focus();key($('review-check-title'),'Escape');
+      check([$('review-check-pane').hidden,doc.activeElement.id],[true,'review-toggle-checks'],'Escape closes the verification sidebar and returns focus');
+      $('review-toggle-checks').click();
+      $('doc-tab-0').click();
+      check(observer.targets.has(paper),false,'Document replacement detaches the previous observed page');
+      check(observer.targets.has(doc.querySelector('.document-sheet'))&&observer.targets.size===2,true,'Observer rebinds to the current page and panel only');
+      const measuredScale=Number(doc.querySelector('.document-ground').dataset.scale);
+      $('zoom-in').click();
+      check(state().zoom,Math.round((measuredScale+0.1)*100)/100,'Manual zoom starts from the measured fitted scale');
+      $('doc-tab-2').click();$('zoom-reset').click();
+      check(doc.querySelector('.viewer-navigation [role="tablist"]').children.length, 4, 'Compact toolbar retains all four document tabs');
+      check(doc.querySelector('.viewer-navigation [data-zoom="in"]').id, 'zoom-in', 'Zoom controls remain beside the source tabs');
+      check($('approval-region').contains($('evidence-progress')), true, 'Progress stays with decisions below both panes');
+      check($('approval-region').contains($('review-context')), true, 'Secondary context sits after the review workspace');
+      check(doc.querySelectorAll('.evidence-row').length, 0, 'No long per-category evidence cards remain');
+      const reviewMedia=mediaQueries.get('(max-width:899px)');
+      $('review-check-title').focus();reviewMedia.setMatches(true);
+      check([$('review-mode').hidden,$('review-source-pane').hidden,$('review-check-pane').hidden],[false,true,false],'Narrow layout exposes only the selected pane');
+      $('review-table-scroll').scrollTop=35;
+      $('review-show-source').click();
+      check([$('review-source-pane').hidden,$('review-check-pane').hidden,doc.activeElement.id],[false,true,'review-source-title'],'Mobile document switch moves focus into the visible pane');
+      vm.runInContext("documentViewMode='manual';store.zoom=1.25;fitReviewDocument()",context);
+      $('document-panel').scrollTop=90;
+      $('review-show-checks').click();
+      check($('review-table-scroll').scrollTop,35,'Verification scroll position survives a pane switch');
+      $('review-show-source').click();
+      check($('document-panel').scrollTop,90,'Source scroll position survives a pane switch');
+      $('zoom-in').click();check($('document-panel').scrollTop,90,'Source scroll survives re-rendering after zoom');
+      $('zoom-reset').click();$('review-show-checks').click();$('select-base').click();
+      check([$('review-source-pane').hidden,doc.activeElement.id,doc.querySelector('.paper-title').textContent],[false,'box-po-base','Purchase Order'],'Selecting an evidence row opens and focuses its source on mobile');
+      check($('verify-base').disabled,true,'Opening one source cannot verify a multi-source category');
+      check(state().invoices['INV-SIM-2701-0142'].verified.size,0,'Pane navigation never verifies evidence');
+      reviewMedia.setMatches(false);
+      check([$('review-mode').hidden,$('review-source-pane').hidden,$('review-check-pane').hidden],[true,false,false],'Wide layout restores both panes without clearing state');
+      reviewMedia.setMatches(true);$('review-show-checks').focus();reviewMedia.setMatches(false);
+      check(doc.activeElement.id,'review-check-title','Widening the screen moves focus off disappearing panel controls');
+      let sourceTop=77,checksTop=29;
+      Object.defineProperty($('document-panel'),'scrollTop',{configurable:true,get(){return $('review').hidden?0:sourceTop;},set(value){sourceTop=value;}});
+      Object.defineProperty($('review-table-scroll'),'scrollTop',{configurable:true,get(){return $('review').hidden?0:checksTop;},set(value){checksTop=value;}});
+      w.location.hash='#overview';vm.runInContext('navigate(false)',context);
+      w.location.hash='#review';vm.runInContext('navigate(false)',context);
+      check($('document-panel').scrollTop,77,'Source scroll survives navigating away from review and back');
+      check($('review-table-scroll').scrollTop,29,'Comparison scroll survives navigating away from review and back');
+      $('review-context').open = true;
+      $('doc-tab-0').click();
+      check($('review-context').open, true, 'Document switching preserves the open metadata disclosure');
+      const reviewCases = [
+        ['0142', 'Nilai faktur di atas Rp25 juta', 'amber'],
+        ['0143', 'Identitas pembeli tidak cocok', 'crimson'],
+        ['0144', 'Klien VIP belum melunasi faktur', 'amber'],
+        ['0145', 'PPN dan hasil ekstraksi perlu ditinjau', 'amber'],
+        ['0146', 'Faktur sudah direkonsiliasi', 'emerald'],
+        ['0147', 'Faktur menunggu persetujuan pajak', 'amber']
+      ];
+      for (const [suffix, title, tone] of reviewCases) {
+        $('review-queue').open=true;$(`queue-${suffix}`).click();
+        check($('review-queue').open,false,`Selecting ${suffix} closes the invoice picker`);
+        check(doc.querySelectorAll('#verification-table tbody tr').length,state().invoices[`INV-SIM-2701-${suffix}`].stage===1?4:5,`Required comparison rows for ${suffix}`);
+        if(suffix==='0143')check($('evidence-identity').dataset.mismatch,'true','Identity mismatch remains explicit in the comparison');
+        if(suffix==='0145')check($('evidence-tax').dataset.mismatch,'true','PPN mismatch remains explicit in the comparison');
+        if(suffix==='0144'){check($('source-bank-amount').disabled,true,'Missing bank evidence cannot be opened as an inspected source');check($('verify-bank').disabled,true,'Missing bank evidence cannot be verified');check($('doc-tab-3').dataset.empty,'true','Unavailable Bank tab is subtly flagged on unpaid invoices');}
+        check($('review-notice-title').textContent, title, `Clear review reason for ${suffix}`);
+        check($('review-notice').dataset.tone, tone, `Reason severity for ${suffix}`);
+        check(doc.querySelector('#box-npwp strong').textContent.includes('••••'), true, `PII remains masked for ${suffix}`);
+      }
+      check($('review-context').open, false, 'Selecting another invoice closes previous metadata');
+      $('queue-0142').click();
+      check(state().invoices['INV-SIM-2701-0142'].verified.size, 0, 'Reading summaries creates no evidence verification');
+      const staleNotice = vm.runInContext("reviewNotice({...store.invoices['INV-SIM-2701-0142'],sourceStale:true,correction:'Nominal perlu diperbaiki'})", context);
+      check([staleNotice.title, staleNotice.detail], ['Dokumen menunggu koreksi', 'Nominal perlu diperbaiki'], 'Correction state takes priority over the original gate reason');
+      check($('demo-role').type, 'hidden', 'Role value is synchronized through a hidden field');
+      check(doc.querySelector('select'), null, 'No native role select remains');
+      check($('role-trigger').getAttribute('aria-haspopup'), 'listbox', 'Trigger announces listbox');
+      $('open-drawer').click();
+      $('role-trigger').click();
+      check([$('role-menu').hidden, $('role-trigger').getAttribute('aria-expanded'), doc.activeElement.id], [false, 'true', 'role-finance'], 'Role picker opens on selected option');
+      key(doc.activeElement, 'ArrowDown'); key(doc.activeElement, 'Enter');
+      check([state().role, $('demo-role').value, $('role-value').textContent], ['Pajak', 'Pajak', 'Pajak'], 'Keyboard selects and synchronizes Pajak');
+      check(doc.querySelector('#review-scope [class="badge"]').textContent, 'Accurate Online', 'Reviewer rail retains ERP context');
+      check($('review-scope').textContent.includes('Pajak'), true, 'Active reviewer badge updates');
+      check($('role-menu').hidden, true, 'Selection closes listbox');
+      key($('role-trigger'), 'ArrowDown'); key(doc.activeElement, 'ArrowDown'); key(doc.activeElement, 'Enter');
+      check(state().role, 'Owner', 'Keyboard selects Owner');
+      check(doc.querySelector('[data-role="Owner"]').getAttribute('aria-selected'), 'true', 'Selected option is announced');
+      check(w.getComputedStyle(doc.querySelector('[data-role="Owner"] .ph-check')).visibility, 'visible', 'Selected role has a visible check');
+      $('role-trigger').click(); key(doc.activeElement, 'ArrowUp'); key(doc.activeElement, 'Escape');
+      check([state().role, $('role-menu').hidden, doc.activeElement.id], ['Owner', true, 'role-trigger'], 'Escape cancels navigation and returns focus');
+      $('role-trigger').click(); $('main').click();
+      check($('role-menu').hidden, true, 'Click outside closes role listbox');
+      $('role-trigger').click(); key(doc.activeElement, 'Tab');
+      check($('role-menu').hidden, true, 'Tab dismisses listbox');
+      role('Finance');
+      $('review-queue').open=true;
+      $('filter-trigger').click(); doc.querySelector('#gate-menu [data-filter="tax"]').click();
+      check(doc.querySelector('#gate-menu [aria-checked="true"]').dataset.filter, 'tax', 'Gate filter selection updates');
+      check(w.getComputedStyle(doc.querySelector('#gate-menu [data-filter="tax"] .ph-check')).visibility, 'visible', 'Active gate check is visible');
+      check(w.getComputedStyle(doc.querySelector('#gate-menu [data-filter="all"] .ph-check')).visibility, 'hidden', 'Inactive gate check is hidden');
+      $('filter-trigger').click(); doc.querySelector('#gate-menu [data-filter="all"]').click(); $('queue-0142').click();
+      check(state().zoom, 1, 'Document starts fit to width');
+      $('zoom-in').click();
+      const expectedZoom=Math.round((pageScale('page',geometry.width-34,geometry.height-34,640,geometry.paperHeight+1)+0.1)*100)/100;
+      check([state().zoom, $('document-scale').textContent, $('zoom-in').disabled], [expectedZoom, `${Math.round(expectedZoom*100)}%`, false], 'Zoom moves into manual mode from the fitted percentage');
+      check(doc.querySelector('.document-ground').dataset.scale, String(expectedZoom), 'Only one document scale is applied');
+      $('doc-tab-0').click();
+      check([state().zoom, doc.querySelector('.paper-title').textContent], [expectedZoom, 'Purchase Order'], 'Document switch preserves manual zoom');
+      $('zoom-reset').click(); $('zoom-out').click();
+      const expectedSmaller=Math.round(Math.max(0.1,pageScale('page',geometry.width-34,geometry.height-34,640,geometry.paperHeight+1)-0.1)*100)/100;
+      check([state().zoom, $('document-scale').textContent, $('zoom-out').disabled], [expectedSmaller, `${Math.round(expectedSmaller*100)}%`, expectedSmaller<=0.1], 'Zoom out remains available down to the minimum scale');
+      vm.runInContext("documentViewMode='manual';store.zoom=4;fitReviewDocument()",context);
+      check($('zoom-in').disabled,true,'Manual zoom stops at 400 percent');
+      vm.runInContext("store.zoom=0.1;fitReviewDocument()",context);
+      check($('zoom-out').disabled,true,'Manual zoom stops at 10 percent');
+      $('zoom-fit-width').click();check($('zoom-fit-width').getAttribute('aria-pressed'),'true','Fit width is an explicit reading mode');
+      $('zoom-reset').click();
+      check([state().zoom, $('zoom-reset').textContent, $('zoom-reset').getAttribute('aria-pressed')], [1, 'Pas halaman', 'true'], 'Fit page restores the default complete-document view');
+      const sources = vm.runInContext('SOURCE_MAP', context);
+      for (const [category,entries] of Object.entries(sources)) {
+        $(`select-${category}`).click();
+        check($(`sources-${category}`).hidden,false,`Only selected source links are shown for ${category}`);
+        for (const source of entries) $(`source-${source.key}`).click();
+      }
+      check($('approve-reconciliation').disabled, true, 'Opening every source alone cannot enable approval');
+      check(state().invoices['INV-SIM-2701-0142'].verified.size, 0, 'Inspection creates no verification');
+      for (const category of Object.keys(sources)) {
+        $(`verify-${category}`).click();
+        if (category !== 'bank') check($('approve-reconciliation').disabled, true, 'All five explicit verifications are required');
+      }
+      check($('approve-reconciliation').disabled, false, 'Five verified categories enable Finance approval');
+      role('Pajak'); check($('approve-reconciliation').disabled, true, 'Pajak cannot approve cash');
+      check($('review-next').textContent.includes('Peran Pajak'), true, 'Next step reflects the active role restriction');
+      role('Owner'); check($('approve-reconciliation').disabled, false, 'Owner can approve verified cash');
+      $('approve-reconciliation').click();
+      for (let i = 0; i < 100 && state().pendingApproval; i++) await tick();
+      const s = state(), approval = s.invoices['INV-SIM-2701-0142'].approval;
+      check([s.receivables, s.cash, s.reviewCount, s.stageCounts[7], s.stageCounts[8], s.weeks[3]], [395200000, 219700000, 7, 7, 17, 87700000], 'DOM approval preserves exact shared state math');
+      check([$('kpi-receivables').textContent, $('kpi-cash').textContent, $('review-badge').textContent], ['Rp395.200.000', 'Rp219.700.000', '7'], 'KPI and sidebar update together');
+      check($('review-notice-title').textContent, 'Faktur sudah direkonsiliasi', 'Completed approval updates the review notice');
+      check(s.stageCounts.reduce((a,b) => a+b, 0), 50, 'Pipeline occupancy remains 50');
+      check(doc.querySelector('.chart-axis span').textContent, '100', 'Chart axis expands to 100');
+      check(doc.querySelectorAll('.bar-val')[3].textContent, '87,7', 'Week four updates to 87.7 million');
+      check(/^[a-f0-9]{64}$/.test(approval.hash), true, 'DOM flow produces 64-character SHA-256');
+      const record = s.events[0].canonicalEvent;
+      check(approval.hash, createHash('sha256').update(JSON.stringify(Object.fromEntries(Object.keys(record).sort().map(k => [k,record[k]])))).digest('hex'), 'DOM digest matches canonical event');
+      captureCopy();
+      $('tab-vip').click(); role('Finance'); change($('vip-ack'), true); $('approve-draft').click();
+      check($('send-draft').disabled, false, 'Approved VIP version enables separate send');
+      const tone = doc.querySelector('[name="vip-tone"][value="Formal"]'); change(tone, true);
+      check([state().drafts['INV-SIM-2701-0144'].approved, $('send-draft').disabled], [null, true], 'Tone change invalidates draft approval');
+      check(w.getComputedStyle(doc.querySelector('[name="vip-tone"]')).appearance, 'none', 'Tone radios use custom indicators');
+      change($('vip-ack'), true); $('approve-draft').click();
+      $('vip-message').value += ' Salam.'; $('vip-message').dispatchEvent(new w.Event('input', { bubbles: true }));
+      check($('send-draft').disabled, true, 'Message edit invalidates approval');
+      change($('vip-ack'), true); $('approve-draft').click(); $('send-draft').click();
+      check($('draft-status').textContent, 'Draf terkirim ke log sesi.', 'Send is clearly logged to session');
+      captureCopy(); $('tab-tax').click(); $('preview-xml').click(); change($('tax-ack'), true);
+      check($('sign-tax').disabled, true, 'Finance cannot sign Coretax');
+      check([$('tax-select-0143').disabled, $('tax-select-0145').disabled], [true, true], 'Identity and PPN blockers cannot enter XML batch');
+      role('Pajak'); check($('tax-ack').checked, false, 'Role change clears taxpayer acknowledgement');
+      change($('tax-ack'), true); check($('sign-tax').disabled, false, 'Pajak can sign reviewed and acknowledged batch');
+      $('sign-tax').click(); check(Boolean(state().tax.signed), true, 'Tax sign-off is recorded');
+      $('queue-0147').click();
+      check($('review-notice-title').textContent, 'Sign-off pajak sudah dicatat', 'Returning to a signed invoice does not request sign-off again');
+      check($('review-next').textContent.includes('mengunduh pratinjau'), true, 'Signed tax invoice points to preview rather than duplicate approval');
+      check($('approve-reconciliation').disabled, true, 'Tax approval never enables cash settlement');
+      check($('queue-0147').textContent.includes('Sign-off tercatat'), true, 'Queue status agrees with the completed tax notice');
+      check($('approval-reason').textContent.includes('tidak melunasi faktur'), true, 'Approval region distinguishes tax sign-off from payment');
+      const signedBatch=state().tax.signed;
+      state().tax.signed={...signedBatch,fingerprint:'outdated'};
+      vm.runInContext('renderReview()',context);
+      check($('review-notice-title').textContent, 'Faktur menunggu persetujuan pajak', 'Outdated signatures do not produce a completed notice');
+      state().tax.signed=signedBatch;
+      vm.runInContext('renderReview()',context);
+      check([state().cash, state().receivables], [219700000, 395200000], 'Tax sign-off does not settle cash again');
+      captureCopy(); vm.runInContext("openSheet('audit')", context); captureCopy(); vm.runInContext("openSheet('erp')", context); captureCopy();
+      check((Array.from(copy).join('\n').match(/demo|simulasi|sintetis|prototipe|mock/gi) || []).length <= 12, true, 'Visible copy across all tested states stays within disclosure budget');
+      $('confirm-reset').click();
+      check([state().role, $('demo-role').value, state().zoom, state().cash], ['Finance', 'Finance', 1, 186400000], 'Reset synchronizes role, zoom and financial snapshot');
+      check(errors, [], 'No JSDOM runtime errors');
+      console.log(`PASS: ${checks} DOM assertions; ${(Array.from(copy).join('\n').match(/demo|simulasi|sintetis|prototipe|mock/gi) || []).length} disclosure keyword occurrences across unique UI copy.`);
+      dom.window.close();
+    }
+    run().catch(error => { console.error(error); dom.window.close(); process.exitCode = 1; });
+  </script>
+</body>
+</html>

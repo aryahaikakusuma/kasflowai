@@ -1,0 +1,242 @@
+/* KasFlowAI Design Tokens: single source of truth for marketing and app surfaces.
+   Import before components.css and any page stylesheet. */
+
+:root {
+  color-scheme: light;
+
+  /* Core Brand: Deep Forest Family */
+  --kf-brand: #173F35;
+  --kf-logo-fill: #175E34;
+  --kf-brand-hover: #0F3028;
+  --kf-brand-active: #0B251F;
+  --kf-brand-soft: #E5EEE8;
+  --kf-brand-tint: #DCEAE1;
+  --kf-on-brand: #FFFFFF;
+  --kf-on-brand-muted: #C8DDD1;
+
+  /* Dark Atmospheric Forest Surfaces (Hero, Ecosystem Band, Closing CTA) */
+  --kf-dark-base: #071511;
+  --kf-dark-canopy: #0D2620;
+  --kf-dark-surface: #0F2A23;
+  --kf-dark-surface-raised: #13342C;
+  --kf-dark-border: rgba(200, 221, 209, 0.14);
+  --kf-dark-border-strong: rgba(200, 221, 209, 0.28);
+  --kf-on-dark: #F4F7F5;
+  --kf-on-dark-muted: #A9C2B6;
+  --kf-on-dark-subtle: #89A89A;
+  --kf-dark-emerald: #8DE2B9;
+  --kf-dark-amber: #F8D489;
+  --kf-dark-crimson: #F7B3B7;
+  --kf-dark-info: #9AC7EA;
+
+  /* Light Architectural Surfaces */
+  --kf-surface: #FFFFFF;
+  --kf-ground: #F9F9F7;
+  --kf-surface-subtle: #F4F4F0;
+  --kf-sidebar: #FCFCFA;
+  --kf-border-subtle: #DEDFD6;
+  --kf-border-strong: #79877D;
+  --kf-text: #17241F;
+  --kf-text-muted: #5B675E;
+  --kf-text-soft: #617066;
+  --kf-placeholder: #667168;
+  --kf-white: #FFFFFF;
+
+  /* Semantic Status Separation */
+  --kf-success: #11764F;
+  --kf-success-soft: #E7F4EB;
+  --kf-live: #1B9764;
+  --kf-whatsapp: #176C43;
+  --kf-whatsapp-soft: #E7F3EA;
+  --kf-warning: #895500;
+  --kf-warning-dot: #C98212;
+  --kf-warning-soft: #FFF1D2;
+  --kf-critical: #B9383E;
+  --kf-critical-soft: #FCEDEE;
+  --kf-info: #255E87;
+  --kf-info-soft: #EAF1F8;
+
+  /* Operational Semantic Aliases */
+  --kf-hitl: var(--kf-warning);
+  --kf-hitl-soft: var(--kf-warning-soft);
+  --kf-tax-hold: var(--kf-critical);
+  --kf-tax-hold-soft: var(--kf-critical-soft);
+  --kf-tax-clear: var(--kf-success);
+  --kf-tax-clear-soft: var(--kf-success-soft);
+  --kf-focus: var(--kf-brand);
+  --kf-selection: #CFE8D8;
+  --kf-disabled-bg: #E8EAE3;
+  --kf-disabled-text: #5B675E;
+
+  /* Typography */
+  --kf-font-display: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --kf-font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --kf-font-mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
+
+  /* Locked Type Ramp (matches DESIGN.md) */
+  --kf-text-xs: 0.75rem;
+  --kf-text-sm: 0.875rem;
+  --kf-text-md: 1rem;
+  --kf-text-lg: 1.125rem;
+  --kf-text-xl: 1.35rem;
+  --kf-text-2xl: 2.25rem;
+  --kf-text-3xl: 2.75rem;
+  --kf-text-4xl: 3.75rem;
+
+  /* Locked Spacing Rhythm (8px base) */
+  --kf-space-1: 4px;
+  --kf-space-2: 8px;
+  --kf-space-3: 12px;
+  --kf-space-4: 16px;
+  --kf-space-5: 20px;
+  --kf-space-6: 24px;
+  --kf-space-8: 32px;
+  --kf-space-10: 40px;
+  --kf-space-12: 48px;
+  --kf-space-16: 64px;
+  --kf-space-24: 96px;
+
+  /* Locked Radius Scale (matches DESIGN.md) */
+  --kf-radius-none: 0px;
+  --kf-radius-sm: 6px;
+  --kf-radius-md: 8px;
+  --kf-radius-lg: 12px;
+  --kf-radius-pill: 999px;
+
+  /* Forest-Tinted Elevation */
+  --kf-shadow-sm: 0 2px 6px rgba(7, 21, 17, 0.06);
+  --kf-shadow-md: 0 12px 28px rgba(7, 21, 17, 0.12);
+  --kf-shadow-dark: 0 24px 60px rgba(3, 10, 8, 0.55), 0 2px 10px rgba(3, 10, 8, 0.35);
+
+  /* Motion (Emil strong ease-out, UI <= 220ms) */
+  --kf-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --kf-ease-std: cubic-bezier(0.2, 0, 0, 1);
+  --kf-duration-fast: 150ms;
+  --kf-duration-base: 200ms;
+  --kf-duration-slow: 320ms;
+
+  /* Layout */
+  --kf-container-max: 1180px;
+  --kf-topbar-height: 72px;
+  --kf-touch-target: 44px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  scrollbar-color: var(--kf-border-strong) var(--kf-ground);
+}
+
+body {
+  margin: 0;
+  background: var(--kf-surface);
+  color: var(--kf-text);
+  font-family: var(--kf-font-sans);
+  font-size: var(--kf-text-md);
+  font-weight: 400;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--kf-selection);
+  color: var(--kf-brand);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, h3, h4, p, figure, ul, ol, dl {
+  margin: 0;
+}
+
+h1, h2 {
+  font-family: var(--kf-font-display);
+  text-wrap: balance;
+}
+
+h3, h4 {
+  font-family: var(--kf-font-display);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+button, summary {
+  cursor: pointer;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+input, textarea {
+  accent-color: var(--kf-brand);
+  caret-color: var(--kf-brand);
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--kf-focus);
+  outline-offset: 3px;
+}
+
+.kf-dark-scope {
+  --kf-focus: var(--kf-white);
+  --kf-logo-fill: var(--kf-live);
+}
+
+.kf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.kf-num {
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.kf-mono {
+  font-family: var(--kf-font-mono);
+  font-size: var(--kf-text-xs);
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

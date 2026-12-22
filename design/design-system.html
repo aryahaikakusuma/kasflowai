@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071511">
+  <meta name="description" content="KasFlowAI Design System: Architectural Forest Ledger tokens, tipografi self-hosted, dan komponen reusable pola shadcn/ui untuk Landing dan Dashboard.">
+  <title>KasFlowAI Design System | Architectural Forest Ledger</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath fill='%23175E34' d='M9.5 2H24.2V9.8C24.2 11.9 25.9 13.6 28 13.6H35V33.5C35 36 33 38 30.5 38H9.5C7 38 5 36 5 33.5V6.5C5 4 7 2 9.5 2Z'/%3E%3Cpath fill='%23175E34' d='M27.4 2.4L34.6 9.6C35 10 34.7 10.6 34.1 10.6H28.4C27.5 10.6 26.8 9.9 26.8 9V3.1C26.8 2.5 27 2 27.4 2.4Z'/%3E%3Cpath fill='%23FFFFFF' d='M20.2 11.4C20.6 15.8 22.8 18 27.2 18.4C22.8 18.8 20.6 21 20.2 25.4C19.8 21 17.6 18.8 13.2 18.4C17.6 18 19.8 15.8 20.2 11.4Z'/%3E%3Cpath fill='%23FFFFFF' d='M13.4 24.6C13.7 27.1 14.9 28.3 17.4 28.6C14.9 28.9 13.7 30.1 13.4 32.6C13.1 30.1 11.9 28.9 9.4 28.6C11.9 28.3 13.1 27.1 13.4 24.6Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./fonts/schibsted-grotesk.css">
+  <link rel="stylesheet" href="./fonts/public-sans.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./design-system.css">
+</head>
+<body>
+  <a class="ui-skip ui-btn ui-btn--primary" href="#main">Lewati navigasi</a>
+
+  <svg width="0" height="0" aria-hidden="true" class="kf-sr-only">
+    <defs>
+      <symbol id="brand-mark" viewBox="0 0 40 40">
+        <path fill="var(--kf-logo-fill, #175E34)" d="M9.5 2H24.2V9.8C24.2 11.9 25.9 13.6 28 13.6H35V33.5C35 36 33 38 30.5 38H9.5C7 38 5 36 5 33.5V6.5C5 4 7 2 9.5 2Z"/>
+        <path fill="var(--kf-logo-fill, #175E34)" d="M27.4 2.4L34.6 9.6C35 10 34.7 10.6 34.1 10.6H28.4C27.5 10.6 26.8 9.9 26.8 9V3.1C26.8 2.5 27 2 27.4 2.4Z"/>
+        <path fill="#FFFFFF" d="M20.2 11.4C20.6 15.8 22.8 18 27.2 18.4C22.8 18.8 20.6 21 20.2 25.4C19.8 21 17.6 18.8 13.2 18.4C17.6 18 19.8 15.8 20.2 11.4Z"/>
+        <path fill="#FFFFFF" d="M13.4 24.6C13.7 27.1 14.9 28.3 17.4 28.6C14.9 28.9 13.7 30.1 13.4 32.6C13.1 30.1 11.9 28.9 9.4 28.6C11.9 28.3 13.1 27.1 13.4 24.6Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="ds-shell">
+    <aside class="ds-rail kf-dark-scope" aria-label="Navigasi Design System">
+      <a class="ds-brand" href="#identitas">
+        <svg class="ds-brand-mark" aria-hidden="true"><use href="#brand-mark"/></svg>
+        KasFlowAI
+      </a>
+
+      <div class="ds-rail-group">
+        <span class="ds-rail-label">Fondasi</span>
+        <nav class="ds-nav" aria-label="Bagian fondasi">
+          <a href="#logo" aria-current="true">Logo &amp; Lockup</a>
+          <a href="#warna">Warna &amp; Kontras</a>
+          <a href="#tipografi">Tipografi &amp; Skala</a>
+          <a href="#bentuk">Bentuk &amp; Elevasi</a>
+        </nav>
+      </div>
+
+      <div class="ds-rail-group">
+        <span class="ds-rail-label">Komponen Reusable</span>
+        <nav class="ds-nav" aria-label="Bagian komponen">
+          <a href="#aksi-badge">Button, Badge &amp; Tabs</a>
+          <a href="#ai-audit">Trace &amp; Code Block</a>
+          <a href="#umpan-balik">Item, Alert &amp; Accordion</a>
+        </nav>
+      </div>
+
+      <div class="ds-rail-group">
+        <span class="ds-rail-label">Arsitektur</span>
+        <nav class="ds-nav" aria-label="Bagian arsitektur">
+          <a href="#permukaan">Pemetaan Surface</a>
+          <a href="#guardrails">Guardrails &amp; Hard Gate</a>
+        </nav>
+      </div>
+
+      <div class="ds-rail-foot">
+        <span class="ds-rail-label">Pratinjau Surface</span>
+        <a class="ui-btn ui-btn--outline-dark ui-btn--sm" href="./landing.html">Buka Landing Page <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        <a class="ui-btn ui-btn--outline-dark ui-btn--sm" href="./dashboard.html">Buka Dashboard <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </aside>
+
+    <main class="ds-main" id="main">
+      <header class="ds-hero kf-dark-scope" id="identitas">
+        <div class="ds-hero-inner">
+          <div class="ui-badge-group">
+            <span class="ui-badge ui-badge--dark-emerald">Architectural Forest Ledger</span>
+            <span class="ui-badge ui-badge--dark">tokens.css + components.css</span>
+          </div>
+          <h1>KasFlowAI Design System</h1>
+          <p class="ds-hero-lead">Sumber kebenaran tunggal untuk warna Forest Green atmosferik, grid hairline 1px, tipografi self-hosted, dan komponen reusable pola shadcn/ui yang dipakai bersama oleh Landing Page dan Dashboard.</p>
+          <div class="ds-hero-meta">
+            <span class="ui-marker"><span class="ui-marker-dot" aria-hidden="true"></span>Selaras dengan DESIGN.md</span>
+            <span class="ui-sep-v ui-sep-v--dark" aria-hidden="true"></span>
+            <span class="kf-mono">Schibsted Grotesk + Public Sans + IBM Plex Mono</span>
+            <span class="ui-sep-v ui-sep-v--dark" aria-hidden="true"></span>
+            <span class="kf-mono">Klik swatch mana pun untuk menyalin token CSS</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="ds-content">
+        <!-- BRAND LOCKUP SPECIMEN -->
+        <section class="ds-section" id="logo" aria-labelledby="h-logo">
+          <div class="ds-section-head">
+            <h2 id="h-logo">Logo &amp; Lockup <span class="ds-heading-muted">lembar dokumen berlipat + dua kilau AI.</span></h2>
+            <p>Marka resmi KasFlowAI tersedia sebagai vektor skalabel (<code>assets/kasflowai-mark.svg</code>) yang beradaptasi otomatis antara permukaan terang (<code>#175E34</code>) dan atmosfer gelap Deep Forest (<code>#1B9764</code>).</p>
+          </div>
+
+          <div class="ds-demo-grid">
+            <div class="ds-demo-pane">
+              <span class="ds-demo-label">Lockup di Permukaan Terang</span>
+              <div class="ds-demo-row">
+                <span style="display: inline-flex; align-items: center; gap: var(--kf-space-3); font-family: var(--kf-font-display); font-size: var(--kf-text-2xl); font-weight: 600; letter-spacing: -0.03em; color: var(--kf-text);">
+                  <svg width="40" height="40" aria-hidden="true"><use href="#brand-mark"/></svg>
+                  KasFlowAI
+                </span>
+              </div>
+              <span class="kf-mono">Mark #175E34 · Wordmark #17241F · Sparkles #FFFFFF</span>
+            </div>
+
+            <div class="ds-demo-pane ds-demo-pane--dark kf-dark-scope">
+              <span class="ds-demo-label">Lockup di Atmosfer Deep Forest</span>
+              <div class="ds-demo-row">
+                <span style="display: inline-flex; align-items: center; gap: var(--kf-space-3); font-family: var(--kf-font-display); font-size: var(--kf-text-2xl); font-weight: 600; letter-spacing: -0.03em; color: var(--kf-white);">
+                  <svg width="40" height="40" aria-hidden="true"><use href="#brand-mark"/></svg>
+                  KasFlowAI
+                </span>
+              </div>
+              <span class="kf-mono" style="color: var(--kf-on-dark-muted);">Mark #1B9764 · Wordmark #FFFFFF · Sparkles #FFFFFF</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 1: COLORS -->
+        <section class="ds-section" id="warna" aria-labelledby="h-warna">
+          <div class="ds-section-head">
+            <h2 id="h-warna">Warna &amp; Kontras <span class="ds-heading-muted">satu keluarga Forest Green.</span></h2>
+            <p>Permukaan gelap Deep Forest untuk band pemasaran dan sidebar operasional, dipadukan kanvas putih dan Warm Bone bergaris hairline 1px. Warna status selalu terpisah secara semantik.</p>
+          </div>
+
+          <h3 class="ds-subhead">Deep Forest &amp; Atmosfer Gelap</h3>
+          <div class="ds-swatch-grid">
+            <button class="ds-swatch" type="button" data-copy="var(--kf-dark-base)">
+              <span class="ds-swatch-chip" style="background: var(--kf-dark-base)"></span>
+              <span class="ds-swatch-name">Forest Dark Base</span>
+              <span class="ds-swatch-meta"><span>--kf-dark-base</span><span>#071511</span></span>
+              <span class="ds-swatch-role">Hero gelap, ekosistem, sidebar (bukan #000)</span>
+            </button>
+            <button class="ds-swatch" type="button" data-copy="var(--kf-dark-canopy)">
+              <span class="ds-swatch-chip" style="background: var(--kf-dark-canopy)"></span>
+              <span class="ds-swatch-name">Forest Canopy</span>
+              <span class="ds-swatch-meta"><span>--kf-dark-canopy</span><span>#0D2620</span></span>
+              <span class="ds-swatch-role">Tag gelap, toast, tooltip, menu gelap</span>
+            </button>
+            <button class="ds-swatch" type="button" data-copy="var(--kf-brand)">
+              <span class="ds-swatch-chip" style="background: var(--kf-brand)"></span>
+              <span class="ds-swatch-name">Deep Forest Ink</span>
+              <span class="ds-swatch-meta"><span>--kf-brand</span><span>#173F35</span></span>
+              <span class="ds-swatch-role">CTA utama, fokus, navigasi aktif (11.7:1)</span>
+            </button>
+            <button class="ds-swatch" type="button" data-copy="var(--kf-brand-soft)">
+              <span class="ds-swatch-chip" style="background: var(--kf-brand-soft)"></span>
+              <span class="ds-swatch-name">Soft Sage</span>
+              <span class="ds-swatch-meta"><span>--kf-brand-soft</span><span>#E5EEE8</span></span>
+              <span class="ds-swatch-role">Hover tombol, baris terpilih, paket utama</span>
+            </button>
+          </div>
+
+          <h3 class="ds-subhead">Permukaan Terang &amp; Hairline</h3>
+          <div class="ds-swatch-grid">
+            <button class="ds-swatch" type="button" data-copy="var(--kf-surface)">
+              <span class="ds-swatch-chip" style="background: var(--kf-surface)"></span>
+              <span class="ds-swatch-name">Pure White</span>
+              <span class="ds-swatch-meta"><span>--kf-surface</span><span>#FFFFFF</span></span>
+              <span class="ds-swatch-role">Panel kerja dan seksi editorial terang</span>
+            </button>
+            <button class="ds-swatch" type="button" data-copy="var(--kf-ground)">
+              <span class="ds-swatch-chip" style="background: var(--kf-ground)"></span>
+              <span class="ds-swatch-name">Warm Bone</span>
+              <span class="ds-swatch-meta"><span>--kf-ground</span><span>#F9F9F7</span></span>
+              <span class="ds-swatch-role">Kanvas dashboard, pratinjau dokumen, code block</span>
+            </button>
+            <button class="ds-swatch" type="button" data-copy="var(--kf-border-subtle)">
+              <span class="ds-swatch-chip" style="background: var(--kf-border-subtle)"></span>
+              <span class="ds-swatch-name">Border Hairline</span>
+              <span class="ds-swatch-meta"><span>--kf-border-subtle</span><span>#DEDFD6</span></span>
+              <span class="ds-swatch-role">Rel vertikal 1px dan grid arsitektural</span>
+            </button>
+            <button class="ds-swatch" type="button" data-copy="var(--kf-text)">
+              <span class="ds-swatch-chip" style="background: var(--kf-text)"></span>
+              <span class="ds-swatch-name">Ink Primary</span>
+              <span class="ds-swatch-meta"><span>--kf-text</span><span>#17241F</span></span>
+              <span class="ds-swatch-role">Teks utama (15.5:1 di atas putih)</span>
+            </button>
+          </div>
+
+          <h3 class="ds-subhead">Pemisahan Semantik (4 Status Terpisah)</h3>
+          <div class="ds-swatch-grid">
+            <button class="ds-swatch" type="button" data-copy="var(--kf-success)">
+              <span class="ds-swatch-chip" style="background: var(--kf-success)"></span>
+              <span class="ds-swatch-name">Botanical Emerald</span>
+              <span class="ds-swatch-meta"><span>--kf-success</span><span>#11764F</span></span>
+              <span class="ds-swatch-role">Cocok Rp0, kas teralokasi, terverifikasi</span>
+            </button>
+            <button class="ds-swatch" type="button" data-copy="var(--kf-whatsapp)">
+              <span class="ds-swatch-chip" style="background: var(--kf-whatsapp)"></span>
+              <span class="ds-swatch-name">WhatsApp Channel</span>
+              <span class="ds-swatch-meta"><span>--kf-whatsapp</span><span>#176C43</span></span>
+              <span class="ds-swatch-role">Identitas kanal WA saja, bukan status kirim</span>
+            </button>
+            <button class="ds-swatch" type="button" data-copy="var(--kf-warning)">
+              <span class="ds-swatch-chip" style="background: var(--kf-warning)"></span>
+              <span class="ds-swatch-name">Stamp Amber (HITL)</span>
+              <span class="ds-swatch-meta"><span>--kf-warning</span><span>#895500</span></span>
+              <span class="ds-swatch-role">Gerbang tinjau manusia, VIP draf, kotak bukti</span>
+            </button>
+            <button class="ds-swatch" type="button" data-copy="var(--kf-critical)">
+              <span class="ds-swatch-chip" style="background: var(--kf-critical)"></span>
+              <span class="ds-swatch-name">Crimson Tax Seal</span>
+              <span class="ds-swatch-meta"><span>--kf-critical</span><span>#B9383E</span></span>
+              <span class="ds-swatch-role">Blokir Pasal 49 &amp; 33b, lewat jatuh tempo</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- SECTION 2: TYPOGRAPHY -->
+        <section class="ds-section" id="tipografi" aria-labelledby="h-typo">
+          <div class="ds-section-head">
+            <h2 id="h-typo">Tipografi &amp; Skala <span class="ds-heading-muted">terkunci tanpa ukuran liar.</span></h2>
+            <p>Judul editorial memakai <strong>Schibsted Grotesk</strong> (self-hosted WOFF2) dengan tracking ketat dan gaya dua-nada. Antarmuka memakai <strong>Public Sans</strong>, dan angka Rupiah selalu memakai <code>tabular-nums</code>.</p>
+          </div>
+
+          <div class="ds-type-list">
+            <div class="ds-type-row">
+              <div class="ds-type-meta">
+                <strong>Display</strong>
+                <span>3.75rem / 500 / -0.035em</span>
+                <span>Schibsted Grotesk</span>
+              </div>
+              <p style="font-family: var(--kf-font-display); font-size: var(--kf-text-4xl); font-weight: 500; line-height: 1.06; letter-spacing: -0.035em;">Faktur beres sendiri.</p>
+            </div>
+            <div class="ds-type-row">
+              <div class="ds-type-meta">
+                <strong>Headline</strong>
+                <span>2.75rem / 500 / -0.03em</span>
+                <span>Two-tone heading</span>
+              </div>
+              <p style="font-family: var(--kf-font-display); font-size: var(--kf-text-3xl); font-weight: 500; line-height: 1.14; letter-spacing: -0.03em;">Kendali penuh lintas ERP <span class="ds-heading-muted">tanpa migrasi.</span></p>
+            </div>
+            <div class="ds-type-row">
+              <div class="ds-type-meta">
+                <strong>Headline SM / KPI</strong>
+                <span>2.25rem / 600 / -0.03em</span>
+                <span>Tabular Rupiah</span>
+              </div>
+              <p class="kf-num" style="font-family: var(--kf-font-display); font-size: var(--kf-text-2xl); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: var(--kf-brand);">Rp33.300.000</p>
+            </div>
+            <div class="ds-type-row">
+              <div class="ds-type-meta">
+                <strong>Title</strong>
+                <span>1.35rem / 600 / -0.02em</span>
+                <span>Schibsted Grotesk</span>
+              </div>
+              <p style="font-family: var(--kf-font-display); font-size: var(--kf-text-xl); font-weight: 600; line-height: 1.25;">Diagnostic Audit Sandbox 50 Faktur</p>
+            </div>
+            <div class="ds-type-row">
+              <div class="ds-type-meta">
+                <strong>Body</strong>
+                <span>1rem / 400 / 1.55</span>
+                <span>Public Sans, max 65ch</span>
+              </div>
+              <p style="font-size: var(--kf-text-md); max-width: 60ch;">Setiap tindakan AI yang berdampak pada pajak atau uang harus menunjukkan bukti sumber sebelum manusia menekan setuju.</p>
+            </div>
+            <div class="ds-type-row">
+              <div class="ds-type-meta">
+                <strong>Code &amp; Identifiers</strong>
+                <span>0.75rem / 400 / +0.01em</span>
+                <span>IBM Plex Mono</span>
+              </div>
+              <p class="kf-mono">INV-SIM-2701-0142 | TaxInvoiceBulk.xml | sha256:9f84b1e0c4a2...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: SHAPES & ELEVATION -->
+        <section class="ds-section" id="bentuk" aria-labelledby="h-bentuk">
+          <div class="ds-section-head">
+            <h2 id="h-bentuk">Bentuk &amp; Elevasi <span class="ds-heading-muted">geometri arsitektural rapi.</span></h2>
+            <p>Lima nilai radius terkunci dan bayangan bertint Forest halus. Nol bayangan offset kaku, nol kartu bersarang di dalam kartu.</p>
+          </div>
+
+          <div class="ds-geo-grid">
+            <div class="ds-geo-cell">
+              <span class="ds-radius-box" style="border-radius: var(--kf-radius-none)"></span>
+              <strong>None · 0px</strong>
+              <span class="kf-mono">--kf-radius-none</span>
+              <span class="ds-swatch-role">Sel grid border-collapsed</span>
+            </div>
+            <div class="ds-geo-cell">
+              <span class="ds-radius-box" style="border-radius: var(--kf-radius-sm)"></span>
+              <strong>SM · 6px</strong>
+              <span class="kf-mono">--kf-radius-sm</span>
+              <span class="ds-swatch-role">Badge, tag gelap, input, tab aktif</span>
+            </div>
+            <div class="ds-geo-cell">
+              <span class="ds-radius-box" style="border-radius: var(--kf-radius-md)"></span>
+              <strong>MD · 8px</strong>
+              <span class="kf-mono">--kf-radius-md</span>
+              <span class="ds-swatch-role">Button, alert, code block, menu</span>
+            </div>
+            <div class="ds-geo-cell">
+              <span class="ds-radius-box" style="border-radius: var(--kf-radius-lg)"></span>
+              <strong>LG · 12px</strong>
+              <span class="kf-mono">--kf-radius-lg</span>
+              <span class="ds-swatch-role">Panel kerja, showcase gelap, dialog</span>
+            </div>
+            <div class="ds-geo-cell">
+              <span class="ds-radius-box" style="border-radius: var(--kf-radius-pill)"></span>
+              <strong>Pill · 999px</strong>
+              <span class="kf-mono">--kf-radius-pill</span>
+              <span class="ds-swatch-role">Simpul pipeline, status dot, progress</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: BUTTONS, BADGES & TABS -->
+        <section class="ds-section" id="aksi-badge" aria-labelledby="h-aksi">
+          <div class="ds-section-head">
+            <h2 id="h-aksi">Button, Badge &amp; Tabs <span class="ds-heading-muted">langsung dari components.css.</span></h2>
+            <p>Setiap kontrol di bawah ini merender kelas reusable aktual yang digunakan di halaman pemasaran dan ruang kerja operasional.</p>
+          </div>
+
+          <div class="ds-demo-grid">
+            <div class="ds-demo-pane">
+              <span class="ds-demo-label">Buttons di Permukaan Terang</span>
+              <div class="ui-btn-group">
+                <button class="ui-btn ui-btn--primary" type="button">Coba Audit 50 Faktur</button>
+                <button class="ui-btn" type="button">Demo Dashboard</button>
+                <button class="ui-btn ui-btn--ghost" type="button">Atur ulang</button>
+                <button class="ui-btn ui-btn--primary" type="button" disabled>Terkunci</button>
+              </div>
+              <div class="ds-demo-row">
+                <a class="ui-link-quiet" href="./dashboard.html#review">Buka Decision Inbox <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+                <span class="ui-sep-v" aria-hidden="true"></span>
+                <span class="ui-kbd">&#8984;K</span>
+              </div>
+            </div>
+
+            <div class="ds-demo-pane ds-demo-pane--dark kf-dark-scope">
+              <span class="ds-demo-label">Buttons di Atmosfer Deep Forest</span>
+              <div class="ui-btn-group">
+                <button class="ui-btn ui-btn--inverted" type="button">Coba Audit 50 Faktur</button>
+                <button class="ui-btn ui-btn--outline-dark" type="button">Demo Dashboard <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+                <button class="ui-btn ui-btn--ghost-dark" type="button">Pelajari</button>
+              </div>
+              <div class="ds-demo-row">
+                <a class="ui-link-quiet ui-link-quiet--dark" href="./landing.html">Lihat Hero Gelap <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+              </div>
+            </div>
+
+            <div class="ds-demo-pane">
+              <span class="ds-demo-label">Atomic Badges, Tag Gelap &amp; Marker</span>
+              <div class="ui-badge-group">
+                <span class="ui-badge ui-badge--tag"><i class="ph ph-scales" aria-hidden="true"></i>Coretax Triase</span>
+                <span class="ui-badge ui-badge--emerald">Selisih Rp0</span>
+                <span class="ui-badge ui-badge--amber">Tinjau manusia</span>
+                <span class="ui-badge ui-badge--crimson">Diblokir</span>
+                <span class="ui-badge ui-badge--wa"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>WhatsApp</span>
+                <span class="ui-badge">Pasal 49 &amp; 33b</span>
+              </div>
+              <div class="ds-demo-row">
+                <span class="ui-marker"><span class="ui-marker-dot" aria-hidden="true"></span>Mode demo aktif</span>
+                <span class="ui-sep-v" aria-hidden="true"></span>
+                <nav class="ui-breadcrumb" aria-label="Contoh breadcrumb">
+                  <span>Bukti sumber</span>
+                  <i class="ph ph-caret-right" aria-hidden="true"></i>
+                  <strong>Identitas pajak</strong>
+                </nav>
+              </div>
+            </div>
+
+            <div class="ds-demo-pane">
+              <span class="ds-demo-label">Interactive Tabs &amp; Progress</span>
+              <div class="ui-tabs" role="tablist" aria-label="Contoh tab komponen">
+                <button class="ui-tab" type="button" role="tab" data-demo-tab="t1" aria-selected="true">Tahap 1: H-0</button>
+                <button class="ui-tab" type="button" role="tab" data-demo-tab="t2" aria-selected="false">Tahap 2: 3-Way</button>
+                <button class="ui-tab" type="button" role="tab" data-demo-tab="t3" aria-selected="false">VIP Draf</button>
+              </div>
+              <p id="demo-tab-desc" style="font-size: var(--kf-text-xs); color: var(--kf-text-muted);">Tahap 1 memvalidasi Surat Jalan dan Faktur untuk XML Coretax tanpa menunggu mutasi bank.</p>
+              <div class="ui-progress" role="progressbar" aria-label="Contoh progres audit" aria-valuemin="0" aria-valuemax="50" aria-valuenow="42">
+                <div class="ui-progress-bar" style="width: 84%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: AI & AUDIT COMPONENTS (TRACE + CODE BLOCK) -->
+        <section class="ds-section" id="ai-audit" aria-labelledby="h-ai">
+          <div class="ds-section-head">
+            <h2 id="h-ai">Trace &amp; Code Block <span class="ds-heading-muted">transparansi keputusan AI &amp; pajak.</span></h2>
+            <p>Diadaptasi dari pola komponen terbaru shadcn/ui (<code>Trace</code> dan <code>Code Block</code>) untuk menampilkan penalaran deterministik dan struktur XML/JSON yang dapat diaudit.</p>
+          </div>
+
+          <div class="ds-demo-grid">
+            <div class="ds-demo-pane ds-demo-pane--dark kf-dark-scope">
+              <span class="ds-demo-label">Trace (Dark Forest Surface)</span>
+              <ul class="ui-trace ui-trace--dark">
+                <li class="ui-trace-step" data-tone="emerald">
+                  <span class="ui-trace-left"><i class="ph ph-check-circle ui-trace-icon" aria-hidden="true"></i>PII Tokenizer UU PDP</span>
+                  <span class="ui-trace-val">Tersamarkan lokal</span>
+                </li>
+                <li class="ui-trace-step" data-tone="emerald">
+                  <span class="ui-trace-left"><i class="ph ph-check-circle ui-trace-icon" aria-hidden="true"></i>Rekonsiliasi 3-Way</span>
+                  <span class="ui-trace-val">Selisih Rp0</span>
+                </li>
+                <li class="ui-trace-step" data-tone="amber">
+                  <span class="ui-trace-left"><i class="ph ph-warning-circle ui-trace-icon" aria-hidden="true"></i>Ambang Risiko</span>
+                  <span class="ui-trace-val">&gt; Rp25.000.000</span>
+                </li>
+                <li class="ui-trace-step" data-tone="crimson">
+                  <span class="ui-trace-left"><i class="ph ph-prohibit ui-trace-icon" aria-hidden="true"></i>Triase Pasal 49 &amp; 33b</span>
+                  <span class="ui-trace-val">Blokir ekspor XML</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="ds-demo-pane">
+              <span class="ds-demo-label">Code Block dengan Diff &amp; Salin</span>
+              <div class="ui-code">
+                <div class="ui-code-head">
+                  <span>TaxInvoiceBulk.xml · INV-SIM-2701-0143</span>
+                  <button class="ui-btn ui-btn--ghost ui-btn--sm" id="ds-copy-code" type="button">
+                    <i class="ph ph-copy" aria-hidden="true"></i>
+                    <span id="ds-copy-label">Salin</span>
+                  </button>
+                </div>
+                <div class="ui-code-body">
+                  <div class="ui-code-line"><span class="ui-code-ln">1</span><span>&lt;TaxInvoice id="INV-SIM-2701-0143" dppMode="11/12"&gt;</span></div>
+                  <div class="ui-code-line ui-code-line--crimson"><span class="ui-code-ln">2</span><span>  &lt;BuyerTIN source="OCR"&gt;****-****-****-0143&lt;/BuyerTIN&gt;</span></div>
+                  <div class="ui-code-line ui-code-line--emerald"><span class="ui-code-ln">3</span><span>  &lt;BuyerTIN source="ERP"&gt;****-****-****-0142&lt;/BuyerTIN&gt;</span></div>
+                  <div class="ui-code-line ui-code-line--crimson"><span class="ui-code-ln">4</span><span>  &lt;Gate&gt;WAJIB_PEMBATALAN_PASAL_49&lt;/Gate&gt;</span></div>
+                  <div class="ui-code-line"><span class="ui-code-ln">5</span><span>&lt;/TaxInvoice&gt;</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: ITEM, ALERT & ACCORDION -->
+        <section class="ds-section" id="umpan-balik" aria-labelledby="h-uf">
+          <div class="ds-section-head">
+            <h2 id="h-uf">Item, Alert &amp; Accordion <span class="ds-heading-muted">daftar antrean dan peringatan tegas.</span></h2>
+            <p>Komponen seleksi baris tanpa kartu bersarang, kotak peringatan semantik, serta akordeon berikon Phosphor.</p>
+          </div>
+
+          <div class="ds-demo-grid">
+            <div class="ds-demo-pane" style="padding: 0;">
+              <div style="padding: var(--kf-space-4) var(--kf-space-5); border-bottom: 1px solid var(--kf-border-subtle);">
+                <span class="ds-demo-label">Selectable Item List</span>
+              </div>
+              <button class="ui-item" type="button" data-demo-item="1" aria-pressed="true">
+                <div class="ui-item-meta">
+                  <span class="kf-mono">INV-SIM-2701-0143</span>
+                  <span class="ui-badge ui-badge--crimson">Diblokir</span>
+                </div>
+                <strong class="ui-item-title">NPWP sumber berbeda dengan data ERP</strong>
+              </button>
+              <button class="ui-item" type="button" data-demo-item="2" aria-pressed="false">
+                <div class="ui-item-meta">
+                  <span class="kf-mono">INV-SIM-2701-0144</span>
+                  <span class="ui-badge ui-badge--amber">Draf saja</span>
+                </div>
+                <strong class="ui-item-title">Penagihan akun strategis PT Arunika Logistik</strong>
+              </button>
+            </div>
+
+            <div class="ds-demo-pane">
+              <span class="ds-demo-label">Alerts &amp; Accordion</span>
+              <div class="ds-demo-stack">
+                <div class="ui-alert ui-alert--amber">
+                  <i class="ph ph-lock-simple" aria-hidden="true"></i>
+                  <span>Pesan klien VIP wajib disetujui manusia sebelum pengiriman.</span>
+                </div>
+                <div class="ui-alert ui-alert--crimson">
+                  <i class="ph ph-prohibit" aria-hidden="true"></i>
+                  <span>Blokir Pasal 49 &amp; 33b: arahkan ke pembatalan wajib, bukan pengganti.</span>
+                </div>
+                <div class="ui-accordion">
+                  <details class="ui-accordion-item">
+                    <summary class="ui-accordion-trigger">
+                      Mengapa seluruh surface berbagi tokens.css?
+                      <i class="ph ph-caret-down" aria-hidden="true"></i>
+                    </summary>
+                    <p class="ui-accordion-panel">Satu kontrak token menjamin landing page dan dashboard tidak pernah menyimpang soal warna, kontras, skala font, maupun radius kontrol.</p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: SURFACE MAPPING -->
+        <section class="ds-section" id="permukaan" aria-labelledby="h-perm">
+          <div class="ds-section-head">
+            <h2 id="h-perm">Pemetaan Surface <span class="ds-heading-muted">satu sistem untuk Persuade dan Operate.</span></h2>
+            <p>Landing page dan dashboard memakai file token dan komponen yang sama, hanya membedakan komposisi gelap-terang sesuai mode tugas pengunjung.</p>
+          </div>
+
+          <div class="ds-table-wrap">
+            <table class="ds-table">
+              <thead>
+                <tr>
+                  <th scope="col">Surface</th>
+                  <th scope="col">Mode</th>
+                  <th scope="col">Stylesheet</th>
+                  <th scope="col">Perlakuan Visual</th>
+                  <th scope="col">Tautan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Landing Page</strong></td>
+                  <td><span class="ui-badge ui-badge--tag">Persuade</span></td>
+                  <td class="kf-mono">tokens.css + components.css + landing.css</td>
+                  <td>Ritme bergantian band gelap Deep Forest (Hero, Ekosistem, Closing CTA) dan grid putih hairline 1px dengan judul dua-nada.</td>
+                  <td><a class="ui-link-quiet" href="./landing.html">landing.html</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Web Dashboard</strong></td>
+                  <td><span class="ui-badge ui-badge--emerald">Operate</span></td>
+                  <td class="kf-mono">tokens.css + components.css + dashboard.css</td>
+                  <td>Sidebar Deep Forest persisten berpasangan dengan kanvas kerja Warm Bone tenang, strip KPI hairline, dan Decision Inbox 3 kolom.</td>
+                  <td><a class="ui-link-quiet" href="./dashboard.html">dashboard.html</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Design System</strong></td>
+                  <td><span class="ui-badge">Read</span></td>
+                  <td class="kf-mono">tokens.css + components.css + design-system.css</td>
+                  <td>Dokumentasi hidup dengan swatch salin-token, spesimen tipografi, dan pratinjau komponen aktual.</td>
+                  <td><span class="kf-mono">design-system.html</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 8: GUARDRAILS -->
+        <section class="ds-section" id="guardrails" aria-labelledby="h-guard">
+          <div class="ds-section-head">
+            <h2 id="h-guard">Guardrails &amp; Hard Gate <span class="ds-heading-muted">aturan yang tidak dapat ditawar.</span></h2>
+            <p>Menjaga kejujuran produk B2B Indonesia, kepatuhan Coretax, dan kebersihan antarmuka dari pola generik.</p>
+          </div>
+
+          <div class="ds-guard-grid">
+            <div class="ds-guard-col">
+              <span class="ui-badge ui-badge--emerald">Wajib Dijaga (Do)</span>
+              <ul class="ds-guard-list">
+                <li><i class="ph ph-check-circle ds-do-icon" aria-hidden="true"></i><span>Impor <code>tokens.css</code> dan <code>components.css</code> sebelum CSS halaman apa pun.</span></li>
+                <li><i class="ph ph-check-circle ds-do-icon" aria-hidden="true"></i><span>Pertahankan 5 hard gate deterministik: &gt; Rp25jt, PPN &gt; Rp500, Confidence &lt; 95%, VIP Draft-Only, dan Wajib Pajak Sign-Off.</span></li>
+                <li><i class="ph ph-check-circle ds-do-icon" aria-hidden="true"></i><span>Kualifikasi angka demonstrasi sebagai <strong>Data Simulasi Ilustratif</strong> dan proyeksi sebagai <strong>Target Pilot Y0</strong>.</span></li>
+                <li><i class="ph ph-check-circle ds-do-icon" aria-hidden="true"></i><span>Gunakan <code>tabular-nums</code> untuk seluruh nilai Rupiah, persentase, DSO, dan kode faktur.</span></li>
+              </ul>
+            </div>
+
+            <div class="ds-guard-col">
+              <span class="ui-badge ui-badge--crimson">Dilarang (Don't)</span>
+              <ul class="ds-guard-list">
+                <li><i class="ph ph-x-circle ds-dont-icon" aria-hidden="true"></i><span>Jangan menumpuk kartu di dalam kartu, memakai bayangan offset kaku, atau garis diagonal repetitif.</span></li>
+                <li><i class="ph ph-x-circle ds-dont-icon" aria-hidden="true"></i><span>Jangan mengarang logo klien, testimoni pelanggan palsu, atau klaim ROI historis.</span></li>
+                <li><i class="ph ph-x-circle ds-dont-icon" aria-hidden="true"></i><span>Jangan memakai em-dash pada copy pemasaran atau eyebrow dekoratif di atas judul seksi.</span></li>
+                <li><i class="ph ph-x-circle ds-dont-icon" aria-hidden="true"></i><span>Jangan menggunakan nilai hex, font-size, atau radius ad-hoc di luar skala <code>tokens.css</code>.</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="ds-toast" id="ds-toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => [...document.querySelectorAll(sel)];
+      let timer;
+      const showToast = (msg) => {
+        clearTimeout(timer);
+        const el = $('#ds-toast');
+        el.textContent = msg;
+        el.hidden = false;
+        timer = setTimeout(() => { el.hidden = true; }, 2200);
+      };
+
+      $$('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const val = btn.dataset.copy;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(val);
+            }
+            showToast(`Disalin: ${val}`);
+          } catch {
+            showToast(val);
+          }
+        });
+      });
+
+      const tabCopy = {
+        t1: 'Tahap 1 memvalidasi Surat Jalan dan Faktur untuk XML Coretax tanpa menunggu mutasi bank.',
+        t2: 'Tahap 2 memantau jatuh tempo TOP 14-60 hari, mencocokkan mutasi bank hingga selisih Rp0, lalu mencatat SHA-256.',
+        t3: 'Penagihan akun strategis selalu ditahan sebagai draf terikat versi hingga staf Finance menyetujui.'
+      };
+      $$('[data-demo-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          $$('[data-demo-tab]').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          $('#demo-tab-desc').textContent = tabCopy[tab.dataset.demoTab];
+        });
+      });
+
+      $$('[data-demo-item]').forEach((item) => {
+        item.addEventListener('click', () => {
+          $$('[data-demo-item]').forEach((i) => i.setAttribute('aria-pressed', String(i === item)));
+        });
+      });
+
+      $('#ds-copy-code').addEventListener('click', async () => {
+        const snippet = [
+          '<TaxInvoice id="INV-SIM-2701-0143" dppMode="11/12">',
+          '  <BuyerTIN source="OCR">****-****-****-0143</BuyerTIN>',
+          '  <BuyerTIN source="ERP">****-****-****-0142</BuyerTIN>',
+          '  <Gate>WAJIB_PEMBATALAN_PASAL_49</Gate>',
+          '</TaxInvoice>'
+        ].join('\n');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(snippet);
+          }
+          $('#ds-copy-label').textContent = 'Tersalin';
+          setTimeout(() => { $('#ds-copy-label').textContent = 'Salin'; }, 1800);
+        } catch {
+          $('#ds-copy-label').textContent = 'Siap salin';
+        }
+      });
+
+      const links = $$('.ds-nav a');
+      links.forEach((link) => {
+        link.addEventListener('click', () => {
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          link.setAttribute('aria-current', 'true');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

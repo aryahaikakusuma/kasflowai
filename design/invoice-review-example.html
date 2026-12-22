@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KasFlowAI — Contoh Verifikasi Faktur</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--background,#fff);color:var(--foreground,#17241f);font-family:'Public Sans',sans-serif}[hidden]{display:none!important}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}a,button,input{touch-action:manipulation}:focus-visible{outline:3px solid #11764f;outline-offset:3px}.mockup{--forest:#173f35;--ink:#17241f;--muted-ink:#5b675e;--line:#dedfd6;--paper:#f9f9f7;--sage:#e5eee8;padding:24px;background:var(--paper);color:var(--ink);border-radius:var(--radius,12px);font-size:14px;line-height:1.55}.brand-bar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--line)}.brand{font:600 20px 'Schibsted Grotesk',sans-serif;letter-spacing:-.03em;color:var(--forest)}.prototype-note{font-size:12px;color:var(--muted-ink)}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:'Schibsted Grotesk',sans-serif}h1{font-size:32px;line-height:1.15;font-weight:500;letter-spacing:-.035em}h2{font-size:26px;line-height:1.2;font-weight:500;letter-spacing:-.025em}h3{font-size:16px;font-weight:600}.intro{color:var(--muted-ink);margin-top:10px;max-width:65ch}.page-head{margin-bottom:28px}.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:16px}.filters{display:flex;flex-wrap:wrap;gap:8px}.filter{min-height:42px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted-ink);padding:8px 12px;font-size:13px;white-space:nowrap}.filter[aria-pressed=true]{background:var(--sage);border-color:var(--forest);color:var(--forest);font-weight:600}.count{display:inline-block;margin-left:8px;font-variant-numeric:tabular-nums}.search{flex:1 1 210px;max-width:320px}.search input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:14px}.search input::placeholder{color:var(--muted-ink)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}table{width:100%;min-width:900px;border-collapse:collapse;text-align:left;font-size:13px}th{padding:14px 16px;background:#f4f4f0;color:var(--muted-ink);font-size:12px;font-weight:500;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:18px 16px;border-bottom:1px solid var(--line);vertical-align:middle}tbody tr:last-child td{border-bottom:0}td.customer{min-width:195px;font-weight:500}td.reason{min-width:175px;max-width:225px;color:var(--muted-ink)}td.invoice{white-space:nowrap;font-weight:500}.number{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.status{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:12px;font-weight:500;padding:4px 8px;border-radius:5px;background:#fff1d2;color:#895500}.status::before{content:'';width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}.status.blocked{background:#fcedee;color:#b9383e}.status.done{background:#e7f4eb;color:#11764f}.status.draft{background:#eaf1f8;color:#255e87}.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:6px;color:var(--forest);background:#fff;font-size:13px;font-weight:500}.button.primary{background:var(--forest);border-color:var(--forest);color:#fff}.button:disabled{background:#e8eae3;border-color:var(--line);color:#5b675e}.row-action{min-height:40px;padding:8px 12px}.table-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--muted-ink);font-size:12px}.empty{text-align:center;padding:40px;color:var(--muted-ink)}.back{margin-bottom:24px}.back svg{width:16px;height:16px}.detail-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;margin-bottom:24px}.detail-id{margin-top:8px;color:var(--muted-ink);font-size:13px}.detail-total{text-align:right}.detail-total small{display:block;color:var(--muted-ink);margin-bottom:4px}.detail-total strong{font:600 28px 'Schibsted Grotesk',sans-serif;color:var(--forest);font-variant-numeric:tabular-nums}.reason-box{padding:18px 20px;border:1px solid #d6bc83;border-radius:8px;background:#fff8e9;margin-bottom:24px}.reason-box[data-tone=blocked]{border-color:#e6b2b6;background:#fcedee}.reason-box[data-tone=done]{border-color:#b4d7bf;background:#e7f4eb}.reason-box p{margin-top:6px;max-width:75ch;font-size:14px}.reason-box .next-step{margin-top:12px}.detail-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}.document{background:#fff;padding:28px;border:1px solid var(--line);border-radius:8px}.document-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}.document-head span{color:var(--muted-ink);font-size:12px}.document dl{display:grid;grid-template-columns:1fr auto;gap:16px;margin:0;font-size:13px}.document dt{color:var(--muted-ink)}.document dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.document .total-label,.document .total-value{padding-top:16px;border-top:1px solid var(--line);color:var(--forest);font-weight:600;font-size:16px}.document-note{margin-top:28px;font-size:12px;color:var(--muted-ink)}.review-list{padding:0;margin:18px 0 24px;list-style:none}.review-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.review-list li span:last-child{color:var(--muted-ink);font-size:12px;text-align:right}.review-help{color:var(--muted-ink);font-size:13px;margin:12px 0 20px}.detail-actions{display:flex;gap:10px;flex-wrap:wrap}.detail-footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted-ink);font-size:12px}.prototype-explanation{margin-top:28px;color:var(--muted-ink);font-size:12px}::selection{background:#cfe8d8;color:#173f35}@media(hover:hover) and (pointer:fine){tbody tr:hover{background:#f9fbf8}.button:not(:disabled):hover,.filter:hover{background:#e5eee8;color:#173f35}.button.primary:not(:disabled):hover{background:#0f3028;color:#fff}}@media(max-width:700px){.mockup{padding:16px}.brand-bar{margin-bottom:24px}.search{max-width:none;flex-basis:100%}h1{font-size:28px}.detail-grid{grid-template-columns:1fr;gap:24px}.detail-total{text-align:left}.document{padding:20px}.document dl{grid-template-columns:minmax(0,1fr)}.document dd{text-align:left;margin-top:-12px}.document .total-value{border-top:0}.detail-actions .button{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main class="mockup">
+  <header class="brand-bar"><span class="brand">KasFlowAI</span><span class="prototype-note">Contoh layout ERP · Data Simulasi Ilustratif</span></header>
+  <section id="list-view" aria-labelledby="list-title">
+    <div class="page-head"><h1 id="list-title" tabindex="-1">Verifikasi Faktur</h1><p class="intro">Pilih faktur yang perlu keputusan tim Anda. Bukti sumber dibuka setelah faktur dipilih.</p></div>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter status faktur">
+        <button class="filter" data-filter="pending" aria-pressed="true">Perlu ditinjau<span class="count">5</span></button>
+        <button class="filter" data-filter="blocked" aria-pressed="false">Diblokir<span class="count">2</span></button>
+        <button class="filter" data-filter="done" aria-pressed="false">Selesai<span class="count">1</span></button>
+        <button class="filter" data-filter="all" aria-pressed="false">Semua<span class="count">6</span></button>
+      </div>
+      <label class="search"><span class="sr-only">Cari nomor faktur atau pelanggan</span><input id="search" type="search" placeholder="Cari faktur atau pelanggan…" autocomplete="off"></label>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Daftar faktur, dapat digulir horizontal">
+      <table>
+        <caption class="sr-only">Faktur yang tersedia untuk ditinjau dalam contoh layout</caption>
+        <thead><tr><th scope="col">Faktur</th><th scope="col">Pelanggan</th><th scope="col" class="number">Nilai faktur</th><th scope="col">Perlu diperiksa</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Tindakan</span></th></tr></thead>
+        <tbody id="invoice-rows"></tbody>
+      </table>
+    </div>
+    <div class="table-foot"><span id="result-count" role="status"></span><span>“Perlu ditinjau” termasuk faktur yang diblokir.</span></div>
+    <p class="prototype-explanation">Klik <strong>Tinjau</strong> untuk melihat contoh detail. Tidak ada persetujuan, pengiriman, atau perubahan transaksi dalam pratinjau ini.</p>
+  </section>
+  <section id="detail-view" aria-labelledby="detail-title" hidden>
+    <button class="button back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>Kembali ke daftar</button>
+    <div class="detail-head"><div><h2 id="detail-title" tabindex="-1"></h2><p class="detail-id" id="detail-id"></p></div><div class="detail-total"><small>Total faktur</small><strong id="detail-total"></strong></div></div>
+    <div class="reason-box" id="reason-box"><h3 id="reason-title"></h3><p id="reason-detail"></p><p class="next-step"><strong>Langkah berikutnya:</strong> <span id="next-step"></span></p></div>
+    <div class="detail-grid">
+      <article class="document" aria-labelledby="document-title">
+        <div class="document-head"><h3 id="document-title">Ringkasan faktur</h3><span>Data Simulasi Ilustratif</span></div>
+        <dl><dt>Nomor faktur</dt><dd id="paper-id"></dd><dt>Pelanggan</dt><dd id="paper-client"></dd><dt>Nilai sebelum PPN</dt><dd id="paper-price"></dd><dt>PPN</dt><dd id="paper-tax"></dd><dt class="total-label">Total tagihan</dt><dd class="total-value" id="paper-total"></dd></dl>
+        <p class="document-note">Ringkasan ini bukan bukti sumber. Pada aplikasi, faktur asli dan dokumen pendukung perlu diperiksa sebelum verifikasi.</p>
+      </article>
+      <section aria-labelledby="review-title">
+        <h3 id="review-title">Bukti yang perlu diperiksa</h3>
+        <ul class="review-list" id="review-list"></ul>
+        <p class="review-help" id="review-help"></p>
+        <div class="detail-actions"><button class="button primary" id="approval" disabled>Persetujuan tidak aktif</button></div>
+        <p class="review-help">Contoh ini hanya memperlihatkan layout. Verifikasi bukti dan persetujuan dinonaktifkan.</p>
+      </section>
+    </div>
+    <p class="detail-footer">Verifikasi dokumen, sign-off pajak, dan pelunasan adalah tahapan berbeda. Faktur yang sudah diverifikasi belum tentu sudah dibayar.</p>
+  </section>
+</main>
+<script>
+(() => {
+  'use strict';
+  const invoices = [
+    {id:'0142',client:'CV Baja Mandiri Bekasi',price:30000000,tax:3300000,total:33300000,status:'pending',label:'Perlu persetujuan',issue:'Nilai di atas Rp25 juta',title:'Nilai faktur memerlukan persetujuan manusia',detail:'Hasil pencocokan menunjukkan selisih Rp0, tetapi nilainya melewati ambang Rp25 juta.',next:'Periksa lima kategori bukti. Persetujuan rekonsiliasi memerlukan peran Finance atau Owner.',verified:false,stage:2},
+    {id:'0143',client:'PT Sinar Kemas Utama',price:20000000,tax:2200000,total:22200000,status:'blocked',label:'Diblokir',issue:'NPWP tidak cocok',title:'Identitas pembeli tidak cocok',detail:'NPWP pada faktur berbeda dari data ERP. Ekspor pajak ditahan.',next:'Periksa NPWP dan NITKU, lalu tindak lanjuti pembatalan sesuai aturan yang berlaku. Tidak ada pembatalan otomatis.',verified:false,stage:1},
+    {id:'0144',client:'PT Arunika Logistik',price:15000000,tax:1650000,total:16650000,status:'draft',label:'Draf VIP',issue:'Tinjau penagihan VIP',title:'Pembayaran belum diterima dari klien VIP',detail:'Bukti bank belum tersedia. Pesan penagihan ditahan sebagai draf untuk menjaga relasi pelanggan.',next:'Tinjau penerima dan isi draf penagihan. Menyetujui pesan tidak menyatakan faktur lunas.',verified:false,stage:2},
+    {id:'0145',client:'CV Pangan Mitra Bogor',price:20000000,tax:2200750,total:22200750,status:'blocked',label:'Perlu koreksi',issue:'Selisih PPN Rp750',title:'PPN dan hasil ekstraksi perlu dikoreksi',detail:'PPN berbeda Rp750. Confidence ekstraksi 94,2% berada di bawah batas 95%.',next:'Perbaiki sumber dan ulangi pemeriksaan. Persetujuan tetap terkunci.',verified:false,stage:1},
+    {id:'0146',client:'PT Lintas Bahan Prima',price:18000000,tax:1980000,total:19980000,status:'done',label:'Terekonsiliasi',issue:'Tidak ada tinjauan tersisa',title:'Rekonsiliasi sudah tercatat',detail:'Pembayaran pada contoh ini sudah dicocokkan. Alokasi tidak boleh dijalankan dua kali.',next:'Lihat jejak audit atau kembali ke faktur yang masih perlu ditinjau.',verified:true,stage:2},
+    {id:'0147',client:'CV Mekar Teknik Bogor',price:10000000,tax:1100000,total:11100000,status:'pending',label:'Menunggu sign-off',issue:'Persetujuan pajak',title:'Menunggu sign-off Wajib Pajak',detail:'Empat kategori bukti pajak pada contoh ini sudah diperiksa. Persetujuan pajak belum diberikan.',next:'Peran Pajak atau Owner melakukan sign-off. Persetujuan pajak tidak mengalokasikan kas.',verified:true,stage:1}
+  ];
+  const $ = id => document.getElementById(id);
+  const money = value => 'Rp' + new Intl.NumberFormat('id-ID').format(value);
+  const invoiceId = invoice => 'INV-SIM-2701-' + invoice.id;
+  let filter = 'pending';
+  let returnButton = null;
+  function renderTable() {
+    const query = $('search').value.trim().toLocaleLowerCase('id');
+    const filtered = invoices.filter(invoice => (filter === 'all' || (filter === 'pending' ? invoice.status !== 'done' : invoice.status === filter)) && (invoiceId(invoice) + ' ' + invoice.client).toLocaleLowerCase('id').includes(query));
+    $('invoice-rows').innerHTML = filtered.length ? filtered.map(invoice => `<tr><td class="invoice">${invoiceId(invoice)}</td><td class="customer">${invoice.client}</td><td class="number">${money(invoice.total)}</td><td class="reason">${invoice.issue}</td><td><span class="status ${invoice.status}">${invoice.label}</span></td><td><button class="button row-action" id="open-${invoice.id}" data-invoice="${invoice.id}" aria-label="${invoice.status === 'done' ? 'Lihat' : 'Tinjau'} faktur ${invoiceId(invoice)}">${invoice.status === 'done' ? 'Lihat' : 'Tinjau'}</button></td></tr>`).join('') : '<tr><td class="empty" colspan="6">Tidak ada faktur yang sesuai. Ubah pencarian atau pilih filter lain.</td></tr>';
+    $('result-count').textContent = filtered.length + ' dari ' + invoices.length + ' faktur contoh ditampilkan';
+  }
+  function openInvoice(invoice) {
+    returnButton = $('open-' + invoice.id);
+    const fields = {'detail-title':invoice.client,'detail-id':invoiceId(invoice),'detail-total':money(invoice.total),'reason-title':invoice.title,'reason-detail':invoice.detail,'next-step':invoice.next,'paper-id':invoiceId(invoice),'paper-client':invoice.client,'paper-price':money(invoice.price),'paper-tax':money(invoice.tax),'paper-total':money(invoice.total)};
+    for (const [id,value] of Object.entries(fields)) $(id).textContent = value;
+    $('reason-box').dataset.tone = invoice.status;
+    const categories = ['Identitas pelanggan','Kuantitas barang','Harga & dasar pajak','PPN & total faktur'];
+    if (invoice.stage === 2) categories.push('Bukti pembayaran');
+    $('review-list').innerHTML = categories.map(label => '<li><span>' + label + '</span><span>' + (invoice.verified ? 'Sudah diperiksa' : 'Belum diperiksa') + '</span></li>').join('');
+    $('review-help').textContent = invoice.stage === 1 ? 'Pemeriksaan pajak tidak menunggu bukti pembayaran.' : 'Pembayaran hanya dicatat setelah bukti bank dan rekonsiliasi disetujui.';
+    $('list-view').hidden = true;
+    $('detail-view').hidden = false;
+    $('detail-title').focus();
+  }
+  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    renderTable();
+  }));
+  $('search').addEventListener('input', renderTable);
+  $('invoice-rows').addEventListener('click', event => {
+    const button = event.target.closest('[data-invoice]');
+    if (!button) return;
+    const invoice = invoices.find(item => item.id === button.dataset.invoice);
+    if (invoice) openInvoice(invoice);
+  });
+  $('back').addEventListener('click', () => {
+    $('detail-view').hidden = true;
+    $('list-view').hidden = false;
+    (returnButton?.isConnected ? returnButton : $('list-title')).focus();
+  });
+  renderTable();
+})();
+</script>
+</body>
+</html>
